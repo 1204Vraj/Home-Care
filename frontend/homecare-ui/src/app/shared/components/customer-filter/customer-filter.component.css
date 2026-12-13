@@ -1,0 +1,131 @@
+.filter-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+
+.filter-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.filter-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 400px;
+  max-width: 100%;
+  height: 100%;
+  background: #ffffff;
+  padding: 20px;
+  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.15);
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+}
+
+.filter-panel.show {
+  transform: translateX(0);
+}
+
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.filter-title {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.close-icon {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.filter-label {
+  font-weight: 600;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.slider-wrapper {
+  padding: 0 6px;
+}
+
+::ng-deep .ngx-slider {
+  margin: 10px 0 5px 0;
+}
+
+::ng-deep .ngx-slider .ngx-slider-bar {
+  height: 4px;
+  background: #e5e7eb;
+  border-radius: 4px;
+}
+
+::ng-deep .ngx-slider .ngx-slider-selection {
+  background: #4f46e5 !important;
+}
+
+::ng-deep .ngx-slider .ngx-slider-pointer {
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  min-height: 14px !important;
+  top: -6px !important;
+  background: #4f46e5 !important;
+  border-radius: 50% !important;
+}
+
+::ng-deep .ngx-slider .ngx-slider-pointer::after {
+  display: none !important;
+}
+
+::ng-deep .ngx-slider .ngx-slider-bubble {
+  background: #666666;
+  color: #ffffff !important;
+  padding: 3px 8px !important;
+  border-radius: 14px;
+  bottom: 30px;
+  position: relative;
+}
+
+::ng-deep .ngx-slider .ngx-slider-bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -4px;
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
+  border-top: 4px solid #666666;
+}
+
+::ng-deep .ngx-slider .ngx-slider-limit {
+  display: none !important;
+}
+
+.form-select {
+  font-family: 'Alexandria', sans-serif;
+  font-size: 14px;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #333333;
+  cursor: pointer;
+}
+
+.form-select:focus {
+  border-color: #4540e1;
+  box-shadow: 0 0 0 0.2rem rgba(69, 64, 225, 0.15);
+}

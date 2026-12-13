@@ -1,0 +1,465 @@
+.spd-page {
+    font-family: Alexandria;
+    background: white;
+    min-height: 80vh;
+    padding: 24px 28px 48px;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #111827;
+  }
+  
+  .spd-loading {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 12px; padding: 80px 0;
+    color: #6b7280; font-size: 14px;
+  }
+  .spd-spinner {
+    width: 36px; height: 36px;
+    border: 3px solid #e5e7eb;
+    border-top-color: #6366f1;
+    border-radius: 50%;
+    animation: spd-spin .75s linear infinite;
+  }
+  @keyframes spd-spin { to { transform: rotate(360deg); } }
+  
+  .spd-error {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 12px; padding: 60px 0; color: #ef4444; font-size: 14px;
+  }
+  .spd-btn-back-text {
+    border: 1px solid #e5e7eb; background: #fff;
+    padding: 6px 14px; border-radius: 6px; cursor: pointer;
+    font-size: 13px; color: #374151;
+  }
+  
+  .spd-header {
+      
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .spd-header-left {
+    
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .spd-back-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px;
+    background: transparent; border: none; cursor: pointer;
+    color: #374151; border-radius: 6px;
+    transition: background .15s;
+  }
+  .spd-back-btn:hover { background: #e5e7eb; }
+  
+  .spd-title {
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: 0.15%; 
+    color:#333333;
+    margin: 0;
+  }
+  
+  .spd-header-right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  
+  .spd-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 18px;
+    font-size: 14px; font-weight: 600;
+    border-radius: 8px; cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: opacity .15s, box-shadow .15s;
+  }
+  .spd-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .spd-btn:not(:disabled):hover { box-shadow: 0 2px 10px rgba(0,0,0,.1); opacity: .9; }
+  
+  .spd-btn-reject {
+    background: #F6DDDC;
+    color: #8C0703;
+  }
+  .spd-btn-approve {
+    background: #C9E8D1;
+    color: #137C2F;
+  }
+  
+  .spd-inline-spinner {
+    display: inline-block; width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid transparent;
+    animation: spd-spin .7s linear infinite;
+  }
+  .spd-inline-spinner--red   { border-color: #fca5a5; border-top-color: #e53935; }
+  .spd-inline-spinner--green { border-color: #86efac; border-top-color: #16a34a; }
+  
+  .spd-toast {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 11px 16px; border-radius: 8px;
+    font-size: 13px; font-weight: 500; margin-bottom: 12px;
+    animation: spd-slide-in .2s ease;
+  }
+  .spd-toast--success { background: #f0fdf4; color: #15803d; border: 1px solid #86efac; }
+  .spd-toast--error   { background: #fff0f0; color: #e53935; border: 1px solid #fca5a5; }
+  .spd-toast-close {
+    border: none; background: transparent; font-size: 18px;
+    line-height: 1; cursor: pointer; color: inherit; opacity: .6;
+  }
+  .spd-toast-close:hover { opacity: 1; }
+  @keyframes spd-slide-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  
+  .spd-card {
+    background: #fff;
+    margin-bottom: 0;
+  }
+  
+  .spd-divider {
+    height: 1px;
+    background: #f3f4f6;
+    margin: 16px 0;
+  }
+  
+  .spd-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px 16px;
+  }
+  .spd-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px 16px;
+  }
+  .spd-grid-2-skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+  }
+  
+  .spd-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .spd-label {
+    font-family: Alexandria;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22px;
+    font-style: Regular;
+    color:#666666;
+  }
+  .spd-value {
+    font-family: Alexandria;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22px;
+    font-style: Regular;
+    letter-spacing: 0.5%;
+    color: #333333;
+    word-break: break-word;
+  }
+  .spd-empty {
+    font-size: 13px;
+    color: #d1d5db;
+  }
+  
+  .spd-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .spd-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #374151;
+    font-weight: 500;
+    font-family: Alexandria;
+    line-height: 20px;
+    letter-spacing: 0.1%;
+  }
+  .spd-tag-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #374151;
+    flex-shrink: 0;
+  }
+  
+  .spd-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    width: fit-content;
+  }
+  .spd-status-dot-icon {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  
+  .status-pending  { background: rgba(245, 158, 11, 0.14); color: #92400e; }
+  .status-pending  .spd-status-dot-icon  { background: #92400e; }
+  
+  .status-active   { background: rgba(30, 161, 63, 0.14); color: #137c2f; }
+  .status-active   .spd-status-dot-icon  { background: #137c2f; }
+  
+  .status-inactive { background: #80808024; color: #374151; }
+  .status-inactive .spd-status-dot-icon  { background: #374151; }
+  
+  .status-rejected { background: rgba(220, 38, 38, 0.14); color: #991b1b; }
+  .status-rejected .spd-status-dot-icon { background: #991b1b; }
+  
+  .spd-section {
+    margin-top: 28px;
+    background-color: white;
+  }
+  .spd-section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 14px;
+  }
+  
+  .spd-exp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .spd-exp-card {
+    background: #F2F2F2;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .spd-exp-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .spd-exp-company {
+    
+    font-size: 16px;
+    font-weight: 500;
+    color: #111827;
+    flex: 1;
+    padding-right: 8px;
+  }
+  .spd-exp-years {
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+    white-space: nowrap;
+  }
+  .spd-exp-yrlabel {
+    font-size: 14px;
+    font-weight: 400;
+    color: #9ca3af;
+    display: block;
+    text-align: right;
+    line-height: 20px;
+    margin-top: 1px;
+    color:#666666;
+  }
+  .spd-exp-sub {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .spd-exp-role {
+    font-size: 14px;
+    font-family: Alexandria;
+    padding-right: 10px;
+    font-weight: 400;
+    color: #6b7280;
+  }
+  .spd-exp-sep {
+    font-size: 11px;
+    color: #d1d5db;
+  }
+  .spd-exp-loc-icon {
+    color: #9ca3af;
+    flex-shrink: 0;
+  }
+  .spd-exp-loc {
+    font-size: 12px;
+    color: #6b7280;
+  }
+  
+  .spd-doc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .spd-doc-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #F2F2F2;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 14px 16px;
+    min-width: 0;
+  }
+  .spd-doc-icon-wrap {
+    position: relative;
+    flex-shrink: 0;
+    width: 36px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .spd-doc-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .spd-doc-name {
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: 0.15%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    color:#333333;
+  }
+  .spd-doc-size {
+    font-family: Alexandria;
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4%;
+    color:#666666;
+  }
+  .spd-doc-dl {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px; height: 32px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background .15s;
+  }
+  .spd-doc-dl:hover { background: #f3f4f6; }
+  .spd-header-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+   
+  .spd-avatar-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid #e5e7eb;
+    background: #f3f4f6;
+  }
+   
+  .spd-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+   
+  .spd-name-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .spd-name-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;   
+  }
+  
+  .spd-title {
+    margin: 0;
+    white-space: nowrap;  
+  }
+  .spd-service-type {
+    font-size: 13px;
+    font-weight: 400;
+    color: #6b7280;
+    line-height: 1.2;
+  }
+  .verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: #4540e1;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  @media (max-width: 768px) {
+    .spd-grid-4      { grid-template-columns: 1fr 1fr; }
+    .spd-grid-2-skills { grid-template-columns: 1fr; }
+    .spd-exp-grid    { grid-template-columns: 1fr; }
+    .spd-doc-grid    { grid-template-columns: 1fr; }
+    .spd-header      { flex-wrap: wrap; gap: 12px; }
+  }
+
+@media (max-width: 480px) {
+
+  .spd-doc-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .spd-doc-card {
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .spd-doc-icon-wrap {
+    width: 28px;
+    height: 32px;
+  }
+
+  .spd-doc-name {
+    font-size: 14px;
+  }
+
+  .spd-doc-size {
+    font-size: 11px;
+  }
+
+  .spd-doc-dl {
+    width: 28px;
+    height: 28px;
+  }
+
+}

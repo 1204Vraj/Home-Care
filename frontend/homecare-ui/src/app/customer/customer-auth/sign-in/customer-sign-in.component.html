@@ -1,0 +1,75 @@
+<div class="container-fluid p-0">
+  <div class="row g-0 min-vh-100">
+    <!-- LEFT SIDE -->
+    <div class="col-lg-7 d-flex align-items-center justify-content-center left-section">
+      <div class="login-content text-center">
+        <h2 class="brand-title">H<span>o</span>meCare</h2>
+        <h4 class="main-heading">Sign in to continue</h4>
+
+        <form [formGroup]="signInForm" (ngSubmit)="onGetOtp()" novalidate>
+
+          <!-- Name -->
+          <div class="mb-3 position-relative">
+            <input type="text" class="form-control custom-input" placeholder="Full Name" formControlName="name" />
+          </div>
+          @if (nameControl?.touched && nameControl?.errors?.['required']) {
+          <div class="field-error">Name is required</div>
+          }
+          @if (nameControl?.touched && nameControl?.errors?.['whitespaceOnly']) {
+          <div class="field-error">Name cannot be only spaces</div>
+          }
+          @if (nameControl?.touched && nameControl?.errors?.['invalidStartChar']) {
+          <div class="field-error">Fisrt character must be alphabet.</div>
+          }
+          @if (nameControl?.touched && nameControl?.errors?.['invalidFormat']) {
+          <div class="field-error">Name must be 2–150 characters and contain only letters, spaces, periods, apostrophes, or hyphens</div>
+          }
+          @if (nameControl?.touched && nameControl?.errors?.['symbolsOnly']) {
+          <div class="field-error">Name cannot contain only symbols</div>
+          }
+
+          <!-- Email -->
+          <div class="mb-4 position-relative">
+            <input type="email" class="form-control custom-input" placeholder="Email" formControlName="email" />
+            <span class="input-icon">
+              <i class="bi bi-envelope"></i>
+            </span>
+          </div>
+          @if (emailControl?.touched && emailControl?.errors?.['required']) {
+          <div class="field-error">Email is required</div>
+          }
+          @if (emailControl?.touched && (emailControl?.errors?.['email'] || emailControl?.errors?.['pattern'])) {
+          <div class="field-error">Please enter a valid email address</div>
+          }
+
+          <!-- Button -->
+          <button type="submit" class="btn login-btn w-100 rounded-pill" [disabled]="signInForm.invalid || isLoading">
+            @if (isLoading) {
+            <span class="spinner-border spinner-border-sm me-2"></span>
+            }
+            Get OTP
+          </button>
+        </form>
+
+        <p class="terms-text mt-4">
+          By clicking on Get OTP, I accept the
+          <span class="highlight-text">Terms &amp; Condition</span>
+          &amp;
+          <span class="highlight-text">Privacy Policy</span>
+        </p>
+
+        <div class="d-flex align-items-center my-4">
+          <hr class="flex-grow-1" />
+          <span class="px-2 text-muted small">OR</span>
+          <hr class="flex-grow-1" />
+        </div>
+
+        <p class="text-secondary mb-1 fw-semibold">Are you a Service Partner?</p>
+        <a href="http://localhost:4200/partner/signup" class="fw-bold text-decoration-none highlight-text">Join Now</a>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="col-lg-5 d-none d-lg-block image-section"></div>
+  </div>
+</div>

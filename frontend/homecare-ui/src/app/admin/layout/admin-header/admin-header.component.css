@@ -1,0 +1,56 @@
+.admin-header {
+    height: 70px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #E5E7EB;
+  }
+  
+  .profile-wrapper {
+    cursor: pointer;
+  }
+  
+  .profile-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  
+  .dropdown-menu-custom {
+    position: absolute;
+    right: 0;
+    top: 65px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 8px 0;
+    min-width: 180px;
+    z-index: 1050;
+  }
+  
+  .dropdown-item-custom {
+    width: 100%;
+    padding: 10px 16px;
+    background: none;
+    border: none;
+    text-align: left;
+    font-weight: 400;
+  }
+  
+  .dropdown-item-custom:hover {
+    background-color: #F3F4F6;
+  }
+
+  .header-initials-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6a7bff 0%, #a855f7 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.05em;
+  user-select: none;
+  flex-shrink: 0;
+}

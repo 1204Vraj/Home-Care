@@ -1,0 +1,130 @@
+<div class="bg-white rounded-3 h-100 custom-donut-card">
+  <div class="donut-header px-3 px-sm-4 pt-3 pb-2">
+    <span class="donut-title">Top Performing Services</span>
+
+    <div class="toggle-container">
+      @for (p of periods; track p.key) {
+      <button
+        (click)="onPeriodChange(p.key)"
+        class="toggle-btn"
+        [class.active]="activePeriod() === p.key"
+      >
+        {{ p.label }}
+      </button>
+      }
+    </div>
+  </div>
+
+  <div class="donut-body flex-column flex-sm-row align-items-center align-items-sm-start gap-3 px-3 px-sm-4 pb-0">
+    @if (isLoading()) {
+    <div class="chart-wrapper">
+      <svg viewBox="0 0 180 180" width="100%" height="100%">
+        <circle
+          cx="90"
+          cy="90"
+          r="70"
+          fill="none"
+          stroke="#e2e5ef"
+          stroke-width="28"
+          stroke-dasharray="330 110"
+          stroke-linecap="butt"
+        >
+          <animate
+            attributeName="stroke-dashoffset"
+            from="440"
+            to="-440"
+            dur="1.4s"
+            repeatCount="indefinite"
+          />
+        </circle>
+        <circle
+          cx="90"
+          cy="90"
+          r="70"
+          fill="none"
+          stroke="#f0f1f8"
+          stroke-width="28"
+          stroke-dasharray="110 330"
+        >
+          <animate
+            attributeName="stroke-dashoffset"
+            from="440"
+            to="-440"
+            dur="1.4s"
+            repeatCount="indefinite"
+          />
+        </circle>
+      </svg>
+      <div class="center-text">
+        <div
+          class="bk-skeleton__line bk-skeleton__line--title"
+          style="width: 48px; margin: 0 auto 6px"
+        ></div>
+        <div
+          class="bk-skeleton__line bk-skeleton__line--sm"
+          style="width: 40px; margin: 0 auto; height: 10px"
+        ></div>
+      </div>
+    </div>
+
+    <div class="flex-grow-1 w-100">
+      @for (i of [1,2,3,4,5]; track i) {
+      <div
+        class="d-flex align-items-center justify-content-between py-2"
+        style="border-bottom: 1px solid #dde4ee"
+      >
+        <div class="d-flex align-items-center gap-2" style="flex: 1">
+          <div
+            style="
+              width: 10px;
+              height: 10px;
+              border-radius: 2px;
+              background: linear-gradient(90deg, #e2e5ef 25%, #f0f1f8 50%, #e2e5ef 75%);
+              background-size: 200% 100%;
+              animation: shimmer 1.4s infinite;
+              flex-shrink: 0;
+            "
+          ></div>
+          <div class="bk-skeleton__line" style="height: 11px; width: 65%; border-radius: 4px"></div>
+        </div>
+        <div
+          class="bk-skeleton__line"
+          style="height: 11px; width: 60px; border-radius: 4px; margin-left: 8px"
+        ></div>
+      </div>
+      }
+    </div>
+    } @if (!isLoading()) {
+    <div class="chart-wrapper">
+      <canvas #donutCanvas></canvas>
+      <div class="center-text">
+        <div class="total">{{ formatTotal(data().totalBookings) }}</div>
+        <div class="label">Bookings</div>
+      </div>
+    </div>
+
+    <div #listContainer class="flex-grow-1 w-100 scroll-list" (scroll)="onListScroll($event)">
+      @for (service of data().services; track service.name; let last = $last) {
+      <div
+        class="d-flex align-items-center justify-content-between py-2"
+        [style.border-bottom]="!last ? '1px solid #DDE4EE' : 'none'"
+      >
+        <div class="d-flex align-items-center gap-2 service-left">
+          <span
+            class="rounded-1 flex-shrink-0 service-dot"
+            [style.background-color]="service.color"
+          ></span>
+          <span class="service-name">{{ service.name }}</span>
+        </div>
+        <span class="flex-shrink-0 ms-2 service-value">
+          {{ service.bookings | number }}
+          <span class="service-label">Bookings</span>
+        </span>
+      </div>
+      } @if (canLoadMore) {
+      <div class="text-center py-2 loading-text">Loading more...</div>
+      }
+    </div>
+    }
+  </div>
+</div>

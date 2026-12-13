@@ -1,0 +1,431 @@
+<div class="page-wrapper d-flex flex-column min-vh-100">
+
+  <header class="sc-header">
+    <div class="sc-container sc-header-inner">
+      <img src="./assets/images/logo.svg" alt="HomeCare" class="sc-logo" />
+      <span class="sc-hd-divider"></span>
+      <button class="sc-back-btn" type="button" (click)="goToHome()">
+        <img src="./assets/images/ArrowLeft.svg" alt="Back" />
+      </button>
+      <span class="sc-hd-title">Fill Out Below Details to Join Us</span>
+    </div>
+  </header>
+
+  <main class="flex-grow-1">
+    <div class="sc-container sc-main-inner">
+
+      <aside class="sc-profile-aside">
+        <div class="sc-profile-circle">
+          <img [src]="profilePreview ?? './assets/images/profile_image.svg'" [class.sc-profile-preview]="profilePreview"
+            alt="Profile" />
+        </div>
+        <label class="sc-upload-btn mt-2">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          Upload
+          <input type="file" accept="image/jpeg,image/png" hidden (change)="onProfileSelected($event)" />
+        </label>
+        @if (profileError) {
+        <p class="sc-hint-text sc-error-text mt-1 text-center">{{ profileError }}</p>
+        }
+      </aside>
+
+      <div class="sc-forms-area">
+        <form [formGroup]="form" (ngSubmit)="onApply()" novalidate autocomplete="off">
+
+          <section class="sc-card">
+            <h2 class="sc-section-title">Personal Information</h2>
+            <div class="row g-3">
+
+              <div class="col-12 col-sm-6">
+                <app-inputs type="text" label="Full Name" placeholder="e.g. Karan Pansuriya" formControlName="fullName"
+                  [isRequired]="true" [maxlength]="maxChars"
+                  [errorMessages]="{ required: 'Full name is required.', maxlength: 'Max 250 characters.' }">
+                </app-inputs>
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <app-inputs type="date" label="Date of Birth" formControlName="dob" [attr.max]="todayDate"
+                  [isRequired]="true"
+                  [errorMessages]="{ required: 'Date of birth is required.', futureDate: 'Date cannot be in the future.', minAge: 'You must be at least 18 years old.' }">
+                </app-inputs>
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <app-inputs type="select" label="Gender" formControlName="gender" [isRequired]="true"
+                  [options]="[{ label: 'Male', value: 'male' }, { label: 'Female', value: 'female' }, { label: 'Other', value: 'other' }]"
+                  [errorMessages]="{ required: 'Please select your gender.' }">
+                </app-inputs>
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <app-inputs type="mobile" label="Mobile Number" placeholder="e.g. 9876543210" formControlName="mobile"
+                  [isRequired]="true"
+                  [errorMessages]="{ required: 'Mobile number is required.', pattern: 'Enter a valid 10-digit number.' }">
+                </app-inputs>
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <app-inputs type="email" label="Email Address" placeholder="e.g. karan@email.com" [isRequired]="true"
+                  formControlName="email" [maxlength]="maxChars"
+                  [errorMessages]="{ required: 'Email address is required.', email: 'Enter a valid email address.', maxlength: 'Max 250 characters.' }">
+                </app-inputs>
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <app-inputs type="select" label="Applying For" formControlName="applyingFor" [isRequired]="true"
+                  [options]="serviceTypeOptions" [errorMessages]="{ required: 'Please select a service type.' }">
+                </app-inputs>
+              </div>
+
+              <div class="col-12">
+                <app-inputs type="textarea" label="Permanent Address" [isRequired]="true"
+                  placeholder="House no., Street, Area, City, State, Pincode" formControlName="permanentAddress"
+                  [maxlength]="maxChars"
+                  [errorMessages]="{ required: 'Permanent address is required.', maxlength: 'Max 250 characters.' }">
+                </app-inputs>
+              </div>
+
+              <div class="col-12">
+                <app-inputs type="textarea" label="Residential Address" [isRequired]="true"
+                  placeholder="Same as permanent or different address" formControlName="residentialAddress"
+                  [maxlength]="maxChars"
+                  [errorMessages]="{ required: 'Residential address is required.', maxlength: 'Max 250 characters.' }">
+                </app-inputs>
+              </div>
+
+            </div>
+          </section>
+
+          <section class="sc-card">
+            <div class="sc-card-header">
+              <h2 class="sc-section-title">Educational Information</h2>
+              <div class="d-flex align-items-center gap-2">
+                <img src="./assets/images/add_image.svg" (click)="addEducation()"
+                  [style.opacity]="canAddEducation ? '1' : '0.35'"
+                  [style.cursor]="canAddEducation ? 'pointer' : 'not-allowed'"
+                  [title]="canAddEducation ? 'Add education' : 'Maximum ' + maxEducation + ' entries allowed'"
+                  alt="Add education" />
+              </div>
+            </div>
+
+            <div formArrayName="education" class="sc-array-rows">
+              @for (row of educationArray.controls; track $index; let i = $index) {
+              <div class="sc-array-row" [formGroupName]="i">
+                <div class="row g-2">
+
+                  <div class="col-12 col-md-5">
+                    <app-inputs type="text" label="School / College" placeholder="School / College" [isRequired]="true"
+                      formControlName="school" [maxlength]="maxChars"
+                      [errorMessages]="{ required: 'School / College is required.', maxlength: 'Max 250 chars.' }">
+                    </app-inputs>
+                  </div>
+
+                  <div class="col-5 col-md-3">
+                    <app-inputs type="number" label="Passing Year" placeholder="e.g. 2018" formControlName="year"
+                      [isRequired]="true" [errorMessages]="{ required: 'Passing year is required.' }">
+                    </app-inputs>
+                  </div>
+
+                  <div class="col-5 col-md-3">
+                    <app-inputs type="percent" label="Marks" placeholder="e.g. 85" formControlName="marks"
+                      [isRequired]="true" [errorMessages]="{ required: 'Marks are required.' }">
+                    </app-inputs>
+                  </div>
+
+                  <div class="col-2 col-md-1 sc-del-col">
+                    <span class="sc-del-label-spacer"></span>
+                    <button class="sc-del-btn" type="button" (click)="removeEducation(i)"
+                      [style.visibility]="educationArray.length > 1 ? 'visible' : 'hidden'" aria-label="Remove row">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6l-1 14H6L5 6" />
+                        <path d="M10 11v6" />
+                        <path d="M14 11v6" />
+                        <path d="M9 6V4h6v2" />
+                      </svg>
+                    </button>
+                  </div>
+
+                </div>
+              </div>
+              }
+            </div>
+          </section>
+
+          <section class="sc-card">
+            <div class="sc-card-header">
+              <h2 class="sc-section-title">Professional Information</h2>
+              <div class="d-flex align-items-center gap-2">
+                <img src="./assets/images/add_image.svg" (click)="addProfessional()"
+                  [style.opacity]="canAddProfessional ? '1' : '0.35'"
+                  [style.cursor]="canAddProfessional ? 'pointer' : 'not-allowed'"
+                  [title]="canAddProfessional ? 'Add experience' : 'Maximum ' + maxProfessional + ' entries allowed'"
+                  alt="Add professional experience" />
+              </div>
+            </div>
+
+            @if (professionalArray.length === 0) {
+            <div class="sc-array-rows">
+              <p class="sc-hint-text mt-3" style="text-align:center; padding: 16px 0;">
+                No experience added. If you are a fresher, you may leave this section empty.
+              </p>
+            </div>
+            }
+
+            <div formArrayName="professional" class="sc-array-rows">
+              @for (row of professionalArray.controls; track $index; let i = $index) {
+              <div class="sc-array-row" [formGroupName]="i">
+                <div class="row g-2">
+
+                  <div class="col-12 col-md-4">
+                    <app-inputs type="text" label="Company Name" placeholder="Company Name" formControlName="company"
+                      [isRequired]="true" [maxlength]="maxChars"
+                      [errorMessages]="{ required: 'Company name is required.', maxlength: 'Max 250 chars.' }">
+                    </app-inputs>
+                  </div>
+
+                  <div class="col-12 col-md-3">
+                    <app-inputs type="text" label="Your Role" placeholder="Your Role" formControlName="role"
+                      [isRequired]="true" [maxlength]="maxChars"
+                      [errorMessages]="{ required: 'Role is required.', maxlength: 'Max 250 chars.' }">
+                    </app-inputs>
+                  </div>
+
+                  <div class="col-5 col-md-2">
+                    <app-inputs type="date" label="From" [isRequired]="true" formControlName="from"
+                      [attr.max]="todayDate">
+                    </app-inputs>
+                  </div>
+
+                  <div class="col-5 col-md-2">
+                    <app-inputs type="date" label="To" formControlName="to" [attr.max]="todayDate">
+                    </app-inputs>
+                  </div>
+
+                  <div class="col-2 col-md-1 sc-del-col">
+                    <span class="sc-del-label-spacer"></span>
+                    <button class="sc-del-btn" type="button" (click)="removeProfessional(i)" aria-label="Remove row">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6l-1 14H6L5 6" />
+                        <path d="M10 11v6" />
+                        <path d="M14 11v6" />
+                        <path d="M9 6V4h6v2" />
+                      </svg>
+                    </button>
+                  </div>
+
+                </div>
+              </div>
+              }
+            </div>
+          </section>
+
+          <section class="sc-card">
+            <h2 class="sc-section-title">Skills &amp; Expertise</h2>
+
+            @if (isLoadingCategories) {
+            <div class="sc-skeleton-wrap">
+              @for (s of [1,2,3,4,5]; track s) {
+              <span class="sc-skeleton sc-skeleton--tag"></span>
+              }
+            </div>
+            }
+
+            @if (!isLoadingCategories && allCategories.length === 0 && !form.get('applyingFor')?.value) {
+            <p class="sc-hint-text">Please select a service type above to see available skills.</p>
+            }
+
+            @if (!isLoadingCategories && allCategories.length > 0) {
+            <div class="sc-tags-wrap">
+              @for (cat of allCategories; track cat.id) {
+              <span class="sc-tag" [class.sc-tag--selected]="cat.selected" (click)="toggleCategory(cat)">{{ cat.name
+                }}</span>
+              }
+            </div>
+            }
+
+            @if (!isLoadingCategories && allCategories.length === 0 && form.get('applyingFor')?.value) {
+            <p class="sc-hint-text">No skills found for the selected service type.</p>
+            }
+          </section>
+
+          <section class="sc-card">
+            <h2 class="sc-section-title">Services Offered</h2>
+
+            @if (isLoadingSubCategories) {
+            <div class="sc-skeleton-wrap">
+              @for (s of [1,2,3,4,5,6]; track s) {
+              <span class="sc-skeleton sc-skeleton--tag"></span>
+              }
+            </div>
+            }
+
+            @if (!isLoadingSubCategories && allSubCategories.length === 0 && selectedCategories.length === 0) {
+            <p class="sc-hint-text">Select one or more skills above to see available services.</p>
+            }
+
+            @if (!isLoadingSubCategories && allSubCategories.length > 0) {
+            <div class="sc-tags-wrap">
+              @for (sub of allSubCategories; track sub.id) {
+              <span class="sc-tag" [class.sc-tag--selected]="sub.selected" (click)="toggleSubCategory(sub)">{{ sub.name
+                }}</span>
+              }
+            </div>
+            }
+
+            @if (!isLoadingSubCategories && allSubCategories.length === 0 && selectedCategories.length > 0) {
+            <p class="sc-hint-text">No services found for the selected skills.</p>
+            }
+          </section>
+
+          <!-- 6. Languages (min 1, max 5) -->
+          <section class="sc-card">
+            <div class="sc-card-header">
+              <h2 class="sc-section-title">Languages</h2>
+              <div class="d-flex align-items-center gap-2">
+                <img src="./assets/images/add_image.svg" (click)="addLanguage()"
+                  [style.opacity]="canAddLanguage ? '1' : '0.35'"
+                  [style.cursor]="canAddLanguage ? 'pointer' : 'not-allowed'"
+                  [title]="canAddLanguage ? 'Add language' : 'Maximum ' + maxLanguages + ' entries allowed'"
+                  alt="Add language" />
+              </div>
+            </div>
+
+            <div formArrayName="languages" class="sc-array-rows">
+              @for (row of languagesArray.controls; track $index; let i = $index) {
+              <div class="sc-array-row" [formGroupName]="i">
+                <div class="row g-2">
+
+                  <div class="col-5">
+                    <app-inputs type="select" label="Language" formControlName="language" [isRequired]="true"
+                      [options]="getAvailableLanguages(i)" [errorMessages]="{ required: 'Please select a language.' }">
+                    </app-inputs>
+                  </div>
+
+                  <div class="col-5">
+                    <app-inputs type="select" label="Proficiency" formControlName="proficiency" [isRequired]="true"
+                      [options]="[{ label: 'Basic', value: 'basic' }, { label: 'Intermediate', value: 'intermediate' }, { label: 'Fluent', value: 'fluent' }, { label: 'Native', value: 'native' }]"
+                      [errorMessages]="{ required: 'Please select proficiency level.' }">
+                    </app-inputs>
+                  </div>
+
+                  <div class="col-2 sc-del-col">
+                    <span class="sc-del-label-spacer"></span>
+                    <button class="sc-del-btn" type="button" (click)="removeLanguage(i)"
+                      [style.visibility]="languagesArray.length > 1 ? 'visible' : 'hidden'" aria-label="Remove row">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6l-1 14H6L5 6" />
+                        <path d="M10 11v6" />
+                        <path d="M14 11v6" />
+                        <path d="M9 6V4h6v2" />
+                      </svg>
+                    </button>
+                  </div>
+
+                </div>
+              </div>
+              }
+            </div>
+          </section>
+
+          <section class="sc-card">
+            <h2 class="sc-section-title">Attachments</h2>
+
+            <div class="sc-drop-zone" [class.sc-drop-zone--disabled]="attachments.length >= maxAttach"
+              (dragover)="onDragOver($event)" (drop)="onDrop($event)">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4540E1" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" class="mb-2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <p class="sc-drop-text">
+                Drag and drop here, or
+                <label class="sc-choose-link" [class.sc-choose-link--disabled]="attachments.length >= maxAttach">
+                  choose files
+                  <input type="file" multiple hidden accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg"
+                    (change)="onAttachmentSelected($event)" [disabled]="attachments.length >= maxAttach" />
+                </label>
+              </p>
+              <p class="sc-drop-hint">PDF, DOC, DOCX, TXT, PNG, JPG &nbsp;·&nbsp; Max 20 MB each</p>
+              <p class="sc-drop-count">{{ attachments.length }} / {{ maxAttach }} files</p>
+            </div>
+
+            @if (attachPartialMsg) {
+            <p class="sc-hint-text mt-2" style="color: #4540E1; font-weight: 600;">
+              ℹ️ {{ attachPartialMsg }}
+            </p>
+            }
+
+            @if (sizeError) {
+            <p class="sc-error-text mt-2">One or more files exceed 20 MB and were skipped.</p>
+            }
+
+            @if (typeError) {
+            <p class="sc-error-text mt-1">Only PDF, DOC, DOCX, TXT, PNG, JPG files are accepted.</p>
+            }
+
+            @if (attachLimitErr && !attachPartialMsg) {
+            <p class="sc-error-text mt-1">Maximum {{ maxAttach }} attachments allowed.</p>
+            }
+
+            @if (attachments.length > 0) {
+            <ul class="sc-attach-list">
+              @for (item of attachments; track item.objectUrl; let i = $index) {
+              <li class="sc-attach-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4540E1" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+                <a class="sc-attach-name" [href]="item.objectUrl" target="_blank" rel="noopener noreferrer">{{
+                  item.file.name }}</a>
+                <span class="sc-attach-size">{{ item.sizeLabel }}</span>
+                <button class="sc-attach-remove" type="button" (click)="removeAttachment(i)" aria-label="Remove">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.5"
+                    stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
+              </li>
+              }
+            </ul>
+            }
+          </section>
+
+          @if (submitError) {
+          <p class="sc-error-text mb-3">{{ submitError }}</p>
+          }
+
+          <div class="sc-form-actions">
+            <button class="sc-btn-cancel" type="button" (click)="goToHome()">Cancel</button>
+            <button class="sc-btn-apply" type="submit" [disabled]="isSubmitting">
+              {{ isSubmitting ? 'Submitting…' : 'Apply' }}
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="sc-footer">
+    <div class="sc-container d-flex align-items-center justify-content-between w-100">
+      <span>© Copyright 2026 HomeCare</span>
+      <img src="./assets/images/app-icon.png" alt="" style="height:20px">
+    </div>
+  </footer>
+
+</div>

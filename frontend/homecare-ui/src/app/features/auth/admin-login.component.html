@@ -1,0 +1,43 @@
+<div class="container-fluid p-0">
+  <div class="row g-0 min-vh-100">
+    <div class="col-lg-7 d-flex align-items-center justify-content-center left-section">
+      <div class="login-content">
+        <h2 class="brand-title text-center">H<span>o</span>meCare</h2>
+
+        <h4 class="main-heading text-center">Sign in to continue</h4>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+          <div class="mb-3 position-relative">
+            <app-inputs
+              label="Email"
+              type="email"
+              formControlName="email"
+              [errorMessages]="messages.VALIDATION.EMAIL"
+            ></app-inputs>
+          </div>
+
+          <div class="mb-2 position-relative">
+            <app-inputs
+              type="password"
+              label="Password"
+              formControlName="password"
+              [errorMessages]="messages.VALIDATION.PASSWORD"
+            ></app-inputs>
+          </div>
+          <div class="text-end mb-4">
+            <a [routerLink]="'/' + forgotPwRoute" class="text-decoration-none forgot-link"
+              >Forgot Password?</a
+            >
+          </div>
+
+          <app-primary-button [fullWidth]="true">
+            <span *ngIf="!isSubmitting">Sign In</span>
+            <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm"></span>
+          </app-primary-button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-5 d-none d-lg-block image-section"></div>
+  </div>
+</div>

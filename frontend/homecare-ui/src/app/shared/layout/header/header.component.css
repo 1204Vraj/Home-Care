@@ -1,0 +1,66 @@
+.navbar-brand {
+    font-size: 1.5rem;
+}
+
+.brand-highlight {
+    color: #4540E1;
+}
+
+.navbar-toggler {
+    padding: 0;
+    border: none;
+}
+
+.nav-link.active-link {
+    color: #4540E1 !important;
+    font-weight: 600;
+}
+
+.dropdown-toggle::after {
+    content: none;
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: 86%;
+    right: 0;
+    left: auto;
+    transform: translateX(-9px);
+    min-width: 180px;
+    border-radius: 10px;
+}
+
+.dropdown-item:active {
+    color: #4540E1;
+    background-color: transparent;
+}
+
+.dropdown-item {
+    font-size: 0.9rem;
+}
+
+/* ... keep your existing styles ... */
+
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        position: absolute;
+        top: 100%; /* Positions it directly below the header bar */
+        left: 0;
+        right: 0;
+        z-index: 1050; /* Ensures it stays above main content */
+        background-color: #ffffff;
+        padding: 0 1.5rem 1.5rem 1.5rem;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        border-bottom-left-radius: 15px;
+        border-bottom-right-radius: 15px;
+    }
+
+    /* Adjust list items for mobile spacing */
+    .navbar-nav {
+        text-align: center;
+    }
+
+    .profile-dropdown {
+        transform: translateX(80px);
+    }
+}

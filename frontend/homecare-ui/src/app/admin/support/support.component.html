@@ -1,0 +1,19 @@
+<div class="page-wrapper">
+  <div class="page-header">
+    <h4 class="page-title">Support</h4>
+    <app-filter [filters]="filterFields" (filter)="applyFilter($event)"></app-filter>
+  </div>
+
+  <div class="card-section">
+    <app-grid
+      [columns]="columns"
+      [data]="tickets"
+      [totalRecords]="totalRecords"
+      [currentPage]="page"
+      [pageSize]="pageSize"
+      (pageChange)="onPageChange($event)"
+      (pageSizeChange)="onPageSizeChange($event)"
+      (sortChange)="onSortChange($event)"
+    ></app-grid>
+  </div>
+</div>

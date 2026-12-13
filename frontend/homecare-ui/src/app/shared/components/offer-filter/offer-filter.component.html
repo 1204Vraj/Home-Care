@@ -1,0 +1,74 @@
+<!-- Filter Button -->
+<app-secondary-button [src]="'assets/icons/filter.svg'" (onButtonClick)="open()">
+  Filter
+</app-secondary-button>
+
+
+<!-- Custom Offcanvas -->
+<div class="filter-overlay" [class.show]="isOpen" (click)="close()">
+
+  <div class="filter-panel" [class.show]="isOpen" (click)="$event.stopPropagation()">
+
+    <!-- Header -->
+    <div class="filter-header">
+      <span class="filter-title">Filter</span>
+      <span class="close-icon" (click)="close()">✕</span>
+    </div>
+
+    <!-- Discount -->
+    <div class="mb-4">
+      <app-inputs type="percent" label="Coupon Discount"
+        name="filterDiscount"
+        [(ngModel)]="model.discountPercent"
+        min="0.01"
+        max="99.99"
+        [errorMessages]="discountErrors">
+      </app-inputs>
+    </div>
+
+    <!-- Coupon Applied Slider -->
+    <div class="mb-4">
+
+      <label class="fw-semibold mb-3 d-block">
+        Coupon Applied
+      </label>
+
+      <div class="slider-wrapper">
+        <ngx-slider [(value)]="model.minAppliedCount" [(highValue)]="model.maxAppliedCount"
+          [options]="appliedSliderOptions">
+        </ngx-slider>
+
+        <div class="d-flex justify-content-between small text-muted mb-3">
+          <span>0</span>
+          <span>99,999</span>
+        </div>
+      </div>
+
+      <!-- Availability Toggle -->
+      <div class="mb-4 d-flex justify-content-between align-items-center">
+        <label class="fw-semibold">Availability</label>
+
+        <!-- Custom Toggle -->
+        <label class="custom-toggle">
+          <input type="checkbox" [(ngModel)]="model.isActive">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <!-- Buttons -->
+      <div class="row mt-4">
+        <div class="col-6 ps-0">
+          <app-secondary-button [fullWidth]="true" (onButtonClick)="clear()">
+            Cancel
+          </app-secondary-button>
+        </div>
+
+        <div class="col-6">
+          <app-primary-button [fullWidth]="true" (onButtonClick)="applyFilter()">
+            Filter
+          </app-primary-button>
+        </div>
+      </div>
+
+    </div>
+  </div>

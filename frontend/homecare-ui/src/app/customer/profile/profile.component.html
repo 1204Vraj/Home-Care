@@ -1,0 +1,123 @@
+<div class="profile-wrapper">
+  <h2 class="profile-title">My Profile</h2>
+  <div class="profile-card">
+    <div class="profile-row">
+      <div class="phone-group">
+        <div class="profile-item">
+          <img src="assets/icons/Phone.svg" class="icon" />
+          <span class="profile-text">{{ customer.contactNumber }}</span>
+        </div>
+        <app-secondary-button [rounded]="true" (click)="openPhonePopup()">
+          {{ customer.contactNumber ? 'Change' : 'Add' }}
+        </app-secondary-button>
+      </div>
+      <div class="divider"></div>
+      <div class="profile-item">
+        <img src="assets/icons/EnvelopeSimple.svg" class="icon" />
+        <span class="profile-text">{{ customer.email }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="address-card">
+    <div class="address-header">
+      <h3>Saved Address</h3>
+      <app-secondary-button [rounded]="true" (click)="openAddAddress()">
+        <img src="assets/icons/Plus (1).svg" alt="plus icon">
+        Add
+      </app-secondary-button>
+    </div>
+
+    @if (addresses.length === 0) {
+      <div class="empty-address">No saved addresses found.</div>
+    }
+
+    @for (address of displayedAddresses; track address.id; let i = $index) {
+      <div class="address-row">
+        <div class="address-info">
+          <p class="address-line">
+            {{ address.houseNumber ? address.houseNumber + ', ' : '' }}{{ address.addressLine }}
+          </p>
+          <p class="address-location">
+            {{ address.city }}, {{ address.state }}, {{ address.country }}
+          </p>
+        </div>
+
+        <div class="menu-container">
+          <span class="menu-btn" (click)="$event.stopPropagation(); toggleMenu(i)">⋮</span>
+          @if (activeMenuIndex === i) {
+            <div class="menu-dropdown">
+              <div class="menu-item"
+                   (click)="$event.stopPropagation(); openEditAddress(address)">
+                Edit
+              </div>
+              <div class="menu-item"
+                   (click)="$event.stopPropagation(); openDeleteConfirm(address)">
+                Delete
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
+@if (showPhonePopup) {
+<div class="modal-backdrop" (click)="cancelPhone()"></div>
+<div class="modal-container">
+  <div class="modal-box">
+    <div class="modal-header-row">
+      <h5 class="modal-title-text">Change Mobile Number</h5>
+      <button class="btn-close-custom" (click)="cancelPhone()">
+        <img src="assets/icons/crossicon.svg" alt="close" />
+      </button>
+    </div>
+    <div class="modal-body-content">
+      <app-inputs
+        label="New Mobile Number"
+        type="mobile"
+        [(ngModel)]="newPhone"
+        [errorMessages]="{
+          required: 'Mobile number required',
+          pattern: 'Enter valid 10 digit number'
+        }"
+      >
+      </app-inputs>
+    </div>
+    <div class="modal-footer-row">
+      <app-primary-button [fullWidth]="true" (click)="savePhone()"> Save </app-primary-button>
+    </div>
+  </div>
+</div>
+}
+@if (deleteTarget) {
+  <div class="modal-backdrop" (click)="cancelDelete()"></div>
+  <div class="modal-container">
+    <div class="confirm-box">
+      <h5 class="confirm-title">Delete Address</h5>
+      <p class="confirm-msg">
+        Are you sure you want to delete
+        <strong>
+          {{ deleteTarget.houseNumber ? deleteTarget.houseNumber + ', ' : '' }}{{ deleteTarget.addressLine }}
+        </strong>?
+        This action cannot be undone.
+      </p>
+      <div class="confirm-actions">
+        <button class="btn-cancel-confirm" (click)="cancelDelete()">Cancel</button>
+        <button class="btn-delete-confirm" [disabled]="isDeleting" (click)="confirmDelete()">
+          {{ isDeleting ? 'Deleting...' : 'Delete' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+@if (showAddAddressPopup) {
+  <app-select-address-modal
+    [editAddress]="selectedAddress"
+    [startView]="startView"
+    (onClose)="closeAddAddress()"
+    (onSelected)="onAddressSelected($event)">
+  </app-select-address-modal>
+}

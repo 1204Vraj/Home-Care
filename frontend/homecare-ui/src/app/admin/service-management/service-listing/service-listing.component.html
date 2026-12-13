@@ -1,0 +1,194 @@
+<div class="filter-body">
+  <div class="page-wrapper">
+    <div class="page-header d-flex justify-content-between align-items-center">
+      <h2 class="page-title">Service Management</h2>
+      <app-primary-button (onButtonClick)="openAddServiceTypeModal()" [src]="'assets/icons/Plus.svg'"> Add</app-primary-button>
+    </div>
+    <div class="card-section">
+      <div *ngFor="let type of serviceTypes" class="service-type-block">
+        <div
+          class="service-type-card"
+          [class.active]="selectedServiceTypeId === type.id"
+          (click)="onServiceTypeSelected(type.id)"
+        >
+          <div class="service-type-left">
+            <span class="drag-handle">⠿</span>
+            <img
+              [src]="type.imageUrl || 'assets/icons/default_service_icon.svg'"
+              class="service-type-icon"
+              (error)="type.imageUrl = 'assets/icons/default_service_icon.svg'"
+            />
+            <span class="service-type-title">
+              {{ type.name }}
+            </span>
+          </div>
+          <div class="service-type-right">
+            <span
+              *ngIf="selectedServiceTypeId === type.id"
+              class="accordion-icon-btn"
+              (click)="openManageModal(type, $event)"
+            >
+              <i class="bi bi-plus-circle icon-plus-circle"></i>
+            </span>
+            <span *ngIf="selectedServiceTypeId !== type.id" class="accordion-icon-btn chevron">
+              <i class="bi bi-chevron-down icon-chevron"></i>
+            </span>
+            <span *ngIf="selectedServiceTypeId === type.id" class="accordion-icon-btn chevron">
+              <i class="bi bi-chevron-up icon-chevron"></i>
+            </span>
+          </div>
+        </div>
+
+        <div *ngIf="selectedServiceTypeId === type.id" class="service-expand-content">
+          <div *ngIf="loadingCategories" class="loading-state">
+            <i class="bi bi-arrow-repeat spin-icon"></i>
+            <p>Loading categories...</p>
+          </div>
+
+          <div *ngIf="categories.length === 0 && !loadingCategories" class="empty-state">
+            <i class="bi bi-folder2 empty-icon"></i>
+            <p class="empty-title">No Categories Found</p>
+            <p class="empty-subtitle">
+              No categories have been added under
+              <strong>{{ type.name }}</strong> yet.
+            </p>
+          </div>
+
+          <ng-container *ngIf="categories.length > 0 && !loadingCategories">
+            <div class="subcategory-pills">
+              <div
+                *ngFor="let cat of categories"
+                class="pill"
+                [class.active]="selectedCategoryId === cat.id"
+                (click)="onCategorySelected(cat.id)"
+              >
+                <span class="pill-drag">⠿</span>
+                <span class="pill-name">{{ cat.name }}</span>
+                <span class="pill-count" *ngIf="cat.serviceCount != null">
+                  {{ cat.serviceCount }}
+                </span>
+              </div>
+            </div>
+
+            <div *ngIf="loadingSubCategories" class="loading-state">
+              <i class="bi bi-arrow-repeat spin-icon"></i>
+              <p>Loading subcategories...</p>
+            </div>
+
+            <div
+              *ngIf="
+                subCategories.length === 0 && selectedCategoryId !== null && !loadingSubCategories
+              "
+              class="empty-state"
+            >
+              <i class="bi bi-folder2-open empty-icon"></i>
+              <p class="empty-title">No Subcategories Found</p>
+              <p class="empty-subtitle">
+                No subcategories have been added under
+                <strong>{{ selectedCategoryName }}</strong> yet.
+              </p>
+            </div>
+
+            <ng-container *ngIf="subCategories.length > 0 && !loadingSubCategories">
+              <div
+                class="table-header d-flex justify-content-between align-items-center"
+                *ngIf="selectedCategoryName"
+              >
+                <h5 class="category-title mb-0">{{ selectedCategoryName }} Services</h5>
+                <div class="d-flex gap-2 align-items-center">
+                  <app-service-filter
+                    [subCategoryOptions]="subCategoryOptions"
+                    (filterApplied)="onFilterApplied($event)"
+                  ></app-service-filter>
+                  <app-primary-button (onButtonClick)="addService()" [src]="'assets/icons/Plus.svg'"> Add</app-primary-button>
+                </div>
+              </div>
+
+              <div *ngIf="loadingServices" class="loading-state">
+                <i class="bi bi-arrow-repeat spin-icon"></i>
+                <p>Loading services...</p>
+              </div>
+
+              <app-services-table
+                *ngIf="
+                  selectedSubCategoryId !== null &&
+                  services.length > 0 &&
+                  tableVisible &&
+                  !loadingServices
+                "
+                [services]="services"
+                [totalRecords]="serviceTotalCount"
+                [currentPage]="servicePage"
+                [pageSize]="servicePageSize"
+                (delete)="deleteService($event)"
+                (edit)="editService($event)"
+                (toggleAvailability)="onToggleAvailability($event)"
+                (pageChange)="onServicePageChange($event)"
+                (pageSizeChange)="onServicePageSizeChange($event)"
+              ></app-services-table>
+
+              <div
+                *ngIf="selectedSubCategoryId !== null && services.length === 0 && !loadingServices"
+                class="empty-state"
+              >
+                <i class="bi bi-inbox empty-icon"></i>
+                <p class="empty-title">No Services Found</p>
+                <p class="empty-subtitle">
+                  No services available for
+                  <strong>{{ selectedCategoryName }}</strong> yet.
+                </p>
+              </div>
+            </ng-container>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+
+    <div
+      appInfiniteScroll
+      (scrolledToBottom)="loadMoreServiceTypes()"
+      class="scroll-sentinel"
+    ></div>
+    <div *ngIf="loadingServiceTypes" class="loading-state">
+      <i class="bi bi-arrow-repeat spin-icon"></i>
+      <p>Loading more...</p>
+    </div>
+  </div>
+</div>
+
+<app-service-master-data
+  [serviceTypes]="serviceTypes"
+  [isAddModalOpen]="isAddModalOpen"
+  [isManageModalOpen]="isManageModalOpen"
+  [managingServiceType]="managingServiceType"
+  (addModalClosed)="isAddModalOpen = false"
+  (manageModalClosed)="onManageModalClosed()"
+  (serviceTypeSaved)="onServiceTypeSaved()"
+  (categorySaved)="onCategorySaved($event)"
+></app-service-master-data>
+
+<div class="modal-overlay" *ngIf="showConfirmModal" (click)="closeConfirmModal()">
+  <div class="confirm-modal" (click)="$event.stopPropagation()">
+    <div class="confirm-icon-wrap">
+      <i *ngIf="confirmModal.type === 'delete'" class="bi bi-trash3 confirm-icon"></i>
+      <i *ngIf="confirmModal.type === 'toggle'" class="bi bi-exclamation-circle confirm-icon"></i>
+    </div>
+
+    <h4 class="confirm-title">{{ confirmModal.title }}</h4>
+    <p class="confirm-message">{{ confirmModal.message }}</p>
+
+    <div class="confirm-actions">
+      <button class="btn-cancel-modal" (click)="closeConfirmModal()">Cancel</button>
+      <button class="btn-confirm-modal" (click)="onConfirmAction()">
+        {{ confirmModal.confirmText }}
+      </button>
+    </div>
+  </div>
+</div>
+<app-service-form
+  *ngIf="isFormVisible"
+  [serviceId]="editingServiceId"
+  [categoryId]="selectedCategoryId ?? undefined"
+  (saved)="onFormSaved()"
+  (closed)="onFormClosed()"
+></app-service-form>

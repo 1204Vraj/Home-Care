@@ -1,0 +1,90 @@
+<app-secondary-button [src]="'assets/icons/filter.svg'" (onButtonClick)="open()">
+  Filter
+</app-secondary-button>
+
+<div class="filter-overlay" [class.show]="isOpen" (click)="close()">
+  <div class="filter-panel" [class.show]="isOpen" (click)="$event.stopPropagation()">
+    <div class="filter-header">
+      <span class="filter-title">Filter</span>
+      <span class="close-icon" (click)="close()">✕</span>
+    </div>
+
+    <div class="mb-3">
+      <app-inputs
+        type="select"
+        label="Service Type"
+        [(ngModel)]="selectedServiceType"
+        [options]="serviceTypeOptions"
+        (openedChange)="onServiceTypeDropdownOpened($event)"
+      />
+    </div>
+
+    <div class="mb-3">
+      <app-inputs type="date" label="Date" [(ngModel)]="selectedDate" />
+    </div>
+
+    <div class="mb-3">
+      <app-time-picker [(ngModel)]="selectedTime"></app-time-picker>
+    </div>
+
+    <div class="mb-4">
+      <label class="filter-label">
+        Booked Services
+      </label>
+      <ngx-slider
+        [(value)]="minBookings"
+        [(highValue)]="maxBookings"
+        [options]="bookingsSliderOptions"
+      />
+      <div class="range-limits">
+        <span>0</span>
+        <span>99</span>
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <label class="filter-label">
+        Amount
+      </label>
+      <ngx-slider [(value)]="minAmount" [(highValue)]="maxAmount" [options]="amountSliderOptions" />
+      <div class="range-limits">
+        <span>$0</span>
+        <span>$99,999</span>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <app-inputs
+        type="select"
+        label="Payment Method"
+        [(ngModel)]="selectedPaymentMethod"
+        [options]="paymentMethodOptions"
+      >
+      </app-inputs>
+    </div>
+
+    <div class="mb-4">
+      <app-inputs
+        type="select"
+        label="Status"
+        [(ngModel)]="selectStatus"
+        [options]="bookingStatusOptions"
+      >
+      </app-inputs>
+    </div>
+<div>      <div class="row gap-0">
+        <div class="col-6 g-6">
+          <app-secondary-button [fullWidth]="true" (onButtonClick)="cancel()">
+            Cancel
+          </app-secondary-button>
+        </div>
+        <div class="col-6 g-6">
+          <app-primary-button [fullWidth]="true" (onButtonClick)="applyFilter()">
+            Filter
+          </app-primary-button>
+        </div>
+      </div></div>
+
+ 
+  </div>
+</div>

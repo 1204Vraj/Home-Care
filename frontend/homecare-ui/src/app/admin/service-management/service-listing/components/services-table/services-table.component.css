@@ -1,0 +1,118 @@
+:host {
+  display: block;
+  margin-top: 4px;
+  overflow-x: auto;
+  min-width: 0;
+}
+
+div{
+  position: relative; 
+  overflow-x: auto; 
+  min-width: 0;
+}
+
+app-grid {
+  background: white;
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 0;
+  display: block;
+  min-width: 0;
+}
+
+:host ::ng-deep .table-container {
+  max-height: 380px;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+  padding: 0;
+  border-radius: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #e5e7eb transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+:host ::ng-deep .table-container::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+:host ::ng-deep .table-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+:host ::ng-deep .table-container::-webkit-scrollbar-thumb {
+  background: #e5e7eb;
+  border-radius: 4px;
+}
+:host ::ng-deep .table-container::-webkit-scrollbar-thumb:hover {
+  background: #d1d5db;
+}
+
+:host ::ng-deep .table {
+  width: 100%;
+  min-width: 600px;
+  margin: 0;
+  border-collapse: collapse;
+}
+
+:host ::ng-deep .table thead th {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 2;
+  border-bottom: 1.5px solid #e5e7eb;
+  white-space: nowrap;
+}
+:host ::ng-deep .table thead tr {
+  border-bottom: 1.5px solid #e5e7eb;
+}
+:host ::ng-deep .table th {
+  font-size: 13px;
+  color: #6b7280;
+  padding: 10px 14px;
+  background: #fff;
+  border: none;
+  white-space: nowrap;
+}
+:host ::ng-deep .table tbody tr {
+  border-bottom: 1px solid #f3f4f6;
+  transition: background 0.15s ease;
+}
+:host ::ng-deep .table tbody tr:last-child {
+  border-bottom: none;
+}
+:host ::ng-deep .table tbody tr:hover {
+  background: #fafafa;
+}
+:host ::ng-deep .table td {
+  font-size: 13px;
+  color: #111827;
+  padding: 12px 14px;
+  border: none;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+:host ::ng-deep .form-check.form-switch {
+  pointer-events: all;
+  cursor: pointer;
+}
+:host ::ng-deep .form-check-input[type='checkbox'] {
+  pointer-events: all;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  :host ::ng-deep .table-container {
+    max-height: 300px;
+  }
+  :host ::ng-deep .table th,
+  :host ::ng-deep .table td {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  :host ::ng-deep .table th,
+  :host ::ng-deep .table td {
+    padding: 7px 8px;
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,96 @@
+<div class="offer-header">
+  <h3 class="page-title">Service Partners</h3>
+  <div class="header-actions">
+    <app-service-partner-filter
+      [serviceTypeOptions]="serviceTypeOptions"
+      (apply)="onFilterApply($event)"
+    >
+    </app-service-partner-filter>
+  </div>
+</div>
+
+<app-grid
+  [columns]="columns"
+  [data]="partners"
+  [totalRecords]="totalCount"
+  [currentPage]="page"
+  [pageSize]="pageSize"
+  [trackByField]="'id'"
+  [actionItems]="getActionItems.bind(this)"
+  (pageChange)="onPageChange($event)"
+  (pageSizeChange)="onPageSizeChange($event)"
+  (sortChange)="onSort($event)"
+  (edit)="onToggleStatus($event)"
+  (delete)="onDeletePartner($event)"
+  (rowClick)="onRowClick($event)"
+>
+</app-grid>
+@if (showToggleModal) {
+<div class="modal fade show d-block" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">
+          {{ selectedPartner?.status === ServicePartnerStatus.Active ? 'Inactivate' : 'Activate' }}
+          Service Partner
+        </h5>
+        <button type="button" class="btn-close" (click)="closeToggleModal()"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="mb-4 fs-6">
+          Are you sure you want to
+          <strong>{{
+            selectedPartner?.status === ServicePartnerStatus.Active ? 'inactivate' : 'activate'
+          }}</strong>
+          <strong> {{ selectedPartner?.fullName }}</strong
+          >?
+        </p>
+        <div class="d-flex gap-3">
+          <app-secondary-button
+            class="w-100"
+            [fullWidth]="true"
+            (onButtonClick)="closeToggleModal()"
+          >
+            Cancel
+          </app-secondary-button>
+          <app-primary-button class="w-100" [fullWidth]="true" (onButtonClick)="confirmToggle()">
+            Confirm
+          </app-primary-button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop fade show"></div>
+} @if (showDeleteModal) {
+<div class="modal fade show d-block" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">Delete Service Partner</h5>
+        <button type="button" class="btn-close" (click)="closeDeleteModal()"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="mb-4 fs-6">
+          Are you sure you want to delete
+          <strong>{{ selectedPartner?.fullName }}</strong
+          >?
+        </p>
+        <div class="d-flex gap-3">
+          <app-secondary-button
+            class="w-100"
+            [fullWidth]="true"
+            (onButtonClick)="closeDeleteModal()"
+          >
+            Cancel
+          </app-secondary-button>
+          <app-primary-button class="w-100" [fullWidth]="true" (onButtonClick)="confirmDelete()">
+            Delete
+          </app-primary-button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop fade show"></div>
+}

@@ -1,0 +1,47 @@
+.admin-layout {
+  background-color: #f3f4f6;
+  overflow: hidden;
+}
+
+.layout-right {
+  background-color: #f3f4f6;
+  min-width: 0;
+  overflow: hidden;
+  width: 0;
+  flex: 1 1 0;
+}
+
+.main-content {
+  transition: margin-left 0.3s ease;
+  height: 100%;
+  background: #f3f4f6;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-width: 0;
+}
+
+.main-content.collapsed {
+  margin-left: 80px;
+}
+
+@media (max-width: 992px) {
+  .main-content {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 16px !important;
+  }
+}
+@media (max-width: 480px) {
+  .main-content {
+    padding: 12px !important;
+  }
+}
+@media (max-width: 360px) {
+  .main-content {
+    padding: 8px !important;
+  }
+}

@@ -1,0 +1,21 @@
+<div class="admin-layout d-flex vh-100">
+  <!-- Sidebar -->
+  <app-sidebar
+    [mobileOpen]="mobileOpen"
+    (closeSidebar)="mobileOpen = false">
+  </app-sidebar>
+
+  <!-- Right Side -->
+  <div class="layout-right d-flex flex-column flex-grow-1">
+
+    <!-- Header -->
+    <app-admin-header (menuClick)="mobileOpen = !mobileOpen"></app-admin-header>
+
+    <!-- Main Content -->
+    <div class="main-content flex-grow-1 p-4 overflow-auto">
+      <router-outlet></router-outlet>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,93 @@
+<div class="stm-wrapper">
+
+  <app-service-type-header [serviceTypeId]="serviceTypeId" (searchQuery)="onSearchQuery($event)">
+  </app-service-type-header>
+
+  <div class="stm-body">
+
+    <app-left-nav [serviceTypeId]="serviceTypeId" [clearSelection]="!!activeSearchQuery" (subCategorySelected)="onSubCategorySelected($event)">
+    </app-left-nav>
+
+    <div class="stm-cards-panel">
+
+      @if (selectedSubCategory || activeSearchQuery) {
+      <div class="panel-header">
+        @if (activeSearchQuery) {
+        <h2>Search results for <span class="search-term">&ldquo;{{ activeSearchQuery }}&rdquo;</span></h2>
+        <p>{{ totalCount }} Service{{ totalCount !== 1 ? 's' : '' }}</p>
+        } @else {
+        <h2>{{ selectedSubCategory!.name }}</h2>
+        <p>{{ totalCount }} Service{{ totalCount !== 1 ? 's' : '' }}</p>
+        }
+      </div>
+      }
+
+      @if (isLoading) {
+      <div class="state-box">
+        <div class="spinner"></div>
+        <span>Loading services...</span>
+      </div>
+      }
+
+      @if (hasError && !isLoading) {
+      <div class="state-box error">
+        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+        <p>Something went wrong. Please try again.</p>
+      </div>
+      }
+
+      @if (hasNoSearchResults) {
+      <div class="state-box empty">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ccc"
+          stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <p>No services found for <strong>&ldquo;{{ activeSearchQuery }}&rdquo;</strong></p>
+        <span class="empty-hint">Try a different keyword</span>
+      </div>
+      }
+
+      @if (!isLoading && !hasError && visibleServices.length === 0 && selectedSubCategory && !activeSearchQuery) {
+      <div class="state-box empty">
+        <p>No services available for this category.</p>
+      </div>
+      }
+
+      @if (showSelectPrompt && visibleServices.length === 0) {
+      <div class="state-box empty">
+        <p>Select a category to browse services.</p>
+      </div>
+      }
+
+      @if (!isLoading && !hasError && visibleServices.length > 0) {
+      <div class="cards-list">
+        @for (svc of visibleServices; track svc.id) {
+        <app-cards [service]="svc"></app-cards>
+        }
+      </div>
+      }
+
+      @if (isLoadingMore) {
+      <div class="load-more-box">
+        <div class="spinner-sm"></div>
+        <span>Loading more...</span>
+      </div>
+      }
+
+      @if (!isLoading && !isLoadingMore && !hasMore && visibleServices.length > 0) {
+      <div class="all-loaded">
+        ✓ All {{ totalCount }} services loaded
+      </div>
+      }
+
+      <div #sentinel class="sentinel"></div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,167 @@
+<div class="offer-header">
+  <h3 class="page-title">Customers</h3>
+  <div class="header-actions">
+    <app-customer-filter (apply)="onFilterApply($event)"></app-customer-filter>
+    <app-primary-button (onButtonClick)="openAddModal()" [src]="'assets/icons/Plus.svg'">
+      Add
+    </app-primary-button>
+  </div>
+</div>
+
+<app-grid
+  [columns]="columns"
+  [data]="customers"
+  [totalRecords]="totalCount"
+  [currentPage]="page"
+  [pageSize]="pageSize"
+  [trackByField]="'id'"
+  [actionItems]="getActionItems.bind(this)"
+  (pageChange)="onPageChange($event)"
+  (pageSizeChange)="onPageSizeChange($event)"
+  (sortChange)="onSort($event)"
+  (edit)="onEditAction($event)"
+  (delete)="onDeleteCustomer($event)"
+  (rowClick)="onRowClick($event)"
+>
+</app-grid>
+
+@if (showAddModal) {
+<div class="modal fade show d-block" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">Add Customer</h5>
+        <button type="button" class="btn-close" (click)="closeAddModal()"></button>
+      </div>
+      <div class="modal-body">
+        <form #addForm="ngForm">
+          <div class="mb-3">
+            <app-inputs
+              type="text"
+              label="Name"
+              name="addName"
+              [(ngModel)]="newCustomer.name"
+              [isRequired]="true"
+              required
+              maxlength="100"
+              [errorMessages]="{ required: 'Name is Required', maxlength: 'Name is too long.' }"
+            >
+            </app-inputs>
+          </div>
+          <div class="mb-3">
+            <app-inputs
+              type="mobile"
+              label="Mobile Number"
+              name="addMobile"
+              [(ngModel)]="newCustomer.contactNumber"
+              maxlength="15"
+            >
+            </app-inputs>
+          </div>
+          <div class="mb-4">
+            <app-inputs
+              type="email"
+              label="Email"
+              name="addEmail"
+              [(ngModel)]="newCustomer.email"
+              [isRequired]="true"
+              required
+              email
+              maxlength="100"
+              [errorMessages]="{
+                required: 'Email is Required',
+                email: 'Please enter a valid email address.'
+              }"
+            >
+            </app-inputs>
+          </div>
+          <div class="d-flex gap-3">
+            <app-secondary-button
+              class="w-100"
+              [fullWidth]="true"
+              (onButtonClick)="closeAddModal()"
+            >
+              Cancel
+            </app-secondary-button>
+            <app-primary-button
+              class="w-100"
+              [fullWidth]="true"
+              (onButtonClick)="saveCustomer(addForm)"
+            >
+              Save
+            </app-primary-button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop fade show"></div>
+} @if (showBlockModal) {
+<div class="modal fade show d-block" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">
+          {{ selectedCustomer?.status === CustomerStatus.Active ? 'Block' : 'Unblock' }} Customer
+        </h5>
+        <button type="button" class="btn-close" (click)="closeBlockModal()"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="mb-4 fs-6">
+          Are you sure you want to
+          <strong>{{
+            selectedCustomer?.status === CustomerStatus.Active ? 'block' : 'unblock'
+          }}</strong>
+          <strong> {{ selectedCustomer?.name }}</strong
+          >?
+        </p>
+        <div class="d-flex gap-3">
+          <app-secondary-button
+            class="w-100"
+            [fullWidth]="true"
+            (onButtonClick)="closeBlockModal()"
+          >
+            Cancel
+          </app-secondary-button>
+          <app-primary-button class="w-100" [fullWidth]="true" (onButtonClick)="confirmBlock()">
+            Confirm
+          </app-primary-button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop fade show"></div>
+} @if (showDeleteModal) {
+<div class="modal fade show d-block" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">Delete Customer</h5>
+        <button type="button" class="btn-close" (click)="closeDeleteModal()"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="mb-4 fs-6">
+          Are you sure you want to delete
+          <strong>{{ selectedCustomer?.name }}</strong
+          >?
+        </p>
+        <div class="d-flex gap-3">
+          <app-secondary-button
+            class="w-100"
+            [fullWidth]="true"
+            (onButtonClick)="closeDeleteModal()"
+          >
+            Cancel
+          </app-secondary-button>
+          <app-primary-button class="w-100" [fullWidth]="true" (onButtonClick)="confirmDelete()">
+            Delete
+          </app-primary-button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop fade show"></div>
+}

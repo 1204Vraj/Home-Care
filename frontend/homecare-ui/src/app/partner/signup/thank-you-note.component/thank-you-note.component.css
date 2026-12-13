@@ -1,0 +1,72 @@
+.logo {
+    color: #1a1a2e;
+    cursor: pointer;
+}
+
+.content-card {
+    width: 100%;
+    max-width: 480px;
+    height: 154;
+    padding-bottom: 30px;
+    gap: 40px;
+
+}
+
+.thank-title {
+    font-size: clamp(16px, 3vw, 20px);
+    font-weight: 800;
+    color: #1a1a2e;
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 8px;
+
+}
+
+.thank-subtitle {
+    font-size: clamp(13px, 3vw, 14px);
+    font-weight: 550;
+    color: #6b7280;
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 0;
+}
+
+.btn-pill {
+    border-radius: 40px;
+    gap: 10px;
+    padding: 12px 24px 14px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    min-width: 160px;
+    width: 214px;
+
+}
+
+.btn-outline-primary {
+    border: 1.5px solid #3b3db1;
+    color: #3b3db1;
+    background-color: #ffffff;
+}
+
+.btn-outline-primary:hover {
+    background-color: #f0f0fb;
+    color: #3b3db1;
+    border-color: #3b3db1;
+}
+
+.btn-primary-custom {
+    background-color: #3b3db1;
+    color: #ffffff;
+    border: none;
+}
+
+.btn-primary-custom:hover {
+    background-color: #3032a0;
+    color: #ffffff;
+}
+
+@media (max-width: 480px) {
+    .btn-pill {
+        width: 100%;
+        min-width: unset;
+    }
+}

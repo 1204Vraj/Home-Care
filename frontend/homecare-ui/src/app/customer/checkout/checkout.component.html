@@ -1,0 +1,188 @@
+<div class="checkout-page">
+  <div class="checkout-header">
+    <span class="brand">H<span>o</span>meCare</span>
+    <!-- <button class="back-btn" (click)="goBack()">← Back</button> -->
+     <app-button-primary-outline  [rounded]="true" [src]="'assets/images/ArrowLeft.svg'" (click)="goBack()">
+Back
+</app-button-primary-outline>
+  </div>
+
+  <div class="checkout-body">
+    <div class="checkout-left">
+      <div class="step-row">
+        <div class="step-indicator">
+          <div class="step-icon" [class.done]="isLoggedIn">
+            <img [src]="bookingForIcon" alt="booking" />
+          </div>
+          <div class="step-connector" [class.done]="isLoggedIn"></div>
+        </div>
+        <div class="step-card">
+          <div class="step-content">
+            <h4>Booking For</h4>
+            @if (!isLoggedIn) {
+              <button class="primary-btn" (click)="showSignInModal = true">Sign In</button>
+            } @else {
+              <p>{{ userEmail }}</p>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row" [class.locked]="!isLoggedIn">
+        <div class="step-indicator">
+          <div class="step-icon" [class.done]="!!selectedAddress">
+            <img [src]="addressIcon" alt="address" />
+          </div>
+          <div class="step-connector" [class.done]="!!selectedAddress"></div>
+        </div>
+        <div class="step-card">
+          <div class="step-content">
+            @if (!selectedAddress) {
+              <h4>Address</h4>
+              @if (isLoggedIn) {
+                <button
+                  class="primary-btn"
+                  [disabled]="!isLoggedIn"
+                  (click)="showAddressModal = true"
+                >
+                  Select Address
+                </button>
+              }
+            } @else {
+              <div class="step-header-row">
+                <h4>Address</h4>
+                <button class="edit-btn" (click)="showAddressModal = true">Edit</button>
+              </div>
+              <p>{{ selectedAddress.addressLine }}, {{ selectedAddress.city }}...</p>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row" [class.locked]="!selectedAddress">
+        <div class="step-indicator">
+          <div class="step-icon" [class.done]="!!selectedSlot">
+            <img [src]="slotIcon" alt="slot" />
+          </div>
+          <div class="step-connector" [class.done]="!!selectedSlot"></div>
+        </div>
+        <div class="step-card">
+          <div class="step-content">
+            @if (!selectedSlot) {
+              <h4>Slot</h4>
+              @if (selectedAddress) {
+                <button
+                  class="primary-btn"
+                  [disabled]="!selectedAddress"
+                  (click)="showSlotModal = true"
+                >
+                  Book Slot
+                </button>
+              }
+            } @else {
+              <div class="step-header-row">
+                <h4>Slot</h4>
+                <button class="edit-btn" (click)="showSlotModal = true">Edit</button>
+              </div>
+              <p>{{ selectedSlot.displaySlot }}</p>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="step-row" [class.locked]="!selectedSlot">
+        <div class="step-indicator">
+          <div class="step-icon" [class.done]="!!selectedPayment">
+            <img [src]="paymentIcon" alt="payment" />
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-content">
+            @if (!selectedPayment) {
+              <h4>Payment Method</h4>
+              @if (selectedSlot) {
+                <button
+                  class="primary-btn"
+                  [disabled]="!selectedSlot"
+                  (click)="showPaymentModal = true"
+                >
+                  Select Payment Method
+                </button>
+              }
+            } @else {
+              <div class="step-header-row">
+                <h4>Payment Method</h4>
+                <button class="edit-btn" (click)="showPaymentModal = true">Edit</button>
+              </div>
+              <p>{{ selectedPayment.displayName }}</p>
+            }
+          </div>
+        </div>
+      </div>
+
+      @if (isLoggedIn && selectedAddress && selectedSlot && selectedPayment) {
+        <div class="row">
+          <div class="col-3"></div>
+          <div class="col-6 mb-3">
+            <app-primary-button
+              [rounded]="true"
+              [fullWidth]="true"
+              class="pay-btn mb-3"
+              (click)="pay()"
+            >
+              Pay $ {{ totalAmount | number: '1.2-2' }}
+            </app-primary-button>
+          </div>
+          <div class="col-3"></div>
+        </div>
+      }
+    </div>
+
+    <app-payment-summary
+      class="payment-summary-grid-item"
+      [serviceId]="serviceId"
+      [appliedCoupon]="appliedCoupon"
+      [selectedCurrency]="selectedCurrency"
+      (couponApplied)="onCouponApplied($event)"
+      (totalChanged)="onTotalChanged($event)"
+    >
+    </app-payment-summary>
+
+    <div class="cancel-policy">
+      <h5>Cancellation policy</h5>
+      <p>
+        Free cancellations if done more than 12 hrs before the service or if a professional isn't
+        assigned. A fee will be charged otherwise.
+      </p>
+      <a href="#">Learn More</a>
+    </div>
+  </div>
+</div>
+
+@if (showSignInModal) {
+  <app-sign-in-modal
+    (onClose)="showSignInModal = false"
+    (onOtpSent)="showSignInModal = false; showOtpModal = true"
+  />
+}
+@if (showOtpModal) {
+  <app-otp-verify-modal (onClose)="showOtpModal = false" (onVerified)="onVerified()" />
+}
+@if (showAddressModal) {
+  <app-select-address-modal
+    (onClose)="showAddressModal = false"
+    (onSelected)="onAddressSelected($event)"
+  />
+}
+@if (showSlotModal) {
+  <app-book-slot-modal
+    [serviceId]="serviceId"
+    (onClose)="showSlotModal = false"
+    (onSaved)="onSlotSaved($event)"
+  />
+}
+@if (showPaymentModal) {
+  <app-select-payment-method-modal
+    (onClose)="showPaymentModal = false"
+    (onSaved)="onPaymentSaved($event)"
+  />
+}

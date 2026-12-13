@@ -1,0 +1,226 @@
+@if (!isLoading && !error && partner) {
+  <div class="spd-header">
+    <div class="spd-header-left">
+      <button class="spd-back-btn" (click)="goBack()">
+        <img src="assets/icons/ArrowLeft.svg" alt="left_arrow">
+      </button>
+
+      <div class="spd-header-identity">
+        <div class="spd-avatar-wrap">
+          <img
+            [src]="getProfileImageUrl()"
+            [alt]="partner.fullName"
+            class="spd-avatar"
+            (error)="onAvatarError($event)"
+          />
+        </div>
+      
+        <div class="spd-name-group">
+          <div class="spd-name-row">
+            <h1 class="spd-title">{{ partner.fullName }}</h1>
+      
+            @if (currentStatus === 'Active' || currentStatus === 'Inactive') {
+              <span class="verified-badge">
+                <img src="/assets/images/Verified.svg" alt="verified" />
+                Verified
+              </span>
+            }
+          </div>
+          <div class="spd-service-type">
+            {{ partner.serviceTypeName }}
+          </div>
+        </div>
+      </div>
+    </div>
+    @if (showApproveReject) {
+      <div class="spd-header-right">
+        <button class="spd-btn spd-btn-reject"
+                [disabled]="isRejecting || isApproving"
+                (click)="reject()">
+          @if (!isRejecting) {
+            <img src="assets/icons/X (1).svg" alt="cross_icon">
+            Reject
+          } @else {
+            <span class="spd-inline-spinner spd-inline-spinner--red"></span>
+          }
+        </button>
+        <button class="spd-btn spd-btn-approve"
+                [disabled]="isApproving || isRejecting"
+                (click)="approve()">
+          @if (!isApproving) {
+            
+            <img src="assets/icons/Check_1.svg" alt="check_icon">
+            Approve
+          } @else {
+            <span class="spd-inline-spinner spd-inline-spinner--green"></span>
+          }
+        </button>
+      </div>
+    }
+  </div>
+}
+
+<div class="spd-page">
+
+  @if (isLoading) {
+    <div class="spd-loading">
+      <div class="spd-spinner"></div>
+      <p>Loading…</p>
+    </div>
+  }
+
+  @if (!isLoading && error) {
+    <div class="spd-error">
+      <p>{{ error }}</p>
+      <button class="spd-btn-back-text" (click)="goBack()">← Go Back</button>
+    </div>
+  }
+
+  @if (!isLoading && !error && partner) {
+    <div>
+      <div class="spd-card">
+
+        <div class="spd-grid-4">
+          <div class="spd-field">
+            <span class="spd-label">ID</span>
+            <span class="spd-value">{{ partner.displayId }}</span>
+          </div>
+          <div class="spd-field">
+            <span class="spd-label">Name</span>
+            <span class="spd-value">{{ partner.fullName }}</span>
+          </div>
+          <div class="spd-field">
+            <span class="spd-label">Mobile Number</span>
+            <span class="spd-value">{{ partner.mobile }}</span>
+          </div>
+          <div class="spd-field">
+            <span class="spd-label">Email</span>
+            <span class="spd-value">{{ partner.email }}</span>
+          </div>
+        </div>
+
+        <div class="spd-divider"></div>
+
+        <div class="spd-grid-4">
+          <div class="spd-field">
+            <span class="spd-label">Address</span>
+            <span class="spd-value">{{ partner.permanentAddress }}</span>
+          </div>
+          <div class="spd-field">
+            <span class="spd-label">Job</span>
+            <span class="spd-value">{{ partner.serviceTypeName }}</span>
+          </div>
+          <div class="spd-field">
+            <span class="spd-label">Work Experience</span>
+            <span class="spd-value">{{ getTotalExperience() }}</span>
+          </div>
+        </div>
+
+        <div class="spd-divider"></div>
+
+        <div class="spd-grid-2-skills">
+          <div class="spd-field">
+            <span class="spd-label">Skills</span>
+            <div class="spd-tags">
+              @for (s of partner.skills; track s.categoryId) {
+                <span class="spd-tag">
+                  <span class="spd-tag-dot"></span>{{ s.categoryName }}
+                </span>
+              } @empty {
+                <span class="spd-empty">—</span>
+              }
+            </div>
+          </div>
+          <div class="spd-field">
+            <span class="spd-label">Services Offered:</span>
+            <div class="spd-tags">
+              @for (sv of partner.servicesOffered; track sv.subCategoryId) {
+                <span class="spd-tag">
+                  <span class="spd-tag-dot"></span>{{ sv.subCategoryName }}
+                </span>
+              } @empty {
+                <span class="spd-empty">—</span>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="spd-divider"></div>
+
+        <div class="spd-grid-2-skills">
+          <div class="spd-field">
+            <span class="spd-label">Languages Spoken</span>
+            <div class="spd-tags">
+              @for (l of partner.languages; track l.id) {
+                <span class="spd-tag">
+                  <span class="spd-tag-dot"></span>{{ l.language }}
+                </span>
+              } @empty {
+                <span class="spd-empty">—</span>
+              }
+            </div>
+          </div>
+          <div class="spd-field">
+            <span class="spd-label">Status</span>
+            <span class="spd-status-badge" [ngClass]="getStatusClass(currentStatus)">
+              <span class="spd-status-dot-icon"></span>{{ currentStatus }}
+            </span>
+          </div>
+        </div>
+
+      </div>
+      @if (partner.experiences.length) {
+        <div class="spd-section">
+          <h2 class="spd-section-title">Previous Job Experience</h2>
+          <div class="spd-exp-grid">
+            @for (exp of partner.experiences; track exp.id) {
+              <div class="spd-exp-card">
+                <div class="spd-exp-main">
+                  <div class="spd-exp-company">{{ exp.companyName }}</div>
+                  <div class="spd-exp-years">
+                    {{ getExperienceParts(exp).value }}
+                    <span class="spd-exp-yrlabel">{{ getExperienceParts(exp).label }}</span>
+                  </div>
+                </div>
+                <div class="spd-exp-sub">
+                  <span class="spd-exp-role">{{ exp.role }}</span>
+                  <span class="spd-exp-loc">{{ exp.duration }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      @if (partner.documents.length) {
+        <div class="spd-section">
+          <h2 class="spd-section-title">Documents</h2>
+          <div class="spd-doc-grid">
+            @for (doc of partner.documents; track doc.id) {
+              <div class="spd-doc-card">
+                <div class="spd-doc-icon-wrap">
+                  <img src="assets/icons/FileDoc.svg" alt="file_icon">
+                </div>
+                <div class="spd-doc-info">
+                  <span class="spd-doc-name">{{ doc.fileName }}</span>
+                  <span class="spd-doc-size">{{ getFileSize(doc) }}</span>
+                </div>
+                <button class="spd-doc-dl" (click)="downloadDocument(doc)" title="Download">
+                  <img src="assets/images/DownloadSimple.svg" alt="download_icon">
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      @if (currentStatus === 'Active' || currentStatus === 'Inactive') {
+        <app-service-partner-grid
+          [partnerId]="partner.id"
+        ></app-service-partner-grid>
+      }
+
+    </div>
+  }
+
+</div>

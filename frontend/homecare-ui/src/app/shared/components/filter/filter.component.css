@@ -1,0 +1,83 @@
+/* Overlay */
+
+/* * {
+  font-family: 'Alexandria', sans-serif;
+} */
+
+.filter-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: flex-end;
+  transition: opacity 300ms ease-out;
+  z-index: 999;
+}
+
+/* Sliding panel */
+
+.filter-panel {
+  width: 400px;
+  height: 100%;
+  background: white;
+  padding: 20px;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+  transform: translateX(100%);
+  transition: transform 300ms ease-out;
+  z-index: 1000;
+}
+
+.filter-panel.open {
+  transform: translateX(0);
+}
+
+/* Header */
+
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.filter-title {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.close-icon {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+
+.close-icon:hover {
+  color: #111827;
+}
+
+/* Buttons */
+
+.filter-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.secondary-btn {
+  background: #eef0ff;
+  color: #4f46e5;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+}
+
+.primary-btn {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+}

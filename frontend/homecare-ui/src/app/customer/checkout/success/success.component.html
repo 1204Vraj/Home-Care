@@ -1,0 +1,121 @@
+@if (isLoading) {
+<div class="page-wrapper">
+  <div class="loading-state">
+    <div class="spinner"></div>
+    <p class="loading-text">Loading your booking…</p>
+  </div>
+</div>
+}
+
+@if (!isLoading && hasError) {
+<div class="page-wrapper">
+  <div class="error-state">
+    <div class="error-icon">!</div>
+    <p class="error-text">
+      Unable to load booking details.
+      Please visit <a class="error-link" (click)="goToMyBookings()">My Bookings</a>.
+    </p>
+  </div>
+</div>
+}
+
+@if (!isLoading && !hasError && booking; as b) {
+<div class="page-wrapper">
+
+  <header class="navbar">
+    <img src="./assets/images/logo.svg" alt="">
+  </header>
+
+  <main class="content">
+
+    <div class="page-heading">
+      <h1 class="heading-title">Thanks for choosing HomeCare</h1>
+      <p class="heading-sub">Your <strong>{{ b.serviceCategoryName }}</strong> booking is confirmed</p>
+    </div>
+
+    <div class="card">
+
+      <div class="card-header-row">
+        <span class="card-label">Booking Details</span>
+        <button class="invoice-btn" (click)="downloadInvoice()" [disabled]="invoiceDownloading">
+          <img src="./assets/images/DownloadSimple.svg" alt="">
+          {{ invoiceDownloading ? 'Preparing…' : 'Invoice' }}
+        </button>
+      </div>
+
+      <div class="solid-sep"></div>
+
+      <div class="service-block">
+        <p class="service-name">{{ b.serviceName }}</p>
+        <p class="service-dur">{{ durationLabel }}</p>
+      </div>
+
+      <div class="partner-block">
+        <p class="block-label">Assigned Service Partner</p>
+
+        @if (!b.assignedPartnerName) {
+        <div class="partner-row partner-row--pending">
+          <div class="avatar avatar--ghost">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="8" r="4" stroke="#9CA3AF" stroke-width="1.8" />
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#9CA3AF" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="assigning-info">
+            <p class="assigning-primary">{{ b.assignmentStatusLabel }}</p>
+            <p class="assigning-sub">We'll notify you once a partner is assigned</p>
+          </div>
+          <span class="pulse-dot"></span>
+        </div>
+        }
+
+        @if (b.assignedPartnerName) {
+        <div class="partner-row">
+          <img class="avatar avatar--photo"
+          [src]="getPartnerImageUrl(b.assignedPartnerProfileImageUrl)"
+          [alt]="b.assignedPartnerName"
+          
+          />
+          <div class="partner-info">
+            <p class="partner-name">{{ b.assignedPartnerName }}</p>
+            <p class="partner-meta">
+              <span class="meta-role">{{ b.assignedPartnerRole }}</span>              
+            </p>
+          </div>
+          @if (b.assignedPartnerPhone) {
+          <a class="call-btn" [href]="'tel:' + b.assignedPartnerPhone" [attr.data-phone]="b.assignedPartnerPhone">
+            <img src="./assets/images/Phone.svg" alt="">
+          </a>
+          }
+        </div>
+        }
+      </div>
+
+      <div class="dashed-sep"></div>
+      <div class="detail-row">
+        <span class="detail-key">Amount Paid</span>
+        <span class="detail-val detail-val--bold">{{ formattedAmount }}</span>
+      </div>
+
+      <div class="dashed-sep"></div>
+      <div class="detail-row">
+        <span class="detail-key">Location</span>
+        <span class="detail-val">{{ b.fullAddress }}</span>
+      </div>
+
+      <div class="dashed-sep"></div>
+      <div class="detail-row">
+        <span class="detail-key">Start Date &amp; Time</span>
+        <span class="detail-val">{{ formattedDate }}, {{ formattedTime }}</span>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn btn--outline" (click)="goToAddServices()">Add Services</button>
+        <button class="btn btn--primary" (click)="goToMyBookings()">My Bookings</button>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+}

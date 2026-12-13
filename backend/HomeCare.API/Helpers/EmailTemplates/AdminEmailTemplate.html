@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+
+<body style="margin:0; padding:0; background-color:#f3f4f6; font-family:Arial, sans-serif;">
+
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f4f6; padding:30px 20px;">
+    <tr>
+      <td align="center">
+
+        <!-- Outer card -->
+        <table width="600" cellpadding="0" cellspacing="0" border="0"
+          style="background-color:#ffffff; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.05); overflow:hidden;">
+
+          <!-- Header -->
+          <tr>
+            <td align="center" style="background-color:#3b2dd6; padding:18px; border-radius:6px 6px 0 0;">
+              <span style="font-family:Arial, sans-serif; font-size:22px; font-weight:bold; color:#ffffff;">
+                HomeCare
+              </span>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding:30px 30px 10px 30px; color:#111827; font-size:15px; line-height:1.7;">
+
+              <p style="margin:0 0 14px 0;">Hello, <strong>{{name}}</strong></p>
+
+              <p style="margin:0 0 14px 0;">
+                Welcome to <strong>HomeCare</strong>! Your admin account has been created successfully.
+                Please use the credentials below to log in to your account.
+              </p>
+
+              <!-- Credentials Box -->
+              <table width="100%" cellpadding="0" cellspacing="0" border="0"
+                style="margin:24px 0; background-color:#eef2ff; border-radius:8px; padding:4px 0;">
+                <tr>
+                  <td style="padding:16px 24px;">
+
+                    <!-- Email Row -->
+                    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:12px;">
+                      <tr>
+                        <td style="font-size:13px; color:#6b7280; width:90px; vertical-align:top; padding-top:2px;">
+                          Email
+                        </td>
+                        <td style="font-size:15px; font-weight:bold; color:#111827; word-break:break-all;">
+                          {{email}}
+                        </td>
+                      </tr>
+                    </table>
+
+                    <!-- Divider -->
+                    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:12px;">
+                      <tr>
+                        <td style="border-top:1px solid #c7d2fe; font-size:0; line-height:0;">&nbsp;</td>
+                      </tr>
+                    </table>
+
+                    <!-- Password Row -->
+                    <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td style="font-size:13px; color:#6b7280; width:90px; vertical-align:top; padding-top:2px;">
+                          Password
+                        </td>
+                        <td style="font-size:15px; font-weight:bold; color:#3b2dd6; letter-spacing:1px;">
+                          {{password}}
+                        </td>
+                      </tr>
+                    </table>
+
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin:0 0 14px 0;">
+                For security, please change your password after your first login.
+              </p>
+
+              <p style="margin:0 0 14px 0;">
+                If you did not expect this email, please contact support immediately.
+              </p>
+
+              <p style="margin:20px 0 0 0;">
+                Thanks,<br />
+                <strong>HomeCare Team</strong>
+              </p>
+
+            </td>
+          </tr>
+
+          <!-- Divider -->
+          <tr>
+            <td style="padding:10px 30px 0 30px;">
+              <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="border-top:1px solid #e5e7eb; font-size:0; line-height:0;">&nbsp;</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td align="center" style="padding:16px 30px 24px 30px; font-size:12px; color:#9ca3af;">
+              &copy; {{year}} HomeCare. All rights reserved.
+            </td>
+          </tr>
+
+        </table>
+        <!-- /Outer card -->
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+
+</html>

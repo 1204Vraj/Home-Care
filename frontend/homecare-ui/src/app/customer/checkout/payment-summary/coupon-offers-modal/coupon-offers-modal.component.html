@@ -1,0 +1,30 @@
+<div class="modal-backdrop" (click)="close()">
+  <div class="modal-sheet" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h5>{{ couponConstants.MODAL_TITLE }}</h5>
+      <button class="modal-close-btn" (click)="close()">✕</button>
+    </div>
+
+    <div class="modal-body">
+      @for (offer of offers; track offer.id) {
+        <app-coupon-card
+          [offer]="offer"
+          [appliedCouponCode]="appliedCouponCode"
+          (onApply)="applyCoupon($event)"
+        />
+      }
+
+      @if (offerDataSource.isLoading) {
+        <div class="coupon-loading">Loading...</div>
+      }
+
+      @if (!offerDataSource.isLastPage && !offerDataSource.isLoading) {
+        <div appInfiniteScroll (scrolledToBottom)="offerDataSource.loadMore()"></div>
+      }
+
+      @if (!offerDataSource.isLoading && offers.length === 0) {
+        <div class="coupon-empty">No coupons available.</div>
+      }
+    </div>
+  </div>
+</div>

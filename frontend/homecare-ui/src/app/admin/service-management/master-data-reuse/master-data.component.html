@@ -1,0 +1,15 @@
+<app-add-service-type
+  [isOpen]="isAddModalOpen"
+  [existingNames]="serviceTypeNames"
+  (close)="onAddModalClosed()"
+  (saved)="onServiceTypeSaved()"
+/>
+
+<app-category-management
+  [isOpen]="isManageModalOpen"
+  [serviceTypeName]="managingServiceType?.name ?? ''"
+  [serviceTypeId]="managingServiceType?.id ?? null"
+  [type]="currentType"
+  (close)="onManageModalClosed()"
+  (saved)="onCategorySaved($event)"
+/>

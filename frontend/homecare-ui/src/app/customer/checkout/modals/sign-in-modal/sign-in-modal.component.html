@@ -1,0 +1,36 @@
+<div class="modal-backdrop" (click)="onClose.emit()"></div>
+<div class="modal-container">
+  <div class="modal-box">
+    <div class="modal-header-row">
+      <h5 class="modal-title-text">Sign In</h5>
+      <button class="btn-close-custom" (click)="onClose.emit()">
+        <img src="assets/icons/crossicon.svg" alt="close" />
+      </button>
+    </div>
+
+    <form [formGroup]="signInForm" (ngSubmit)="onGetOtp()" novalidate>
+      <div class="modal-body-content">
+        <div>
+          <input type="text" class="form-input" placeholder="Name" formControlName="name" />
+          @if (nameControl?.touched && nameControl?.errors?.['required']) {
+          <span class="field-error">Name is required</span>
+          }
+        </div>
+
+        <div>
+          <input type="email" class="form-input" placeholder="Email" formControlName="email" />
+          @if (emailControl?.touched && emailControl?.errors?.['required']) {
+          <span class="field-error">Email is required</span>
+          } @if (emailControl?.touched && (emailControl?.errors?.['email'] ||
+          emailControl?.errors?.['pattern'])) {
+          <span class="field-error">Enter a valid email</span>
+          }
+        </div>
+      </div>
+
+      <button type="submit" class="primary-btn" [disabled]="signInForm.invalid || isLoading">
+        @if (isLoading) { <span class="spinner-border spinner-border-sm me-2"></span> } Get OTP
+      </button>
+    </form>
+  </div>
+</div>

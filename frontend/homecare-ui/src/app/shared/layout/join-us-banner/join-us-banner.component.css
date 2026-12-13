@@ -1,0 +1,290 @@
+.join-us-section {
+    position: relative;
+    width: 100%;
+    max-width: 1350px;
+    margin: 0 auto;
+    font-family: "Montserrat";
+    margin-bottom: 120px;
+  }
+  
+  .join-us-banner {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    border-radius: 24px;
+    background: #4540E1;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(69, 64, 225, 0.30);
+  }
+  
+  .join-us-text {
+    position: absolute;
+    color: #ffffff;
+    z-index: 2;
+  }
+  
+  .join-us-title {
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 10px;
+    letter-spacing: -0.3px;
+  }
+  
+  .join-us-subtitle {
+    font-weight: 400;
+    line-height: 1.6;
+    margin: 0 0 24px;
+    opacity: 0.95;
+  }
+  
+  .btn-join-now {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFB752;
+    color: #333333;
+    font-weight: 600;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.18s ease, transform 0.15s ease;
+  }
+  
+  .btn-join-now:hover {
+    background: #f0a030;
+    transform: translateY(-2px);
+  }
+  
+  .btn-join-now:active {
+    transform: translateY(0);
+  }
+  
+  .btn-join-now:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+  
+  .join-us-image-wrap {
+    position: absolute;
+    bottom: 0;
+    background-image: url('/assets/images/join-us-worker.svg');
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: bottom right;
+    pointer-events: none;
+    z-index: 3;
+  }
+  
+  
+  /* ── XL ≥1200px — Figma exact ──   */
+  @media (min-width: 1200px) {
+    .join-us-section {
+      height: 385px;
+    }
+  
+    .join-us-banner {
+      height: 272px;
+    }
+  
+    .join-us-text {
+      top: 48px;
+      left: 60px;
+      width: 560px;
+    }
+  
+    .join-us-title {
+      font-size: 2.25rem;
+    }
+  
+    .join-us-subtitle {
+      font-size: 1rem;
+    }
+  
+    .btn-join-now {
+      height: 40px;
+      padding: 10px 28px;
+      font-size: 0.9375rem;
+    }
+  
+    .join-us-image-wrap {
+      display: block;
+      width: 506px;
+      height: 441px;
+      left: 694px;
+      right: unset;
+      bottom: -60px;
+    }
+  }
+  
+  
+  /* ── LG 992–1199px ── */
+  @media (min-width: 992px) and (max-width: 1199.98px) {
+    .join-us-section {
+      height: 360px;
+      padding: 0 24px;
+    }
+  
+    .join-us-banner {
+      height: 260px;
+      border-radius: 20px;
+    }
+  
+    .join-us-text {
+      top: 42px;
+      left: 44px;
+      width: 55%;
+    }
+  
+    .join-us-title {
+      font-size: 1.875rem;
+    }
+  
+    .join-us-subtitle {
+      font-size: 0.9375rem;
+    }
+  
+    .btn-join-now {
+      height: 40px;
+      padding: 10px 26px;
+      font-size: 0.9375rem;
+    }
+  
+    .join-us-image-wrap {
+      display: block;
+      width: 506px;
+      height: 441px;
+      right: 24px;
+      left: unset;
+      bottom: -55px;
+    }
+  }
+  
+  
+  /* ── MD 768–991px ─── */
+  @media (min-width: 768px) and (max-width: 991.98px) {
+    .join-us-section {
+      height: 280px;
+      padding: 0 20px;
+    }
+  
+    .join-us-banner {
+      height: 220px;
+      border-radius: 18px;
+    }
+  
+    .join-us-text {
+      top: 36px;
+      left: 32px;
+      width: 56%;
+    }
+  
+    .join-us-title {
+      font-size: 1.625rem;
+    }
+  
+    .join-us-subtitle {
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+  
+    .btn-join-now {
+      height: 36px;
+      padding: 8px 20px;
+      font-size: 0.875rem;
+    }
+  
+    .join-us-image-wrap {
+      display: block;
+      width: 430px;
+      height: 441px;
+      right: 10px;
+      left: unset;
+      bottom: -50px;
+    }
+  }
+  
+  
+  /* ── SM 576–767px — no image ──*/
+  @media (min-width: 576px) and (max-width: 767.98px) {
+    .join-us-section {
+      height: auto;
+      padding: 0 20px;
+    }
+  
+    .join-us-banner {
+      position: relative;
+      height: auto;
+      min-height: 180px;
+      border-radius: 18px;
+      padding: 32px 28px;
+    }
+  
+    .join-us-text {
+      position: relative;
+      top: unset;
+      left: unset;
+      width: 100%;
+    }
+  
+    .join-us-title {
+      font-size: 1.5rem;
+    }
+  
+    .join-us-subtitle {
+      font-size: 0.9375rem;
+    }
+  
+    .btn-join-now {
+      height: 38px;
+      padding: 9px 24px;
+    }
+  
+    .join-us-image-wrap {
+      display: none;
+    }
+  }
+  
+  
+  /* ── XS <576px — no image ── */
+  @media (max-width: 575.98px) {
+    .join-us-section {
+      height: auto;
+      padding: 0 16px;
+    }
+  
+    .join-us-banner {
+      position: relative;
+      height: auto;
+      min-height: 150px;
+      border-radius: 16px;
+      padding: 28px 20px;
+    }
+  
+    .join-us-text {
+      position: relative;
+      top: unset;
+      left: unset;
+      width: 100%;
+    }
+  
+    .join-us-title {
+      font-size: 1.375rem;
+    }
+  
+    .join-us-subtitle {
+      font-size: 0.875rem;
+      margin-bottom: 18px;
+    }
+  
+    .btn-join-now {
+      height: 38px;
+      padding: 9px 22px;
+      font-size: 0.875rem;
+    }
+  
+    .join-us-image-wrap {
+      display: none;
+    }
+  }

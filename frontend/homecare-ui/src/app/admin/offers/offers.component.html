@@ -1,0 +1,174 @@
+<ng-container>
+
+    <div class="offer-header">
+
+        <h3 class="page-title">Offers</h3>
+
+        <div class="header-actions">
+
+            <app-offer-filter (apply)="onFilter($event)">
+            </app-offer-filter>
+
+            <app-primary-button (onButtonClick)="openAddModal()" [src]="'assets/icons/Plus.svg'">
+                Add
+            </app-primary-button>
+
+        </div>
+
+    </div>
+
+    <app-grid [columns]="columns" [data]="offers" [isLoading]="isLoading" [totalRecords]="totalRecords"
+        [currentPage]="currentPage" [pageSize]="pageSize" [trackByField]="'id'" (pageChange)="onPageChange($event)"
+        (pageSizeChange)="onPageSizeChange($event)" (sortChange)="onSortChange($event)" (edit)="onEdit($event)"
+        (delete)="onDelete($event)">
+    </app-grid>
+
+</ng-container>
+
+<!-- Add Offer Modal -->
+<div class="modal fade" id="addOfferModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3">
+
+            <!-- Header -->
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold">Add Offer</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+
+                <div class="mb-3">
+                    <app-inputs type="text" label="Coupon Code" name="addCouponCode" [(ngModel)]="offer.couponCode"
+                        required [isRequired]=true maxlength="50" [errorMessages]="couponCodeErrors">
+                    </app-inputs>
+                </div>
+
+                <div class="mb-3">
+                    <app-inputs type="textarea" label="Coupon Description" name="addDescription"
+                        [(ngModel)]="offer.description" required [isRequired]=true maxlength="255"
+                        [errorMessages]="descriptionErrors">
+                    </app-inputs>
+                </div>
+
+                <div class="mb-4">
+                    <app-inputs type="percent" label="Coupon Discount" name="addDiscount" [(ngModel)]="offer.discount"
+                        required [isRequired]=true min="0.01" max="99.99" [errorMessages]="discountErrors">
+                    </app-inputs>
+                </div>
+
+                <div class="d-flex gap-3">
+
+                    <!-- Cancel Button -->
+                    <app-secondary-button class="w-100" [fullWidth]="true" (onButtonClick)="closeModal()">
+                        Cancel
+                    </app-secondary-button>
+
+                    <!-- Save Button -->
+                    <app-primary-button class="w-100" [fullWidth]="true" (onButtonClick)="saveOffer()">
+                        Save
+                    </app-primary-button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Offer Modal -->
+<div class="modal fade" id="editOfferModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3">
+
+            <!-- Header -->
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold">Edit Offer</h5>
+                <button type="button" class="btn-close" (click)="closeEditModal()">
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+
+                <div class="mb-3">
+                    <app-inputs type="text" label="Coupon Code" name="editCouponCode" [(ngModel)]="editOffer.couponCode"
+                        required [isRequired]=true maxlength="50" [errorMessages]="couponCodeErrors">
+                    </app-inputs>
+                </div>
+
+                <div class="mb-3">
+                    <app-inputs type="textarea" label="Coupon Description" name="editDescription"
+                        [(ngModel)]="editOffer.description" required [isRequired]=true maxlength="255"
+                        [errorMessages]="descriptionErrors">
+                    </app-inputs>
+                </div>
+
+                <div class="mb-3">
+                    <app-inputs type="percent" label="Coupon Discount" name="editDiscount"
+                        [(ngModel)]="editOffer.discount" required [isRequired]=true min="0.01" max="99.99"
+                        [errorMessages]="discountErrors">
+                    </app-inputs>
+                </div>
+
+                <div class="mb-4">
+                    <app-inputs type="select" label="Status" [(ngModel)]="editOffer.isActive"
+                        [options]="[{ label: 'Active', value: true }, { label: 'Inactive', value: false }]">
+                    </app-inputs>
+                </div>
+
+                <div class="d-flex gap-3">
+
+                    <app-secondary-button class="w-100" [fullWidth]="true" (onButtonClick)="closeEditModal()">
+                        Cancel
+                    </app-secondary-button>
+
+                    <app-primary-button class="w-100" [fullWidth]="true" (onButtonClick)="saveEditOffer()">
+                        Save
+                    </app-primary-button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Offer Modal -->
+<div class="modal fade" id="deleteOfferModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3">
+
+            <!-- Header -->
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold">Delete Offer</h5>
+                <button type="button" class="btn-close" (click)="closeDeleteModal()">
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body text-center">
+
+                <p class="mb-4 fs-6">
+                    Do you want to delete
+                    <strong>{{ deleteOfferData?.code }}</strong>?
+                </p>
+
+                <div class="d-flex gap-3">
+
+                    <app-secondary-button class="w-100" [fullWidth]="true" (onButtonClick)="closeDeleteModal()">
+                        Cancel
+                    </app-secondary-button>
+
+                    <app-primary-button class="w-100" [fullWidth]="true" (onButtonClick)="confirmDelete()">
+                        Delete
+                    </app-primary-button>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

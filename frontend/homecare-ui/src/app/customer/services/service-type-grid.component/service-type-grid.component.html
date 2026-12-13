@@ -1,0 +1,67 @@
+<div class="services-wrapper">
+
+  <section class="services-banner">
+    <img src="assets/images/massage.svg" alt="" class="banner-img" (error)="onImgError($event)" />
+    <img src="assets/images/cleaning (2).svg" alt="" class="banner-img" (error)="onImgError($event)" />
+    <img src="assets/images/ac_clean.svg" alt="" class="banner-img" (error)="onImgError($event)" />
+    <img src="assets/images/massage1.svg" alt="" class="banner-img" (error)="onImgError($event)" />
+    <img src="assets/images/electrician.svg" alt="" class="banner-img" (error)="onImgError($event)" />
+    <img src="assets/images/painting.svg" alt="" class="banner-img" (error)="onImgError($event)" />
+    <div class="banner-overlay">
+      <h1 class="banner-title">Services</h1>
+    </div>
+  </section>
+
+  <!-- Initial Loading -->
+  @if (ds.isLoading && serviceCards.length === 0) {
+    <div class="state-container">
+      <div class="spinner"></div>
+      <p>Loading services...</p>
+    </div>
+  }
+
+  <!-- Error -->
+  @if (!ds.isLoading && ds.errorMessage) {
+    <div class="state-container error">
+      <p>{{ ds.errorMessage }}</p>
+      <button class="retry-btn" (click)="ds.loadMore()">Retry</button>
+    </div>
+  }
+
+  <!-- Services Grid -->
+  @if (serviceCards.length > 0) {
+    <div class="services-grid">
+      @for (service of serviceCards; track service.id) {
+        <div class="service-card" (click)="navigateToServiceTypeMain(service)">
+          <p class="service-name">{{ service.name }}</p>
+          <div class="card-footer">
+            <div class="booking-info">
+              <span class="booking-count">{{ formatBookings(service.bookings) }}</span>
+              <span class="booking-label">Bookings</span>
+            </div>
+            <div class="service-icon">
+              <img
+                [src]="service.imageUrl || 'assets/icons/service_tab_default_icon.svg'"
+                [alt]="service.name"
+                (error)="onImgError($event)"
+              />
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Load more spinner -->
+    @if (ds.isLoading) {
+      <div class="state-container">
+        <div class="spinner"></div>
+      </div>
+    }
+
+    <!-- Sentinel -->
+    @if (!ds.isLastPage && !ds.isLoading) {
+      <div appInfiniteScroll (scrolledToBottom)="ds.loadMore()" style="height: 1px;"></div>
+    }
+  }
+
+</div>

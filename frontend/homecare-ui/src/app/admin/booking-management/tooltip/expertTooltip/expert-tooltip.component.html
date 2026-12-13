@@ -1,0 +1,19 @@
+<div class="tooltip-card" (click)="$event.stopPropagation()">
+  <div class="tooltip-header">
+    @if (expert.photoUrl) {
+      <img [src]="expert.photoUrl" class="tooltip-avatar" />
+    }
+    <div class="tooltip-info">
+      <div class="tooltip-name">{{ expert.name }}</div>
+      <div class="tooltip-role">{{ expert.role.length > 20 ? (expert.role | slice:0 : 20) + '...' : expert.role }}</div>
+    </div>
+  </div>
+
+  <div class="tooltip-actions">
+    <app-primary-button (onButtonClick)="onViewDetailsClick()">View Detail</app-primary-button>
+
+    <button class="btn" (click)="onCallClick()">
+      <img src="/assets/images/Phone.svg" />
+    </button>
+  </div>
+</div>

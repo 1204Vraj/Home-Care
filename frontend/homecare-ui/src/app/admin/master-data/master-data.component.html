@@ -1,0 +1,134 @@
+<div class="page-wrapper">
+
+  <div class="page-header">
+    <h4 class="page-title">Master Data</h4>
+  </div>
+
+  <div class="card-section">
+
+    <div class="card-header-row">
+      <h5 class="section-title">Service Types</h5>
+      <app-primary-button
+        [src]="'assets/icons/Plus.svg'"
+        (click)="openAddModal()">
+        Add
+      </app-primary-button>
+    </div>
+
+    @if (ds.isLoading && ds.items.length === 0) {
+      <div class="state-wrapper">
+        <div class="spinner"></div>
+      </div>
+    }
+
+    @if (!ds.isLoading && ds.errorMessage && ds.items.length === 0) {
+      <div class="state-wrapper text-danger">{{ ds.errorMessage }}</div>
+    }
+
+    @if (ds.items.length > 0 || (!ds.isLoading && !ds.errorMessage)) {
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th class="th-action">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of ds.items; track item.id) {
+            <tr>
+              <td>
+                <div class="name-cell">
+                  <img
+                    [src]="getImageUrl(item)"
+                    class="service-icon"
+                    [alt]="item.name"
+                    (error)="$any($event.target).src = DEFAULT_IMAGE"
+                  />
+                  <span>{{ item.name }}</span>
+                </div>
+              </td>
+              <td class="td-action">
+                <div class="menu-wrapper">
+                  <button
+                    class="btn-menu"
+                    (click)="toggleMenu(item.id); $event.stopPropagation()"
+                  >
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                  </button>
+                  @if (openMenuId === item.id) {
+                    <div class="dropdown-menu-box" (click)="$event.stopPropagation()">
+                      <button class="menu-item" (click)="openManageModal(item)">
+                        <img src="assets/icons/ListDashes.svg" alt="manage" width="18" /> Manage
+                      </button>
+                      <button class="menu-item" (click)="openEditModal(item)">
+                        <img src="assets/icons/PencilSimple.svg" alt="edit" width="18" /> Edit
+                      </button>
+                      <button class="menu-item menu-item-danger" (click)="openDeleteConfirm(item)">
+                        <img src="assets/icons/Trash.svg" alt="delete" width="18" /> Delete
+                      </button>
+                    </div>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+
+          @if (ds.items.length === 0 && !ds.isLoading) {
+            <tr>
+              <td colspan="2" class="empty-state">No service types found.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+
+    @if (ds.isLoading && ds.items.length > 0) {
+      <div class="state-wrapper">
+        <div class="spinner"></div>
+      </div>
+    }
+
+    @if (!ds.isLastPage && !ds.isLoading) {
+      <div appInfiniteScroll (scrolledToBottom)="ds.loadMore()" style="height: 1px;"></div>
+    }
+
+  </div>
+
+</div>
+
+
+<app-service-type-modal
+  [isOpen]="isModalOpen"
+  [editData]="editingServiceType"
+  (close)="closeModal()"
+  (save)="onModalSave($event)"
+/>
+
+<app-categories-modal
+  [isOpen]="isManageModalOpen"
+  [serviceTypeName]="managingServiceType?.name ?? ''"
+  [serviceTypeId]="managingServiceType?.id ?? null"
+  (close)="isManageModalOpen = false"
+/>
+
+@if (deleteTarget) {
+  <div class="modal-backdrop" (click)="cancelDelete()"></div>
+  <div class="modal-container">
+    <div class="confirm-box">
+      <h5 class="confirm-title">Delete Service Type</h5>
+      <p class="confirm-msg">
+        Are you sure you want to delete
+        <strong>{{ deleteTarget.name }}</strong>?
+        This action cannot be undone.
+      </p>
+      <div class="confirm-actions">
+        <button class="btn-cancel-confirm" (click)="cancelDelete()">Cancel</button>
+        <button class="btn-delete-confirm" [disabled]="isDeleting" (click)="confirmDelete()">
+          {{ isDeleting ? 'Deleting...' : 'Delete' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,66 @@
+<app-secondary-button [src]="'assets/icons/filter.svg'" (click)="openFilter()">
+  Filter
+</app-secondary-button>
+
+@if (isOpen) {
+<div class="filter-overlay" (click)="closeFilter()">
+  <div class="filter-panel" [class.open]="isOpen" (click)="$event.stopPropagation()">
+    <div class="filter-header">
+      <span class="filter-title">Filter</span>
+      <span class="close-icon" (click)="closeFilter()">✕</span>
+    </div>
+    <div class="filter-field">
+      <app-inputs
+        type="select"
+        label="Sub Category"
+        [options]="subCategoryOptions"
+        [ngModel]="values['subCategoryName']"
+        (ngModelChange)="values['subCategoryName'] = $event"
+      ></app-inputs>
+    </div>
+    <div class="filter-field">
+      <label class="filter-label">Price</label>
+      <ngx-slider
+        [(value)]="minPrice"
+        [(highValue)]="maxPrice"
+        [options]="sliderOptions"
+      ></ngx-slider>
+      <div class="slider-range-labels">
+        <span>$0</span>
+        <span>$99,999</span>
+      </div>
+    </div>
+    <div class="filter-field">
+        <app-inputs
+          type="select"
+          label="Availability"
+          [options]="availabilityOptions"
+          [ngModel]="values['isActive']"
+          (ngModelChange)="values['isActive'] = $event"
+        ></app-inputs>
+    </div>
+    <div class="filter-field">
+        <app-inputs
+          type="number"
+          label="Commission (%)"
+          [ngModel]="values['commission']"
+          (ngModelChange)="values['commission'] = $event"
+        ></app-inputs>
+    </div>
+    <div>
+      <div class="row gap-0">
+        <div class="col-6 p-2">
+          <app-secondary-button [fullWidth]="true" (onButtonClick)="onCancel()">
+            Cancel
+          </app-secondary-button>
+        </div>
+        <div class="col-6 p-2">
+          <app-primary-button [fullWidth]="true" (onButtonClick)="applyFilter()">
+            Filter
+          </app-primary-button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}

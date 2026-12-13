@@ -1,0 +1,203 @@
+.stm-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 70px);
+  padding: 24px 300px 0;
+  box-sizing: border-box;
+  background: #fff;
+  font-family: 'Alexandria', sans-serif;
+}
+
+.stm-body {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+}
+
+.stm-cards-panel {
+  flex: 1;
+  padding: 28px 0 60px 36px;
+  min-width: 0;
+}
+
+.panel-header {
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.panel-header h2 {
+  font-family: 'Alexandria', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #333333;
+  margin: 0 0 4px;
+  letter-spacing: -0.3px;
+}
+
+.panel-header p {
+  font-family: 'Alexandria', sans-serif;
+  font-size: 13px;
+  color: #888;
+  font-weight: 500;
+  margin: 0;
+}
+
+.search-term {
+  color: #4f46e5;
+}
+
+.state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  color: #999;
+  font-family: 'Alexandria', sans-serif;
+  font-size: 15px;
+  gap: 12px;
+  text-align: center;
+}
+
+.state-box.error {
+  color: #e53e3e;
+}
+
+.state-box.empty {
+  color: #aaa;
+}
+
+.empty-hint {
+  font-size: 13px;
+  color: #bbb;
+  font-family: 'Alexandria', sans-serif;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #eee;
+  border-top-color: #4f46e5;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.spinner-sm {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid #eee;
+  border-top-color: #4f46e5;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cards-list {
+  padding-bottom: 16px;
+}
+
+.load-more-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 0;
+  font-family: 'Alexandria', sans-serif;
+  font-size: 13px;
+  color: #888;
+}
+
+.all-loaded {
+  text-align: center;
+  padding: 20px 0 40px;
+  font-family: 'Alexandria', sans-serif;
+  font-size: 12px;
+  color: #bbb;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.sentinel {
+  height: 1px;
+  width: 100%;
+}
+
+@media (max-width: 1440px) {
+  .stm-wrapper {
+    padding: 24px 220px 0;
+  }
+}
+
+@media (max-width: 1280px) {
+  .stm-wrapper {
+    padding: 24px 160px 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .stm-wrapper {
+    padding: 20px 100px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .stm-wrapper {
+    padding: 16px 20px 0; 
+  }
+
+  .stm-body {
+    flex-direction: column;
+    align-items: stretch; 
+  }
+
+  app-left-nav {
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .stm-cards-panel {
+    padding: 0; 
+    width: 100%;
+  }
+}
+
+@media (max-width: 425px) {
+  .stm-wrapper {
+    padding: 12px 16px 0; 
+  }
+
+  .stm-body {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  app-left-nav {
+    display: block; 
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .stm-cards-panel {
+    padding: 0; 
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .stm-wrapper {
+    padding: 10px 12px 0;
+  }
+
+  .panel-header h2 {
+    font-size: 15px;
+  }
+}

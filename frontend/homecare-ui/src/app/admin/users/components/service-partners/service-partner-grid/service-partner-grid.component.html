@@ -1,0 +1,18 @@
+<div class="spg-section">
+  <div class="spg-header">
+    <h2 class="spg-title">Assigned Services</h2>
+    <app-filter [filters]="filterFields" (filter)="onFilter($event)"></app-filter>
+  </div>
+
+  @if (isLoading) {
+  <div class="spg-loading">
+    <div class="spg-spinner"></div>
+  </div>
+  }
+
+  @if (!isLoading) {
+  <app-grid [columns]="columns" [data]="data" [totalRecords]="totalRecords" [currentPage]="currentPage"
+    [pageSize]="pageSize" [trackByField]="'bookingId'" [actionItems]="[]" (pageChange)="onPageChange($event)"
+    (pageSizeChange)="onPageSizeChange($event)" (sortChange)="onSortChange($event)"></app-grid>
+  }
+</div>

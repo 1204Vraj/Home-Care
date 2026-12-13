@@ -1,0 +1,59 @@
+.left-section {
+  background-color: #f8f9fa;
+  font-family: 'Montserrat';
+}
+
+.login-content {
+  width: 100%;
+  max-width: 380px;
+}
+
+.brand-title {
+  font-weight: 850;
+  font-size: 28px;
+  margin-bottom: 20px;
+  letter-spacing: 1.5px;
+}
+
+.brand-title span {
+  color: #3b2dd6;
+}
+
+.main-heading {
+  font-weight: 600;
+  margin-bottom: 30px;
+  font-size: 25px;
+}
+
+.forgot-link {
+  font-size: 13px;
+  color: #6c757d;
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: 15px;
+  display: inline-block;
+}
+
+.image-section {
+  position: relative;
+  background-image: url('/assets/images/adminLogin_design.png');
+  background-size: cover;
+  background-position: 75% center;
+  height: 100vh;
+  overflow: hidden;
+  opacity: 0.9;
+}
+
+.image-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #110593;
+  mix-blend-mode: color;
+}
+
+@media (max-width: 425px) {
+  .left-section {
+    padding: 2rem 1rem;
+  }
+}

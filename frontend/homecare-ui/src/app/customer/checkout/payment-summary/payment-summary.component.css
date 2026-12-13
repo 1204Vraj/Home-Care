@@ -1,0 +1,329 @@
+.summary-title,
+.offers-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 12px;
+}
+
+.summary-card {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+.summary-row span {
+  font-weight: 400;
+  font-size: 14px;
+}
+.summary-row span:first-child {
+  color: #555;
+}
+
+.summary-row span:last-child {
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.summary-divider {
+  border: none;
+  border-top: 1px solid #f0f0f0;
+  margin: 12px 0;
+}
+
+.summary-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 12px;
+}
+
+.discount-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.discount-label {
+  font-size: 14px;
+  color: #555;
+}
+
+.discount-label strong {
+  color: #4540e1;
+  font-weight: 700;
+}
+
+.discount-row .discount-value {
+  color: #189e3c !important;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.amount-to-pay-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333333;
+}
+
+.amount-to-pay-row span {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.remove-coupon-btn {
+  background: none;
+  border: none;
+  color: #e53e3e;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+  margin-top: 8px;
+  display: block;
+  width: 100%;
+  text-align: right;
+}
+
+.offers-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.offers-header h5 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.coupon-cards-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+  padding-right: 36px;
+}
+
+.coupon-cards-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.summary-loading {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.coupon-scroll-wrapper {
+  position: relative;
+
+  overflow-x: clip;
+  overflow-y: visible;
+  width: 100%;
+}
+
+app-coupon-card {
+  display: block;
+  flex-shrink: 0;
+}
+
+.scroll-arrow-btn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-60%);
+  background: #ffffff;
+  border: 1px solid #e8e8e8;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: -4px 0 8px rgba(0, 0, 0, 0.06);
+  z-index: 2;
+  padding: 0;
+}
+
+.scroll-arrow-btn.left {
+  left: -2px;
+}
+
+.scroll-arrow-btn.left img{
+  transform: rotate(180deg)
+}
+
+.scroll-arrow-btn.right {
+  right: 0;
+}
+
+
+
+@media (max-width: 480px) {
+  .summary-title,
+  .offers-title {
+    margin-top: 10px;
+    font-size: 15px;
+    /* margin-bottom: 10px; */
+  }
+
+  .summary-card {
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+
+  .summary-row {
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .summary-row span {
+    font-size: 13px;
+  }
+
+  .summary-total-row {
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .amount-to-pay-row span {
+    font-size: 13px;
+  }
+
+  .discount-label {
+    font-size: 13px;
+  }
+
+  .discount-value {
+    font-size: 13px;
+  }
+
+  .offers-header h5 {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 375px) {
+  .summary-title,
+  .offers-title {
+    /* margin-top: 20px; */
+    font-size: 14px;
+    /* margin-bottom: 10px; */
+  }
+
+  .summary-card {
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .summary-row {
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+
+  .summary-total-row {
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .summary-divider {
+    margin: 8px 0;
+  }
+
+  .amount-to-pay-row {
+    font-size: 13px;
+  }
+
+  .discount-label,
+  .discount-value {
+    font-size: 12px;
+  }
+
+  .remove-coupon-btn {
+    font-size: 11px;
+  }
+
+  .offers-header h5 {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 320px) {
+  .summary-title,
+  .offers-title {
+    /* margin-top: 20px; */
+    font-size: 13px;
+    /* margin-bottom: 10px; */
+  }
+
+  .view-all {
+    width: 6px;
+  }
+
+  .summary-card {
+    padding: 10px;
+    border-radius: 9px;
+    margin-bottom: 16px;
+  }
+
+  .summary-row {
+    font-size: 11px;
+    margin-bottom: 15px;
+  }
+
+  .summary-total-row {
+    font-size: 12px;
+    margin-bottom: 15px;
+  }
+
+  .summary-divider {
+    margin: 7px 0;
+  }
+
+  .amount-to-pay-row {
+    font-size: 12px;
+  }
+
+  .discount-row span {
+    font-size: 13px !important;
+  }
+
+  .remove-coupon-btn {
+    font-size: 10px;
+  }
+
+  .offers-header h5 {
+    font-size: 11px;
+  }
+
+  .coupon-cards-scroll {
+    gap: 8px;
+  }
+}
+@media (max-width: 425px) {
+  .view-all {
+    width: 8em;
+  }
+}

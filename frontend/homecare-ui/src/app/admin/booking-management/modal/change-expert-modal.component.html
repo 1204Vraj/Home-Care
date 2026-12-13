@@ -1,0 +1,78 @@
+<div class="modal-overlay">
+  <div class="modal-box change-expert-modal">
+    <div class="modal-header">
+      <h3>Change Expert</h3>
+      <button class="close-btn" (click)="cancel()">✕</button>
+    </div>
+
+    <!-- Assigned Expert -->
+    <div class="current-expert-section">
+      <p class="section-label">Assigned Expert</p>
+      <div class="expert-row">
+        @if (currentExpertPhotoUrl) {
+          <img [src]="currentExpertPhotoUrl" [alt]="currentExpertName" class="expert-photo" />
+        } @else {
+          <div class="expert-photo-placeholder">{{ currentExpertName.charAt(0) }}</div>
+        }
+        <div class="expert-info">
+          <span class="expert-name">{{ currentExpertName }}</span>
+          <span class="verified-badge">
+            {{ currentExpertServiceType }} &bull;
+            <img src="/assets/images/Verified.svg" alt="verified" />
+            Verified
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="available-section">
+      <p class="section-label">Available Expert</p>
+
+      @if (isLoading) {
+        <div class="modal-loading">Loading experts...</div>
+      } @else if (availablePartners.length === 0) {
+        <div class="modal-empty">No available experts.</div>
+      } @else {
+        <div class="partner-list">
+          @for (partner of availablePartners; track partner.id) {
+            <div
+              class="partner-item"
+              [class.selected]="selectedPartnerId === partner.id"
+              (click)="selectPartner(partner.id)"
+            >
+              @if (partner.profileImageUrl) {
+                <img
+                  [src]="partner.profileImageUrl"
+                  [alt]="partner.fullName"
+                  class="expert-photo"
+                />
+              } @else {
+                <div class="expert-photo-placeholder">{{ partner.fullName.charAt(0) }}</div>
+              }
+              <div class="expert-info">
+                <span class="expert-name">{{ partner.fullName }}</span>
+                <span class="expert-service">
+                  {{ partner.serviceType }} &bull;
+                  <img src="/assets/images/Verified.svg" alt="verified" />
+                  <span class="verified-badge"> Verified</span>
+                </span>
+              </div>
+              <input
+                type="radio"
+                [checked]="selectedPartnerId === partner.id"
+                (click)="selectPartner(partner.id)"
+              />
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-secondary" (click)="cancel()">Cancel</button>
+      <button class="btn-primary"  [disabled]="!isSelectionChanged" (click)="confirm()">
+        Change
+      </button>
+    </div>
+  </div>
+</div>

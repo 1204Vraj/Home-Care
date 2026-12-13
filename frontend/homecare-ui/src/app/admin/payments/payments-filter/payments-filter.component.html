@@ -1,0 +1,49 @@
+<app-secondary-button [src]="'assets/icons/filter.svg'" (onButtonClick)="open()">
+  Filter
+</app-secondary-button>
+
+@if (isOpen) {
+<div class="filter-overlay show" (click)="close()">
+  <div class="filter-panel show" (click)="$event.stopPropagation()">
+
+    <div class="filter-header">
+      <span class="filter-title">Filter</span>
+      <span class="close-icon" (click)="close()">✕</span>
+    </div>
+
+    <!-- Amount range slider -->
+    <div class="mb-4">
+      <label class="fw-semibold mb-3 d-block">Amount</label>
+      <div class="slider-wrapper">
+        <ngx-slider [(value)]="model.amountMin" [(highValue)]="model.amountMax"
+          [options]="amountSliderOptions"></ngx-slider>
+        <div class="d-flex justify-content-between small text-muted mb-3">
+          <span>$0</span>
+          <span>$99,999</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Method dropdown -->
+    <div class="mb-4">
+      <app-inputs type="select" label="Payment Method" [(ngModel)]="model.paymentMethod"
+        [options]="paymentMethodOptions"></app-inputs>
+    </div>
+
+    <!-- Footer buttons -->
+    <div class="row mt-4">
+      <div class="col-6 ps-0">
+        <app-secondary-button [fullWidth]="true" (onButtonClick)="clear()">
+          Cancel
+        </app-secondary-button>
+      </div>
+      <div class="col-6">
+        <app-primary-button [fullWidth]="true" (onButtonClick)="applyFilter()">
+          Filter
+        </app-primary-button>
+      </div>
+    </div>
+
+  </div>
+</div>
+}

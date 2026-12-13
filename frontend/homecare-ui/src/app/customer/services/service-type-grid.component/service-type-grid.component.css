@@ -1,0 +1,245 @@
+/* WRAPPER */
+   .services-wrapper {
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 0 80px;
+  }
+  
+  /* BANNER */
+  .services-banner {
+    display: flex;
+    width: 100%;
+    height: 360px;
+    overflow: hidden;
+    border-radius: 20px;
+    margin-top: 24px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+  
+  .banner-img {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  
+  .banner-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.28);
+    border-radius: 20px;
+    pointer-events: none;
+  }
+  
+  .banner-title {
+    color: #fff;
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin: 0;
+  }
+  
+  /* LOADING / ERROR */
+  .state-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 20px;
+    color: #888;
+    font-size: 14px;
+    gap: 12px;
+  }
+  
+  .state-container.error { color: #e53935; }
+  
+  .spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid #e0e0e0;
+    border-top-color: #4f46e5;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  
+  @keyframes spin { to { transform: rotate(360deg); } }
+  
+  .retry-btn {
+    padding: 8px 20px;
+    border: 1px solid #4f46e5;
+    background: transparent;
+    color: #4f46e5;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.2s, color 0.2s;
+  }
+  
+  .retry-btn:hover { background: #4f46e5; color: #fff; }
+  
+  /* GRID — desktop: 4 columns */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 35px;
+    padding-bottom: 56px;
+  }
+  
+  /* SERVICE CARD */
+  .service-card {
+    background: #f0f0f0;
+    border-radius: 16px;
+    padding: 15px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 280px;
+    width: 100%;          
+    box-sizing: border-box;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    border: none;
+  }
+  
+  .service-card:hover {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.10);
+    transform: translateY(-3px);
+  }
+  
+  .service-name {
+    font-size: 24px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin: 0;
+    line-height: 1.4;
+  }
+  
+  .card-footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  
+  .booking-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .booking-count {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  
+  .booking-label {
+    font-size: 12px;
+    line-height: 16px;
+    color: #888;
+  }
+  
+  .service-icon {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+  }
+  
+  .service-icon img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    display: block;
+    color: transparent;
+  }
+  
+  /* RESPONSIVE BREAKPOINTS */
+  
+  /* Large tablet / small desktop → 3 columns */
+  @media (max-width: 1200px) {
+    .services-wrapper {
+      padding: 0 40px;
+    }
+  
+    .services-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+  }
+  
+  /* Tablet (portrait + landscape) → 2 columns */
+  @media (max-width: 900px) {
+    .services-wrapper {
+      padding: 0 24px;
+    }
+  
+    .services-banner {
+      height: 260px;
+      border-radius: 16px;
+      margin-bottom: 28px;
+    }
+  
+    .banner-title {
+      font-size: 2rem;
+    }
+  
+    .services-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+  
+    .service-card {
+      height: 240px;
+    }
+  
+    .service-name {
+      font-size: 20px;
+    }
+  }
+  
+  /* Mobile → 1 column */
+  @media (max-width: 460px) {
+    .services-wrapper {
+      padding: 0 16px;
+    }
+  
+    .services-banner {
+      height: 200px;
+      border-radius: 12px;
+      margin-top: 16px;
+      margin-bottom: 20px;
+    }
+  
+    .banner-title {
+      font-size: 1.6rem;
+    }
+  
+    .services-grid {
+      grid-template-columns: 1fr;   /* single column on mobile */
+      gap: 16px;
+      padding-bottom: 32px;
+    }
+  
+    .service-card {
+      height: 180px;
+    }
+  
+    .service-name {
+      font-size: 18px;
+    }
+  
+    .service-icon {
+      width: 52px;
+      height: 52px;
+    }
+  
+    .service-icon img {
+      width: 52px;
+      height: 52px;
+    }
+  }

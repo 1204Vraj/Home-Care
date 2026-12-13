@@ -1,0 +1,53 @@
+<nav class="left-nav" #navRef>
+
+    @if (isCategoriesLoading) {
+    <div class="sub-loading"><span>Loading...</span></div>
+    }
+
+    @for (cat of visibleCategories; track cat.id) {
+    <div class="category-block">
+
+        <div class="category-header" (click)="expandCategory(cat)">
+            <span class="cat-name">{{ cat.name }}</span>
+            <span class="chevron" [class.open]="isExpanded(cat.id)"><img src="./assets/images/Vector.svg" alt=""></span>
+        </div>
+
+        <hr class="cat-divider" />
+
+        @if (isExpanded(cat.id)) {
+        <div class="subcategory-list">
+
+            @if (loadingSubsFor === cat.id) {
+            <div class="sub-loading"><span>Loading...</span></div>
+            }
+
+            @for (sub of getSubsFor(cat.id); track sub.id) {
+            <div class="subcategory-item" [class.active]="sub.id === selectedSubCategoryId"
+                (click)="selectSubCategory(sub)">
+                <span class="sub-name">{{ sub.name }}</span>
+            </div>
+            }
+
+            @if (hasMoreSubs(cat.id)) {
+            <div class="load-more-subs" (click)="loadNextSubChunk(cat.id)">
+                Show more
+            </div>
+            }
+
+            @if (loadingSubsFor !== cat.id && getSubsFor(cat.id).length === 0) {
+            <div class="sub-empty">No subcategories found.</div>
+            }
+
+        </div>
+        }
+
+    </div>
+    }
+
+    @if (hasMoreCategories) {
+    <div class="load-more-cats" (click)="loadNextCategoryChunk()">
+        Show more categories
+    </div>
+    }
+
+</nav>

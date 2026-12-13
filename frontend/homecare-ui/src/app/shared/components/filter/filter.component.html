@@ -1,0 +1,51 @@
+<app-secondary-button [src]="'assets/icons/filter.svg'" (onButtonClick)="openFilter()">Filter
+</app-secondary-button>
+
+@if (isOpen) {
+
+<div class="filter-overlay" (click)="closeFilter()">
+  <div class="filter-panel" [class.open]="isOpen" (click)="$event.stopPropagation()">
+    <div class="filter-header">
+      <span class="filter-title">Filter</span>
+      <span class="close-icon" (click)="closeFilter()">✕</span>
+    </div>
+
+    @for (field of filters; track field) {
+    <div class="mb-3">
+      @if (field.type === FilterFieldType.Text) {
+      <app-inputs type="text" [label]="field.label" [(ngModel)]="values[field.field]"> </app-inputs>
+
+      } @if (field.type === FilterFieldType.Date) {
+      <app-inputs type="date" [label]="field.label" [(ngModel)]="values[field.field]"> </app-inputs>
+
+      } @if (field.type === FilterFieldType.Dropdown) {
+      <app-inputs
+        type="select"
+        [label]="field.label"
+        [options]="field.options ?? []"
+        [(ngModel)]="values[field.field]"
+      ></app-inputs>
+      }
+    </div>
+    }
+
+    <div class="filter-actions">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-6 ps-0">
+            <app-secondary-button [fullWidth]="true" (onButtonClick)="clearFilter()">
+              Cancel
+            </app-secondary-button>
+          </div>
+          <div class="col-6">
+            <app-primary-button [fullWidth]="true" (onButtonClick)="applyFilter()">
+              Filter
+            </app-primary-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+}

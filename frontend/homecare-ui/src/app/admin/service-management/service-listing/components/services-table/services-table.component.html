@@ -1,0 +1,16 @@
+<div>
+  <app-grid
+    [columns]="columns"
+    [data]="gridData"
+    [totalRecords]="totalRecords"
+    [currentPage]="currentPage"
+    [pageSize]="pageSize"
+    (delete)="deleteService($event)"
+    (edit)="editService($event)"
+    (toggle)="onToggle($event)"
+    (rowClick)="viewDetail($event)"
+    (pageChange)="pageChange.emit($event)"
+    (pageSizeChange)="pageSizeChange.emit($event)"
+  >
+  </app-grid>
+</div>

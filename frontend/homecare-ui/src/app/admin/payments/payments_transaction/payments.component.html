@@ -1,0 +1,23 @@
+<ng-container>
+  <div class="payments-header">
+    <h3 class="page-title">Payments &amp; Transactions</h3>
+    <div class="header-actions">
+      <app-payments-filter (apply)="applyFilter($event)"></app-payments-filter>
+    </div>
+  </div>
+
+  <app-grid
+    [columns]="columns"
+    [data]="transactions"
+    [isLoading]="isLoading"
+    [totalRecords]="totalRecords"
+    [currentPage]="page"
+    [pageSize]="pageSize"
+    [trackByField]="'paymentId'"
+    (pageChange)="onPageChange($event)"
+    (pageSizeChange)="onPageSizeChange($event)"
+    (sortChange)="onSortChange($event)"
+    (rowClick)="onRowClick($event)"
+  >
+  </app-grid>
+</ng-container>

@@ -1,0 +1,108 @@
+@if (isLoading) {
+  <div class="summary-loading">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+}
+
+@if (summary) {
+  <h4 class="summary-title">Payment Summary</h4>
+
+  <div class="summary-card">
+    <div class="summary-row">
+      <span>{{ summary.serviceName }}</span>
+      <span>${{ summary.servicePrice | number: '1.2-2' }}</span>
+    </div>
+
+    <div class="summary-row">
+      <span>Taxes ({{ summary.taxPercent }}%)</span>
+      <span>${{ summary.taxAmount | number: '1.2-2' }}</span>
+    </div>
+
+    <div class="summary-divider"></div>
+
+    <div class="summary-total-row">
+      <span>Total</span>
+      <span>${{ summary.servicePrice + summary.taxAmount | number: '1.2-2' }}</span>
+    </div>
+
+    @if (summary.discountAmount > 0) {
+      <div class="summary-row discount-row">
+        <span class="discount-label">
+          Coupon code <strong>{{ summary.appliedCouponCode }}</strong> Added
+        </span>
+        <span class="discount-value">-$ {{ summary.discountAmount | number: '1.2-2' }}</span>
+      </div>
+    }
+
+    <div class="summary-divider"></div>
+
+    <div class="amount-to-pay-row">
+      <span>Amount To Pay</span>
+      <span>${{ summary.totalAmount | number: '1.2-2' }}</span>
+    </div>
+
+    @if (summary.appliedCouponCode && showOffer) {
+      <button class="remove-coupon-btn" (click)="removeCoupon()">✕ Remove Coupon</button>
+    }
+  </div>
+
+  @if (showOffer) {
+    <div class="offers-section">
+      <div class="offers-header">
+        <h4 class="offers-title">{{ CouponConstants.SECTION_TITLE }}</h4>
+
+        @if (!offerDataSource.isLastPage || offers.length > 2) {
+          <app-button-primary-outline
+            class="view-all"
+            [rounded]="true"
+            [src]="'/assets/images/ArrowRight.svg'"
+            [imageAtBack]="true"
+            (onButtonClick)="showOffersModal = true"
+          >
+            {{ CouponConstants.LABEL_VIEW_ALL }}
+          </app-button-primary-outline>
+        }
+      </div>
+
+      <div class="coupon-scroll-wrapper">
+        <div class="coupon-cards-scroll" #couponScroll (scroll)="onCouponStripScroll()">
+          @for (offer of offers; track offer.id) {
+            <app-coupon-card
+              [offer]="offer"
+              [appliedCouponCode]="summary.appliedCouponCode ?? null"
+              (onApply)="applyCoupon($event)"
+            />
+          }
+
+          @if (offerDataSource.isLoading) {
+            <div class="coupon-strip-loading">
+              <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+            </div>
+          }
+        </div>
+
+    
+        @if (canScrollLeft) {
+          <button class="scroll-arrow-btn left" (click)="scrollLeft()">
+            <img [src]="'/assets/images/ArrowRight(1).svg'" alt="scroll left" />
+          </button>
+        }
+
+        @if (canScrollRight) {
+          <button class="scroll-arrow-btn right" (click)="scrollRight()">
+            <img [src]="'/assets/images/ArrowRight(1).svg'" alt="scroll right" />
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  @if (showOffersModal) {
+    <app-coupon-offers-modal
+      [appliedCouponCode]="summary.appliedCouponCode ?? null"
+      [offerDataSource]="offerDataSource"
+      (onClose)="showOffersModal = false"
+      (onApply)="applyCoupon($event)"
+    />
+  }
+}

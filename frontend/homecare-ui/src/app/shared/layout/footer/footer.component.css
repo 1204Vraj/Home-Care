@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.footer {
+  background: #f5f5f5;
+  border-top: 1px solid #dde4ee;
+  font-family: 'Montserrat', 'alexandria';
+  width: 100%;
+}
+
+.footer-wrap {
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 0 80px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 180px 1fr 1fr 1fr 140px;
+  gap: 32px;
+  padding: 48px 0;
+  align-items: start;
+}
+
+.logo-img {
+  display: block;
+  width: 150px;
+  height: auto;
+  margin-top: 4px;
+}
+
+.nav-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 18px;
+}
+
+.nav-item {
+  font-size: 14px;
+  font-weight: 400;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.nav-item:last-child {
+  margin-bottom: 0;
+}
+
+.nav-item.clickable {
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.nav-item.clickable:hover {
+  color: #333;
+}
+
+.badges-img {
+  display: block;
+  width: 130px;
+  height: auto;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  width:100%;
+  height: 0px;
+  top: 302px;
+  left: 180px;
+  opacity: 1;
+  border-width: 1px;
+
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+.legal {
+  font-size: 12px;
+  font-weight: 500;
+  color: #666;
+  letter-spacing: 0.3px;
+}
+
+.social-img {
+  display: block;
+  height: 28px;
+  width: auto;
+}
+
+/* ── Tablet ── */
+@media (max-width: 960px) {
+  .footer-wrap {
+    padding: 0 32px;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+  }
+
+  .col-logo {
+    grid-column: 1 / -1;
+  }
+
+  .col-download {
+    grid-column: auto;
+  }
+}
+
+/*  Mobile  */
+@media (max-width: 560px) {
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}

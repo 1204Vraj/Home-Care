@@ -1,0 +1,428 @@
+<div class="page-wrapper">
+  <div class="page-header">
+    <button class="back-btn" (click)="goBack()">
+      <img src="assets/icons/ArrowLeft.svg" alt="left_arrow_icon">
+    </button>
+    <h2 class="page-title">
+      {{ customerLoading ? 'Loading...' : customer?.name ?? 'Customer Detail' }}
+    </h2>
+  </div>
+
+  @if (customerLoading) {
+  <div class="info-card skeleton-card">
+    <div class="skeleton-line w-25"></div>
+    <div class="skeleton-line w-50"></div>
+  </div>
+  } @else if (customer) {
+  <div class="info-card">
+    <div class="info-fields">
+      <div class="info-field">
+        <span class="info-label">ID</span>
+        <span class="info-value">{{ customer.id }}</span>
+      </div>
+      <div class="info-field">
+        <span class="info-label">Name</span>
+        <span class="info-value">{{ customer.name }}</span>
+      </div>
+      <div class="info-field">
+        <span class="info-label">Mobile Number</span>
+        <span class="info-value">{{ customer.contactNumber }}</span>
+      </div>
+      <div class="info-field">
+        <span class="info-label">Email</span>
+        <span class="info-value">{{ customer.email }}</span>
+      </div>
+    </div>
+    <div class="info-status-row">
+      <span class="info-label">Status</span>
+      <span class="status-badge" [ngClass]="getStatusClass(customer.status)">
+        <span class="status-dot"></span> {{ customer.status }}
+      </span>
+    </div>
+  </div>
+  }
+
+  <div class="bookings-section">
+    <div class="section-header">
+      <h3 class="section-title">Service Bookings</h3>
+      <app-customer-booking-filter
+        [customerId]="customerId"
+        (apply)="onFilterApplied($event)"
+      ></app-customer-booking-filter>
+    </div>
+    <div class="grid-wrapper">
+      @if (bookingsLoading) {
+      <div class="loading-state">
+        <div class="spinner-border text-primary" role="status"></div>
+      </div>
+      } @else {
+      <div class="table-container">
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Service ID</th>
+                <th>Service</th>
+                <th>Service Type</th>
+                <th>Assigned Expert</th>
+                <th>Address</th>
+                <th>Date & Time</th>
+                <th>Amount</th>
+                <th>Payment Method</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @if (bookings.length === 0) {
+              <tr>
+                <td colspan="10" class="text-center no-data">No bookings found</td>
+              </tr>
+              } @for (booking of bookings; track booking.id) {
+              <tr>
+                <td>{{ booking.serviceId }}</td>
+                <td>{{ booking.serviceName }}</td>
+                <td>{{ booking.serviceType }}</td>
+
+                <td>
+                  @if (booking.assignedExpert) {
+                  <div class="expert-cell tooltip-container">
+                    <div
+                      class="expert-info"
+                      (click)="$event.stopPropagation(); toggleTooltip(booking.id, $event)"
+                    >
+                      @if (booking.assignedExpert.profileImageUrl) {
+                      <img
+                        class="expert-avatar"
+                        [src]="booking.assignedExpert.profileImageUrl"
+                        [alt]="booking.assignedExpert.name ?? ''"
+                        (error)="booking.assignedExpert.profileImageUrl = null"
+                      />
+                      } @else {
+                      <span class="expert-avatar-initials">
+                        {{ getExpertInitials(booking.assignedExpert.name) }}
+                      </span>
+                      }
+                      <span class="expert-name">{{ booking.assignedExpert.name ?? '-' }}</span>
+                    </div>
+
+                    <div
+                      class="tooltip-wrapper"
+                      [class.tooltip-open]="activeTooltip === booking.id"
+                      [style.top.px]="tooltipTop"
+                      [style.left.px]="tooltipLeft"
+                      (click)="$event.stopPropagation()"
+                    >
+                      <app-expert-tooltip
+                        [expert]="{
+                          name: booking.assignedExpert.name ?? '',
+                          photoUrl: booking.assignedExpert.profileImageUrl,
+                          role: booking.serviceType,
+                          id: booking.assignedExpert.id,
+                          contactNumber: booking.assignedExpert.contactNumber ?? null
+                        }"
+                        (viewDetails)="onViewExpertDetail($event)"
+                        (call)="onCallExpert($event)"
+                      >
+                      </app-expert-tooltip>
+                    </div>
+                  </div>
+                  } @else {
+                  <span class="text-muted">-</span>
+                  }
+                </td>
+
+                <td
+                  class="address-cell"
+                  (mouseenter)="showAddressTooltip($event, booking.address)"
+                  (mouseleave)="hideAddressTooltip()"
+                >
+                  <span class="address-text">{{ truncate(booking.address) }}</span>
+                </td>
+
+                <td>{{ booking.dateTime | date : 'dd MMM yyyy h:mm a' }}</td>
+
+                <td>${{ booking.amount }}</td>
+
+                <td>{{ booking.paymentMethod ?? '-' }}</td>
+
+                <td>
+                  <span class="status-badge" [ngClass]="getStatusClass(booking.status)">
+                    <span class="status-dot"></span> {{ booking.status }}
+                  </span>
+                </td>
+
+                <td class="action-td">
+                  @if (booking.canTakeAction) {
+                  <div class="action-dropdown-wrapper" (click)="$event.stopPropagation()">
+                    <button
+                      class="action-btn"
+                      type="button"
+                      (click)="$event.stopPropagation(); toggleDropdown($event, booking.id)"
+                    >
+                      <i class="bi bi-three-dots-vertical"></i>
+                    </button>
+                  </div>
+                  } @else {
+                  <span class="text-muted"> </span>
+                  }
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        @if (totalRecords > 0) {
+        <div class="grid-footer">
+          <div class="rows-per-page">
+            Rows per page:
+            <select [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange($event)">
+              <option [value]="5">5</option>
+              <option [value]="10">10</option>
+              <option [value]="20">20</option>
+              <option [value]="50">50</option>
+            </select>
+          </div>
+          <div class="record-count">
+            {{ (currentPage - 1) * pageSize + 1 }} –
+            {{ currentPage * pageSize > totalRecords ? totalRecords : currentPage * pageSize }} of
+            {{ totalRecords }}
+          </div>
+          <div class="pagination-arrows">
+            <button (click)="onPageChange(currentPage - 1)" [disabled]="currentPage === 1">
+              &#10094;
+            </button>
+            <button
+              (click)="onPageChange(currentPage + 1)"
+              [disabled]="currentPage * pageSize >= totalRecords"
+            >
+              &#10095;
+            </button>
+          </div>
+        </div>
+        }
+      </div>
+      }
+    </div>
+  </div>
+
+  <div
+    class="address-tooltip-float"
+    [class.address-tooltip-visible]="addressTooltipVisible"
+    [style.top.px]="addressTooltipTop"
+    [style.left.px]="addressTooltipLeft"
+  >
+    {{ addressTooltipText }}
+  </div>
+</div>
+
+@if (showConfirmModal) {
+<div class="modal-overlay" (click)="closeConfirmModal()">
+  <div class="confirm-modal" (click)="$event.stopPropagation()">
+    <button class="modal-close-x" (click)="closeConfirmModal()">
+      <i class="bi bi-x-lg"></i>
+    </button>
+
+    <div class="confirm-icon-wrap" [ngClass]="'icon-success'">
+      <i
+        class="bi"
+        [ngClass]="confirmModal.type === 'delete' ? 'bi-trash3' : 'bi-check-circle'"
+      ></i>
+    </div>
+
+    <h4 class="confirm-title">{{ confirmModal.title }}</h4>
+    <p class="confirm-message">{{ confirmModal.message }}</p>
+
+    <div class="confirm-actions">
+      <button class="btn-modal-cancel" (click)="closeConfirmModal()">Cancel</button>
+      <button
+        class="btn-modal-confirm"
+        [ngClass]="confirmModal.confirmClass"
+        (click)="onConfirmAction()"
+      >
+        {{ confirmModal.confirmText }}
+      </button>
+    </div>
+  </div>
+</div>
+} @if (showCancelModal) {
+<div class="modal-overlay" (click)="closeCancelModal()">
+  <div class="confirm-modal cancel-modal" (click)="$event.stopPropagation()">
+    <button class="modal-close-x" (click)="closeCancelModal()">
+      <i class="bi bi-x-lg"></i>
+    </button>
+
+    <div class="confirm-icon-wrap icon-warning cancel-icon">
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+          stroke="#d97706"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="#fef3c7"
+        />
+        <line
+          x1="12"
+          y1="9"
+          x2="12"
+          y2="13"
+          stroke="#d97706"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+        <circle cx="12" cy="17" r="1" fill="#d97706" />
+      </svg>
+    </div>
+
+    <h4 class="confirm-title">Are you sure you want to cancel this booking?</h4>
+    <p class="confirm-message">Please enter the reason for cancelling the booking request.</p>
+
+    <textarea
+      class="cancel-reason-input"
+      rows="3"
+      placeholder="Type Here..."
+      [(ngModel)]="cancelReason"
+      maxlength="200"
+    ></textarea>
+    <div class="cancel-reason-counter">{{ cancelReason.length }}/200</div>
+    <div class="confirm-actions">
+      <button class="btn-modal-cancel" (click)="closeCancelModal()">Cancel</button>
+      <button
+        class="btn-modal-confirm btn-confirm-success"
+        [disabled]="!cancelReason.trim()"
+        (click)="onConfirmCancel()"
+      >
+        Save
+      </button>
+    </div>
+  </div>
+</div>
+} @if (showExpertModal) {
+<div class="modal-overlay" (click)="closeExpertModal()">
+  <div class="expert-modal" (click)="$event.stopPropagation()">
+    <div class="expert-modal-header">
+      <h4 class="expert-modal-title">Change Expert</h4>
+      <button class="modal-close-x" (click)="closeExpertModal()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    @if (expertModalBooking?.assignedExpert) {
+    <div class="current-expert-section">
+      <p class="current-expert-label">Assigned Expert</p>
+      <div class="current-expert-card">
+        @if (expertModalBooking!.assignedExpert!.profileImageUrl) {
+        <img
+          class="expert-avatar-md"
+          [src]="expertModalBooking!.assignedExpert!.profileImageUrl"
+          [alt]="expertModalBooking!.assignedExpert!.name ?? ''"
+        />
+        } @else {
+        <span class="expert-avatar-initials-md">
+          {{ getExpertInitials(expertModalBooking!.assignedExpert!.name) }}
+        </span>
+        }
+        <div class="current-expert-info">
+          <span class="current-expert-name">
+            {{ expertModalBooking!.assignedExpert!.name }}
+          </span>
+          <span class="current-expert-sub">
+            {{ expertModalBooking!.serviceType }}
+            <span class="current-expert-verified">
+              <i class="bi bi-patch-check-fill"></i> Verified
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    }
+
+    <div class="expert-available-label-row">
+      <span class="expert-available-label">Available Expert</span>
+    </div>
+
+    <div class="expert-list-wrap">
+      @if (expertsLoading) {
+      <div class="expert-list-loading">
+        <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+        Loading experts...
+      </div>
+      } @else if (availableExperts.length === 0) {
+      <div class="expert-list-empty">No experts found</div>
+      } @else { @for (expert of availableExperts; track expert.id) {
+      <div
+        class="expert-list-item"
+        [class.selected]="selectedExpertId === expert.id"
+        (click)="selectedExpertId = expert.id"
+      >
+        <div class="expert-list-item-left">
+          @if (expert.profileImageUrl) {
+          <img class="expert-avatar-sm" [src]="expert.profileImageUrl" [alt]="expert.fullName" />
+          } @else {
+          <span class="expert-avatar-initials-sm">
+            {{ getExpertInitials(expert.fullName) }}
+          </span>
+          }
+          <div class="expert-list-item-info">
+            <span class="expert-list-name">{{ expert.fullName }}</span>
+            <span class="expert-list-type">
+              {{ expert.serviceType }}
+              <span class="expert-verified-badge">
+                <i class="bi bi-patch-check-fill"></i> Verified
+              </span>
+            </span>
+          </div>
+        </div>
+        <div class="expert-radio-wrap">
+          <div class="expert-radio" [class.expert-radio-selected]="selectedExpertId === expert.id">
+            @if (selectedExpertId === expert.id) {
+            <div class="expert-radio-dot"></div>
+            }
+          </div>
+        </div>
+      </div>
+      } }
+    </div>
+
+    <div class="expert-modal-footer">
+      <button class="btn-modal-cancel" (click)="closeExpertModal()">Cancel</button>
+      <button
+        class="btn-modal-confirm btn-confirm-success"
+        [disabled]="!selectedExpertId || assigningExpert"
+        (click)="onConfirmExpertAssign()"
+      >
+        {{ assigningExpert ? 'Saving...' : 'Change' }}
+      </button>
+    </div>
+  </div>
+</div>
+} @if (activeDropdown !== null) { @for (booking of bookings; track booking.id) { @if (activeDropdown
+=== booking.id) {
+<ul
+  class="action-menu-fixed"
+  [style.top.px]="dropdownTop"
+  [style.left.px]="dropdownLeft"
+  (click)="$event.stopPropagation()"
+>
+  @for (item of getActionItems(booking); track item.action) {
+  <li>
+    <button
+      class="action-menu-item"
+      [class]="item.class ?? ''"
+      (click)="activeDropdown = null; onActionSelected(item.action, booking)"
+    >
+      <img [src]="item.icon" width="16" height="16" />
+      {{ item.label }}
+    </button>
+  </li>
+  }
+</ul>
+} } }

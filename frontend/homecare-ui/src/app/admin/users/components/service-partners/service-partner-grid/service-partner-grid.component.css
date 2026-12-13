@@ -1,0 +1,90 @@
+.spg-section {
+  margin-top: 32px;
+}
+
+.spg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.spg-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+/* Loading */
+.spg-loading {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.spg-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #4f46e5;
+  border-radius: 50%;
+  animation: spg-spin 0.7s linear infinite;
+}
+
+.table thead th {
+  border-top: 1px solid #e6e6e6;
+}
+
+@keyframes spg-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Status badges — rendered via innerHTML in grid */
+:host ::ng-deep .status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+:host ::ng-deep .status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+:host ::ng-deep .badge-pending {
+  background: rgba(225, 117, 39, 0.14);
+  color: #e0640a;
+
+}
+:host ::ng-deep .badge-pending .status-dot   { background: #e0640a; }
+
+:host ::ng-deep .badge-confirmed {
+  background: #0ea4e936;
+  color: #0ea5e9;
+}
+:host ::ng-deep .badge-confirmed .status-dot { background: #0ea5e9; }
+
+:host ::ng-deep .badge-completed {
+  background: rgba(30, 161, 63, 0.14);
+  color: #137C2F;
+
+}
+:host ::ng-deep .badge-completed .status-dot { background: #137C2F; }
+
+:host ::ng-deep .badge-cancelled {
+  background: rgba(190, 10, 4, 0.14);
+  color: #dd0d0d;
+}
+:host ::ng-deep .badge-cancelled .status-dot { background: #dd0d0d; }
+
+:host ::ng-deep .table th:last-child,
+:host ::ng-deep .table td:last-child {
+  width: 10%;
+  text-align: center;
+}

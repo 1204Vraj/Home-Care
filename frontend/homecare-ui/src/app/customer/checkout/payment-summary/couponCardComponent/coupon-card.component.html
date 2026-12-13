@@ -1,0 +1,18 @@
+<div class="coupon-card">
+  <img src="/assets/images/SealPercent.svg" />
+
+  <div class="coupon-info">
+    <strong>{{ offer.code }}</strong>
+    <p>{{ offer.codeDescription }}</p>
+  </div>
+
+  @if (offer.isAlreadyUsed) {
+    <span class="coupon-used-text">{{ CouponConstants.LABEL_USED }}</span>
+  } @else if (isApplied) {
+    <span class="coupon-applied-text">{{ CouponConstants.LABEL_APPLIED }}</span>
+  } @else {
+    <button class="coupon-add-btn" (click)="applyCoupon()">
+      {{ CouponConstants.LABEL_ADD }}
+    </button>
+  }
+</div>

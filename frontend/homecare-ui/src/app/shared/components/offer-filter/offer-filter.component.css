@@ -1,0 +1,191 @@
+/* ===============================
+   OVERLAY
+================================ */
+.filter-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 2000;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+
+/* SHOW OVERLAY */
+.filter-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* ===============================
+   PANEL
+================================ */
+.filter-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 400px;
+  max-width: 100%;
+  height: 100%;
+  background: #ffffff;
+  padding: 20px;
+  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.15);
+
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+}
+
+/* SLIDE IN */
+.filter-panel.show {
+  transform: translateX(0);
+}
+
+
+/* ===============================
+   HEADER
+================================ */
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.filter-title {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.close-icon {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+
+/* ===============================
+   SLIDER STYLING
+================================ */
+.slider-wrapper {
+  padding: 0 6px;
+}
+
+::ng-deep .ngx-slider {
+  margin: 10px 0 5px 0;
+}
+
+::ng-deep .ngx-slider .ngx-slider-bar {
+  height: 4px;
+  background: #e5e7eb;
+  border-radius: 4px;
+}
+
+::ng-deep .ngx-slider .ngx-slider-selection {
+  background: #4f46e5 !important;
+}
+
+/* ===== FORCE Smaller Slider Pointers ===== */
+::ng-deep .ngx-slider .ngx-slider-pointer {
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  min-height: 14px !important;
+
+  top: -6px !important;
+  /* adjust alignment */
+  background: #4f46e5 !important;
+  border-radius: 50% !important;
+}
+
+/* Remove default white inner circle */
+::ng-deep .ngx-slider .ngx-slider-pointer::after {
+  display: none !important;
+}
+
+/* ===== Keep Bubble Size Normal ===== */
+::ng-deep .ngx-slider .ngx-slider-bubble {
+  background: #666666;
+  color: #ffffff !important;
+
+  padding: 3px 8px !important;
+  border-radius: 14px;
+
+  bottom: 30px;
+  position: relative;
+}
+
+/* ===== Figma Triangle ===== */
+::ng-deep .ngx-slider .ngx-slider-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -4px;
+
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
+  border-top: 4px solid #666666;
+}
+
+/* Hide limit labels */
+::ng-deep .ngx-slider .ngx-slider-limit {
+  display: none !important;
+}
+
+/* ===============================
+   CUSTOM TOGGLE (FIGMA STYLE)
+================================ */
+
+.custom-toggle {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 26px;
+}
+
+/* Hide default checkbox */
+.custom-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Background Track */
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #e5e7eb;
+  /* OFF state */
+  border-radius: 50px;
+  transition: 0.3s ease;
+}
+
+/* Circle */
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  top: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.3s ease;
+}
+
+/* ON STATE */
+.custom-toggle input:checked+.toggle-slider {
+  background-color: #4f46e5;
+  /* Figma purple */
+}
+
+/* Move Circle */
+.custom-toggle input:checked+.toggle-slider::before {
+  transform: translateX(20px);
+}

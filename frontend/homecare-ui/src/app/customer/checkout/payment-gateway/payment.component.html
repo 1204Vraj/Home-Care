@@ -1,0 +1,106 @@
+<div class="payment-page">
+  <div class="cancel-warning">
+    ⚠️ Do not refresh, go back, or close this tab — your booking will be automatically cancelled.
+  </div>
+
+  <div class="payment-body">
+    <div class="card-panel">
+
+      <div class="timer-wrapper">
+        <div class="timer" [class.urgent]="timerUrgent">
+          <span class="timer-icon">⏱</span>
+          <span class="timer-value">{{ timerDisplay }}</span>
+          <span class="timer-label">remaining</span>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      @if (timerExpired) {
+      <div class="expired-msg">
+        Time expired. Your booking has been cancelled. Redirecting…
+      </div>
+      } @else {
+
+      <div class="summary-container">
+        <app-payment-summary [serviceId]="serviceId" [appliedCoupon]="appliedCoupon" [showOffer]="false"
+          (totalChanged)="onTotalChanged($event)" />
+      </div>
+
+      <h3 class="panel-title">Complete Payment</h3>
+      <p class="panel-subtitle">Enter your card details to pay securely</p>
+
+      @if (isLoading) {
+      <div class="card-skeleton">
+        <div class="skeleton-line wide"></div>
+        <div class="skeleton-line medium"></div>
+        <div class="skeleton-line short"></div>
+      </div>
+      } @else {
+      <div class="payment-controls">
+        <label class="card-label">Card Number</label>
+        <div id="stripe-card-number" class="stripe-element"></div>
+
+        <div class="card-row">
+          <div class="card-col">
+            <label class="card-label">Expiry Date</label>
+            <div id="stripe-card-expiry" class="stripe-element"></div>
+          </div>
+          <div class="card-col">
+            <label class="card-label">CVC</label>
+            <div id="stripe-card-cvc" class="stripe-element"></div>
+          </div>
+        </div>
+
+        <button class="confirm-btn rounded-pill" (click)="confirmPayment()" [disabled]="isConfirming">
+          @if (isConfirming) { <span class="btn-spinner"></span> }
+          @else { Pay ${{ totalAmount | number: '1.2-2' }} }
+        </button>
+
+        <button class="switch-btn rounded-pill" (click)="switchToCash()" [disabled]="isConfirming || isLoading">
+            Switch to Cash Payment
+          </button>
+
+        <p class="secure-note">Payments are secured by <strong>Stripe</strong></p>
+      </div>
+      }
+
+      <div class="cancel-footer-section">
+        <button class="cancel-btn-bottom rounded-pill" (click)="openCancelModal()" [disabled]="isCancelling">
+          @if (isCancelling) { Cancelling… } @else { Cancel Booking }
+        </button>
+      </div>
+      }
+
+    </div>
+  </div>
+</div>
+
+<!-- Cancel Booking Confirmation Modal -->
+<div class="modal fade" id="cancelBookingModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">Cancel Booking</h5>
+        <button type="button" class="btn-close" (click)="closeCancelModal()"></button>
+      </div>
+
+      <div class="modal-body text-center">
+        <p class="mb-4 fs-6">Are you sure you want to cancel this booking?</p>
+
+        <div class="d-flex gap-3">
+          <app-button-primary-outline class="w-100" [fullWidth]="true" [rounded]="true"
+            (onButtonClick)="confirmCancel()">
+            @if (isCancelling) { Cancelling… } @else { Cancel Booking }
+          </app-button-primary-outline>
+
+          <app-primary-button class="w-100" [fullWidth]="true" [rounded]="true" (onButtonClick)="closeCancelModal()">
+            Keep Booking
+          </app-primary-button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

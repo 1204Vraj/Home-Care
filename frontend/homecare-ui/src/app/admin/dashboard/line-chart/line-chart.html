@@ -1,0 +1,26 @@
+<div class="top-cities-card h-100">
+  <div class="bar-chart-header">
+    <span class="fw-bold bar-chart-title">Top Cities by Bookings</span>
+
+    <div class="toggle-container">
+      @for (p of periods; track p) {
+        <button
+          (click)="onPeriodChange(p)"
+          class="toggle-btn"
+          [class.active]="activePeriod() === p"
+        >
+          {{ periodLabels[p] }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="top-cities-body">
+    <div class="chart-canvas-wrapper" #chartWrapper>
+      @if (isLoading()) {
+        <div class="chart-skeleton__canvas chart-skeleton__overlay"></div>
+      }
+      <canvas #lineCanvas [style.visibility]="isLoading() ? 'hidden' : 'visible'"></canvas>
+    </div>
+  </div>
+</div>

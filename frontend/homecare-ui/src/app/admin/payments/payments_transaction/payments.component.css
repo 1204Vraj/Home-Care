@@ -1,0 +1,30 @@
+.payments-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  
+  .page-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+  }
+  
+  .header-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  
+  ::ng-deep app-grid td:nth-child(5) {
+    color: #189E3C !important;
+    font-weight: 500;
+  }
+
+  ::ng-deep app-grid td {
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+  }
+
+  

@@ -1,0 +1,94 @@
+<div class="details-container">
+  @if (details) {
+  <div class="header">
+    <a class="back" routerLink="/admin/payments">
+      <img src="assets/icons/ArrowLeft.svg" alt="back" />
+    </a>
+    <h4>{{ details.userName }}</h4>
+  </div>
+
+  <div class="card">
+    <div class="grid">
+      <div class="item">
+        <label>User</label>
+        <p>{{ details.userName }}</p>
+      </div>
+      <div class="item">
+        <label>Transaction ID</label>
+        <p>{{ details.transactionId }}</p>
+      </div>
+      <div class="item">
+        <label>Mobile Number</label>
+        <p>{{ details.mobileNumber }}</p>
+      </div>
+      <div class="item">
+        <label>Service</label>
+        <p>{{ details.serviceName }}</p>
+      </div>
+      <div class="item">
+        <label>Service ID</label>
+        <p>{{ details.serviceId }}</p>
+      </div>
+      <div class="item">
+        <label>Amount</label>
+        <p class="amount">+${{ details.amount }}</p>
+      </div>
+      <div class="item">
+        <label>Payment Type</label>
+        <p>{{ details.paymentType }}</p>
+      </div>
+      <div class="item">
+        <label>Payment Method</label>
+        <p>{{ details.paymentMethod }}</p>
+      </div>
+      <div class="item date-item">
+        <label>Date & Time</label>
+        <p>{{ details.paidAt ? (details.paidAt | date : 'dd MMM yyyy h:mm a') : '-' }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt-3">
+    <h5 class="section-title">Other Payment & Transaction</h5>
+    <app-grid
+      [columns]="columns"
+      [data]="pagedOtherPayments"
+      [totalRecords]="totalOtherPayments"
+      [currentPage]="page"
+      [pageSize]="pageSize"
+      [trackByField]="'paymentId'"
+      [actionTemplate]="deleteIconTemplate"
+      (pageChange)="onPageChange($event)"
+      (pageSizeChange)="onPageSizeChange($event)"
+    >
+    </app-grid>
+  </div>
+  }
+</div>
+
+<ng-template #deleteIconTemplate let-row>
+  <button class="trash-btn" (click)="openDeleteConfirm(row)">
+    <img src="assets/icons/Delete.svg" width="18" height="18" alt="Delete" />
+  </button>
+</ng-template>
+
+@if (showDeleteModal) {
+<div class="modal-overlay" (click)="cancelDelete()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-icon-wrap">
+      <div class="modal-icon">
+        <i class="bi bi-trash"></i>
+      </div>
+    </div>
+    <h5 class="modal-title">{{ PaymentMessages.DELETE_TITLE }}</h5>
+    <p class="modal-message">{{ PaymentMessages.DELETE_CONFIRM_MSG }}</p>
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="cancelDelete()">Cancel</button>
+      <button class="btn-delete" (click)="confirmDelete()" [disabled]="isDeleting">
+        @if (isDeleting) {
+        <span class="spinner"></span> Deleting... } @else { Delete }
+      </button>
+    </div>
+  </div>
+</div>
+}

@@ -1,0 +1,96 @@
+<section class="cu-hero container mt-4"> 
+  <div class="position-relative">
+    <img src="./assets/images/contact-us-top-photo.svg" alt="Contact Us" class="cu-hero__img" />
+    <h1 class="cu-hero__title">Contact Us</h1>
+  </div>
+</section>
+
+<div class="container py-5">
+  <div class="row g-4 align-items-start">
+
+    <div class="col-12 col-md-5">
+      <div class="cu-info p-3 p-md-5">
+
+        <div class="cu-info__row">
+          <i class="bi bi-telephone-fill"></i>
+          <span>+1 (555) 123-4567</span>
+        </div>
+        <hr>
+
+        <div class="cu-info__row">
+          <i class="bi bi-envelope-fill"></i>
+          <span class="text-break">example.email@domain.com</span>
+        </div>
+        <hr>
+
+        <div class="cu-info__row mb-0">
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>
+            1234 Elm Street, Apt 567,<br>
+            Springfield, IL 62704,<br>
+            United States
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="col-12 col-md-7">
+      <div class="cu-form p-4 rounded-4 border">
+        <h2 class="cu-form__title mb-4">Get in Touch</h2>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+          <div class="row g-3 mb-3">
+            <div class="col-12 col-sm-6">
+              <app-inputs label="First Name" type="text" [isRequired]="true" formControlName="firstName" [errorMessages]="{
+                  required: 'First name required.',
+                  minlength: 'Minimum 2 characters required'
+                }"></app-inputs>
+            </div>
+
+            <div class="col-12 col-sm-6">
+              <app-inputs label="Last Name" type="text" formControlName="lastName" [isRequired]="true" [errorMessages]="{
+                  required: 'Last name required.',
+                  minlength: 'Minimum 2 characters required'
+                }"></app-inputs>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+
+            <div class="col-12 col-sm-6">
+              <app-inputs label="Mobile No." type="mobile" formControlName="phone" [isRequired]="true" [errorMessages]="{
+                  required: 'Phone number required.',
+                  pattern: 'Enter a valid phone number.'
+                }"></app-inputs>
+            </div>
+
+            <div class="col-12 col-sm-6">
+              <app-inputs label="Email" type="email" formControlName="email" [isRequired]="true" [errorMessages]="{
+                  required: 'Email required.',
+                  email: 'Enter a valid email address.'
+                }"></app-inputs>
+            </div>
+
+          </div>
+
+          <div class="mb-4">
+            <app-inputs label="Description" type="textarea" formControlName="message" [isRequired]="true" [errorMessages]="{
+                required: 'Message required.'
+              }"></app-inputs>
+          </div>
+
+          <app-primary-button [rounded]="true">
+            @if (loading) {
+            <span class="spinner-border spinner-border-sm me-2"></span>
+            }
+            {{ loading ? 'Sending...' : 'Send Message' }}
+          </app-primary-button>
+
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>

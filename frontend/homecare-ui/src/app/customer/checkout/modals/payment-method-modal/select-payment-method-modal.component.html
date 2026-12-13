@@ -1,0 +1,33 @@
+<div class="modal-overlay" (click)="close()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h5 class="modal-title">Select Payment Method</h5>
+      <button class="close-btn" (click)="close()">&#x2715;</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="payment-options">
+        <button
+          class="payment-chip"
+          [class.selected]="selectedMethod === PaymentMethod.Card"
+          (click)="select(PaymentMethod.Card)"
+        >
+          Debit/Credit Card
+        </button>
+
+        <button
+          class="payment-chip"
+          [class.selected]="selectedMethod === PaymentMethod.Cash"
+          (click)="select(PaymentMethod.Cash)"
+        >
+          Cash
+        </button>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="close()">Cancel</button>
+      <button class="btn-save" (click)="save()" [disabled]="selectedMethod === null">Save</button>
+    </div>
+  </div>
+</div>

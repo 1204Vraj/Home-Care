@@ -1,0 +1,253 @@
+.sth-banner {
+  position: relative;
+  width: 100%;
+  height: 390px;
+  border-radius: 20px;
+  overflow: hidden;
+  flex-shrink: 0;
+  font-family: 'Montserrat', sans-serif;
+  margin-bottom: 28px;
+}
+
+.sth-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.sth-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.30);
+}
+
+.sth-content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  grid-template-columns: 1fr auto;
+  padding: 0 36px 28px;
+  box-sizing: border-box;
+  gap: 0;
+}
+
+.sth-search-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  max-width: 520px;
+  padding: 0 36px;
+  box-sizing: border-box;
+}
+
+.sth-search-box {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  border-radius: 50px;
+  padding: 7px 7px 7px 20px;
+  width: 100%;
+  gap: 10px;
+  box-shadow: 0 4px 28px rgba(0, 0, 0, 0.18);
+}
+
+.sth-search-icon {
+  color: rgba(255, 255, 255, 0.80);
+  flex-shrink: 0;
+}
+
+.sth-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.70);
+  outline: none;
+  min-width: 0;
+}
+
+.sth-input::placeholder {
+  color: rgba(255, 255, 255, 0.70);
+  font-weight: 400;
+}
+
+.sth-btn {
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  border-radius: 40px;
+  padding: 11px 26px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+
+.sth-btn:hover {
+  background: #4338ca;
+}
+
+.sth-title-block {
+  grid-row: 3;
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-self: end;
+}
+
+.sth-count {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.2px;
+}
+
+.sth-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+.sth-badges {
+  grid-row: 3;
+  grid-column: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  padding-left: 24px;
+  padding-bottom: 4px;
+}
+
+.sth-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .sth-banner {
+    height: 360px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sth-banner {
+    height: 300px;
+    border-radius: 14px;
+  }
+
+  .sth-content {
+    padding: 0 20px 20px;
+  }
+
+  .sth-title {
+    font-size: 1.8rem;
+  }
+
+  .sth-badges {
+    gap: 12px;
+    padding-left: 16px;
+  }
+
+  .sth-badge {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 425px) {
+  .sth-banner {
+    height: 260px;
+    border-radius: 12px;
+  }
+
+  .sth-content {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto auto auto;
+    padding: 0 16px 18px;
+  }
+
+  .sth-search-wrap {
+    grid-column: 1;
+  }
+
+  .sth-badges {
+    grid-row: 4;
+    grid-column: 1;
+    padding-left: 0;
+    padding-top: 10px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sth-title {
+    font-size: 1.5rem;
+  }
+
+  .sth-btn {
+    padding: 9px 18px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 540px) {
+  .sth-banner {
+    height: 260px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+
+  .sth-search-wrap {
+    top: 24px;
+    transform: translateX(-50%);
+    padding: 0 16px;
+    max-width: 100%;
+  }
+
+  .sth-title-block {
+    bottom: 16px;
+    left: 16px;
+  }
+
+  .sth-title {
+    font-size: 1.5rem;
+  }
+
+  .sth-badges {
+    bottom: 16px;
+    right: 16px;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .sth-btn {
+    padding: 9px 18px;
+    font-size: 13px;
+  }
+}

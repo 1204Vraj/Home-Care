@@ -1,0 +1,101 @@
+.metrics-card-outer {
+  height: 138px !important;
+  max-width: 100% !important;
+}
+
+.metrics-card-shadow {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.metrics-value {
+  font-size: 32px;
+  letter-spacing: 0.25%;
+  font-weight: 650;
+  color: #333333;
+  line-height: 44px;
+}
+
+.metrics-label {
+  font-size: 14px;
+  letter-spacing: 0.1%;
+  font-weight: 600;
+  color: #666666;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.metrics-badge {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.4%;
+}
+
+.metrics-badge--positive {
+  background-color: rgba(24, 158, 60, 0.12);
+  color: #189E3C;
+}
+
+.metrics-badge--negative {
+  background-color: rgba(220, 53, 69, 0.12);
+  color: #DC3545;
+}
+
+.metrics-then {
+  font-size: 12px;
+  letter-spacing: 0.4%;
+  font-weight: 500;
+  color: #666666;
+  line-height: 16px;
+}
+
+.metrics-icon-circle {
+  width: 56px;
+  height: 56px;
+}
+
+.metrics-skeleton {
+  border-radius: 6px;
+  background: linear-gradient(90deg, #e2e5ef 25%, #f0f1f8 50%, #e2e5ef 75%);
+  background-size: 200% 100%;
+  animation: metrics-shimmer 1.4s infinite;
+}
+
+.metrics-skeleton--value {
+  height: 44px;
+  width: 120px;
+}
+
+.metrics-skeleton--label {
+  height: 16px;
+  width: 150px;
+}
+
+.metrics-skeleton--badge {
+  height: 28px;
+  width: 64px;
+  border-radius: 8px;
+}
+
+.metrics-skeleton--then {
+  height: 14px;
+  width: 96px;
+}
+
+.metrics-skeleton--icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+
+@keyframes metrics-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}

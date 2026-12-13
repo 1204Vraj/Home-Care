@@ -1,0 +1,248 @@
+:host {
+  font-family: 'Alexandria';
+  display: block;
+}
+
+.bar-chart-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.1);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.bar-chart-header {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 12px;
+  gap: 8px;
+}
+
+.bar-chart-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #1a1a1a;
+  flex-shrink: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toggle-container {
+  display: inline-flex;
+  background: #e5e7eb;
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.toggle-container .toggle-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #6b7280;
+  border-radius: 4px;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  box-shadow: none;
+  white-space: nowrap;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.toggle-container .toggle-btn.active {
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.bar-chart-canvas-wrap {
+  flex: 1;
+  padding: 0 20px 16px;
+  position: relative;
+  min-height: 220px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.canvas-inner {
+  height: 100%;
+  min-height: 220px;
+}
+
+.bar-chart-skeleton {
+  padding: 0 20px 16px;
+  min-height: 220px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.bk-skeleton__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  width: 100%;
+  height: 200px;
+}
+
+.bk-skeleton__bar-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.bk-skeleton__bar {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(90deg, #e2e5ef 25%, #f0f1f8 50%, #e2e5ef 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+.bk-skeleton__bar-label {
+  width: 70%;
+  height: 10px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #e2e5ef 25%, #f0f1f8 50%, #e2e5ef 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 375px) {
+  .bar-chart-header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 6px;
+    justify-content: space-between;
+  }
+
+  .bar-chart-title {
+    font-size: 11px;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .toggle-container {
+    flex-shrink: 0;
+    flex: 0 0 auto;
+  }
+
+  .toggle-container .toggle-btn {
+    font-size: 9px;
+    padding: 3px 5px;
+  }
+
+  .bar-chart-skeleton {
+    min-height: 160px;
+    padding: 0 12px 12px;
+  }
+  .bk-skeleton__bars {
+    height: 140px;
+    gap: 6px;
+  }
+  .bk-skeleton__bar-label {
+    height: 8px;
+    width: 55%;
+  }
+}
+
+@media (min-width: 376px) and (max-width: 425px) {
+  .bar-chart-header {
+    padding: 13px 16px 10px;
+  }
+  .bar-chart-title {
+    font-size: 12px;
+  }
+  .toggle-container .toggle-btn {
+    font-size: 9px;
+    padding: 3px 6px;
+  }
+  .bar-chart-skeleton {
+    min-height: 170px;
+    padding: 0 14px 12px;
+  }
+  .bk-skeleton__bars {
+    height: 150px;
+    gap: 7px;
+  }
+  .bk-skeleton__bar-label {
+    height: 8px;
+    width: 58%;
+  }
+}
+
+@media (min-width: 426px) and (max-width: 576px) {
+  .donut-header {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .donut-title {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .toggle-container {
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  .bar-chart-skeleton {
+    min-height: 190px;
+    padding: 0 16px 14px;
+  }
+  .bk-skeleton__bars {
+    height: 170px;
+    gap: 8px;
+  }
+  .bk-skeleton__bar-label {
+    height: 9px;
+    width: 60%;
+  }
+}
+
+@media (min-width: 577px) and (max-width: 768px) {
+  .bar-chart-title {
+    font-size: 15px;
+  }
+  .toggle-container .toggle-btn {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+  .bar-chart-skeleton {
+    min-height: 200px;
+    padding: 0 16px 14px;
+  }
+  .bk-skeleton__bars {
+    height: 180px;
+    gap: 10px;
+  }
+}

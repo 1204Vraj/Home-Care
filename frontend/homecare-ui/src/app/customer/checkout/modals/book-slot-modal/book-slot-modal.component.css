@@ -1,0 +1,162 @@
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+}
+
+.modal-box {
+  background: #fff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 480px;
+  padding: 28px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: #666;
+  padding: 4px 8px;
+}
+
+.section-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 1.5px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  color: #333;
+}
+
+.chip:hover {
+  border-color: #3d3bbf;
+  color: #3d3bbf;
+}
+
+.chip.selected {
+  background: #3d3bbf;
+  border-color: #3d3bbf;
+  color: #fff;
+  font-weight: 500;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn-cancel {
+  padding: 10px 24px;
+  border-radius: 50px;
+  border: 1.5px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn-save {
+  padding: 10px 28px;
+  border-radius: 50px;
+  border: none;
+  background: #3d3bbf;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.btn-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+.no-slots {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  text-align: center;
+  gap: 0.5rem;
+}
+
+.no-slots p:first-child {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.no-slots p:last-child {
+  font-size: 0.875rem;
+  color: #888;
+  margin: 0;
+}
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .modal-box { padding: 20px 16px; border-radius: 14px; max-width: calc(100vw - 32px); }
+  .modal-title { font-size: 1.05rem; }
+  .chip { padding: 7px 14px; font-size: 0.85rem; }
+  .modal-footer { gap: 10px; margin-top: 20px; }
+  .btn-cancel, .btn-save { padding: 9px 18px; font-size: 0.85rem; }
+}
+
+@media (max-width: 375px) {
+  .modal-box { padding: 16px 12px; }
+  .modal-title { font-size: 1rem; }
+  .section-label { font-size: 0.85rem; }
+  .chip { padding: 6px 12px; font-size: 0.82rem; }
+  .chip-group { gap: 8px; }
+  .btn-cancel, .btn-save { padding: 8px 14px; font-size: 0.82rem; }
+}
+
+@media (max-width: 320px) {
+  .modal-overlay { padding: 8px; }
+  .modal-box { padding: 14px 10px; border-radius: 10px; }
+  .modal-title { font-size: 0.95rem; }
+  .section-label { font-size: 0.8rem; margin-bottom: 10px; }
+  .chip { padding: 6px 10px; font-size: 0.78rem; border-radius: 40px; }
+  .chip-group { gap: 6px; }
+  .modal-footer { margin-top: 16px; gap: 8px; }
+  .btn-cancel, .btn-save { padding: 8px 12px; font-size: 0.78rem; }
+  .no-slots p:first-child { font-size: 0.9rem; }
+  .no-slots p:last-child  { font-size: 0.8rem; }
+}

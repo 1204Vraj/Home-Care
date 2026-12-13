@@ -1,0 +1,64 @@
+<header class="admin-header d-flex justify-content-between align-items-center px-3">
+
+  <!-- Mobile Hamburger -->
+  <button class="btn d-lg-none"
+          (click)="menuClick.emit()">
+    <i class="bi bi-list fs-3"></i>
+  </button>
+
+  <!-- Spacer for desktop -->
+  <div class="d-none d-lg-block"></div>
+
+  <!-- Right Side Profile -->
+  <div class="position-relative">
+
+    <div class="d-flex align-items-center gap-2 profile-wrapper"
+         (click)="toggleDropdown()">
+
+    
+
+            @if (photoUrl) {
+        <img [src]="photoUrl" class="profile-img" alt="profile" />
+      } @else {
+        <div class="header-initials-avatar">{{ initials }}</div>
+      }
+
+      <!-- Name & Role (Desktop Only) -->
+      <div class="d-none d-lg-block">
+        <div class="fw-semibold">{{ profile?.userName || '' }}</div>
+        <small class="text-muted">{{ profile?.role || '' }}</small>
+      </div>
+
+      <!-- Chevron (Desktop Only) -->
+      <i class="bi d-none d-lg-block"
+         [ngClass]="isDropdownOpen ? 'bi-chevron-up' : 'bi-chevron-down'">
+      </i>
+
+    </div>
+
+    <!-- Modern Angular Dropdown -->
+    @if (isDropdownOpen) {
+      <div class="dropdown-menu-custom shadow">
+
+        <!-- Mobile: Name & Role -->
+        <div class="px-3 py-2 border-bottom d-lg-none">
+          <div class="fw-semibold">{{ profile?.userName || '' }}</div>
+          <small class="text-muted">{{ profile?.role || '' }}</small>
+        </div>
+
+        <button [routerLink]="['/admin/profile']" class="dropdown-item-custom">
+          <img src="assets/icons/user.svg" alt="user">
+          My Profile
+        </button>
+
+        <button class="dropdown-item-custom" (click)="logout()">
+          <img src="assets/icons/logout.svg" alt="signout">
+          Logout
+        </button>
+
+      </div>
+    }
+
+  </div>
+
+</header>

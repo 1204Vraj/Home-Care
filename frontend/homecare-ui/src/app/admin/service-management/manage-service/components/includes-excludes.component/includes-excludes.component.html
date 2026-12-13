@@ -1,0 +1,95 @@
+<div class="ie-section">
+  <div class="ie-header">
+    <span class="ie-label"
+      >Service Includes
+      <span class="ie-count">({{ includes.length }}/{{ maxIncludeCount }})</span>
+    </span>
+    <label class="toggle-switch">
+      <input type="checkbox" [(ngModel)]="includesEnabled" />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  @if (includesEnabled) { @if (!isIncludeLimitReached) {
+  <div class="ie-input-row">
+    <input
+      class="ie-input"
+      type="text"
+      placeholder="Inclusion Points"
+      #includeInput
+      [attr.maxlength]="maxIncludeLength"
+      (input)="onIncludeInput(includeInput.value)"
+      (keydown.enter)="
+        $event.preventDefault(); addInclude(includeInput.value); includeInput.value = ''
+      "
+      (blur)="$event.preventDefault(); addInclude(includeInput.value); includeInput.value = ''"
+    />
+  </div>
+  @if (includeInputWarning) {
+  <p class="ie-warning">{{ includeInputWarning }}</p>
+  } } @if (includeError) {
+  <p class="ie-error">{{ includeError }}</p>
+  } @if (isIncludeLimitReached) {
+  <p class="ie-limit-hint">Maximum {{ maxIncludeCount }} includes reached.</p>
+  }
+  <div class="chip-container">
+    @for (item of includes; track $index) {
+    <span class="chip">
+      {{ item }}
+      <button class="chip-remove" type="button" (click)="removeInclude($index)">
+        <mat-icon>close</mat-icon>
+      </button>
+    </span>
+    }
+  </div>
+  }
+</div>
+
+<div class="ie-section mt-3">
+  <div class="ie-header">
+    <span class="ie-label"
+      >Service Excludes
+      <span class="ie-count">({{ excludes.length }}/{{ maxExcludeCount }})</span>
+    </span>
+    <label class="toggle-switch">
+      <input type="checkbox" [(ngModel)]="excludesEnabled" />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  @if (excludesEnabled) { @if (!isExcludeLimitReached) {
+  <div class="ie-input-row">
+    <input
+      (input)="onExcludeInput(excludeInput.value)"
+      [attr.maxlength]="maxIncludeLength"
+      class="ie-input"
+      type="text"
+      placeholder="Exclusion Points"
+      #excludeInput
+      (keydown.enter)="
+        $event.preventDefault(); addExclude(excludeInput.value); excludeInput.value = ''
+      "
+      (blur)="addExclude(excludeInput.value); excludeInput.value = ''"
+    />
+  </div>
+
+  @if (excludeInputWarning) {
+  <p class="ie-warning">{{ excludeInputWarning }}</p>
+  } } @if (excludeError) {
+  <p class="ie-error">{{ excludeError }}</p>
+  } @if (isExcludeLimitReached) {
+  <p class="ie-limit-hint">Maximum {{ maxExcludeCount }} excludes reached.</p>
+  }
+
+  <div class="chip-container">
+    @for (item of excludes; track $index) {
+    <span class="chip chip-exclude">
+      {{ item }}
+      <button class="chip-remove" type="button" (click)="removeExclude($index)">
+        <mat-icon>close</mat-icon>
+      </button>
+    </span>
+    }
+  </div>
+  }
+</div>

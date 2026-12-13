@@ -1,0 +1,65 @@
+<div class="modal-overlay" (click)="close()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h5 class="modal-title">Book Slot</h5>
+      <button class="close-btn" (click)="close()">&#x2715;</button>
+    </div>
+
+    <div class="modal-body">
+      @if (isLoading) {
+        <div class="text-center py-4">
+          <div class="spinner-border text-primary" role="status"></div>
+        </div>
+      }@else if (slotDates.length === 0) {
+
+  <div class="no-slots">
+  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" 
+       stroke="#ccc" stroke-width="1.5">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M12 7v5l3 3"/>
+    <line x1="4" y1="4" x2="20" y2="20" stroke="#ccc"/>
+  </svg>
+  <p>No slots available</p>
+  <p>Please try again later.</p>
+</div>
+} @else {
+        <p class="section-label">When should our expert arrive</p>
+        <div class="chip-group">
+          @for (slot of slotDates; track slot.date) {
+            <button
+              class="chip"
+              [class.selected]="selectedDate?.date === slot.date"
+              (click)="selectDate(slot)"
+            >
+              {{ slot.displayDate }}
+            </button>
+          }
+        </div>
+
+        @if (selectedDate) {
+          <p class="section-label mt-3">Please select the start time for service</p>
+          <div class="chip-group">
+            @for (timeSlot of selectedDate.timeSlots; track timeSlot.time) {
+              <button
+                class="chip"
+                [class.selected]="selectedTime === timeSlot.time"
+                (click)="selectTime(timeSlot.time)"
+              >
+                {{ timeSlot.displayTime }}
+              </button>
+            }
+          </div>
+        }
+      }
+    </div>
+
+    <div class="modal-footer">
+      <app-button-primary-outline [rounded]="true" (onButtonClick)="close()">Cancel</app-button-primary-outline>
+        @if (slotDates.length > 0) {
+    <app-primary-button [rounded]="true" (onButtonClick)="save()">
+      Save
+    </app-primary-button>
+  }
+    </div>
+  </div>
+</div>

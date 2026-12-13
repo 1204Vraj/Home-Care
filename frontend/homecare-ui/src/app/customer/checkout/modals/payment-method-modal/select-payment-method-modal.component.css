@@ -1,0 +1,121 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+}
+
+.modal-box {
+  background: #fff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.modal-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: #666;
+}
+
+.payment-options {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.payment-chip {
+  padding: 10px 24px;
+  border-radius: 50px;
+  border: 1.5px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+
+.payment-chip:hover {
+  border-color: #3d3bbf;
+  color: #3d3bbf;
+}
+
+.payment-chip.selected {
+  background: #3d3bbf;
+  border-color: #3d3bbf;
+  color: #fff;
+  font-weight: 500;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn-cancel {
+  padding: 10px 24px;
+  border-radius: 50px;
+  border: 1.5px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+}
+
+.btn-save {
+  padding: 10px 28px;
+  border-radius: 50px;
+  border: none;
+  background: #3d3bbf;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .modal-box { padding: 20px 16px; border-radius: 14px; }
+  .modal-title { font-size: 1rem; }
+  .payment-chip { padding: 8px 18px; font-size: 0.88rem; }
+  .modal-footer { gap: 10px; margin-top: 20px; }
+  .btn-cancel, .btn-save { padding: 9px 18px; font-size: 0.88rem; }
+}
+
+@media (max-width: 375px) {
+  .modal-box { padding: 16px 12px; }
+  .payment-chip { padding: 8px 14px; font-size: 0.84rem; }
+  .payment-options { gap: 8px; }
+}
+
+@media (max-width: 320px) {
+  .modal-overlay { padding: 8px; }
+  .modal-box { padding: 14px 10px; border-radius: 10px; }
+  .modal-title { font-size: 0.9rem; }
+  .payment-chip { padding: 7px 10px; font-size: 0.8rem; }
+  .payment-options { gap: 6px; }
+  .modal-footer { gap: 8px; margin-top: 14px; }
+  .btn-cancel, .btn-save { padding: 8px 12px; font-size: 0.78rem; }
+}

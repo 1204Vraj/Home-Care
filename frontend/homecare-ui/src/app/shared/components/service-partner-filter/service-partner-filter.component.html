@@ -1,0 +1,60 @@
+<app-secondary-button [src]="'assets/icons/filter.svg'" (onButtonClick)="open()">
+  Filter
+</app-secondary-button>
+
+<div class="filter-overlay" [class.show]="isOpen" (click)="close()">
+  <div class="filter-panel" [class.show]="isOpen" (click)="$event.stopPropagation()">
+    <div class="filter-header">
+      <span class="filter-title">Filter</span>
+      <span class="close-icon" (click)="close()">✕</span>
+    </div>
+
+    <div class="mb-4">
+      <app-inputs
+        type="select"
+        label="Job (Service Type)"
+        [(ngModel)]="model.serviceTypeId"
+        [options]="serviceTypeOptions"
+        (openedChange)="onSelectOpenedChange($event)"
+      ></app-inputs>
+    </div>
+
+    <div class="mb-4">
+      <label class="fw-semibold mb-3 d-block">Jobs Completed</label>
+      <div class="slider-wrapper">
+        <ngx-slider
+          [(value)]="model.minJobsCompleted"
+          [(highValue)]="model.maxJobsCompleted"
+          [options]="jobsSliderOptions"
+        ></ngx-slider>
+        <div class="d-flex justify-content-between small text-muted mb-3">
+          <span>0</span>
+          <span>999</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <app-inputs
+        type="select"
+        label="Status"
+        [(ngModel)]="model.status"
+        [options]="statusOptions"
+        (openedChange)="onSelectOpenedChange($event)"
+      ></app-inputs>
+    </div>
+
+    <div class="row mt-4">
+      <div class="col-6 ps-0">
+        <app-secondary-button [fullWidth]="true" (onButtonClick)="clear()">
+          Cancel
+        </app-secondary-button>
+      </div>
+      <div class="col-6">
+        <app-primary-button [fullWidth]="true" (onButtonClick)="applyFilter()">
+          Filter
+        </app-primary-button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,494 @@
+.details-container {
+  padding: 24px;
+  background: #f5f6fa;
+  min-height: 100vh;
+  font-family: 'Alexandria', sans-serif;
+}
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.header .back {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.header .back img {
+  width: 24px;
+  height: 24px;
+}
+.header h4 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #333333;
+  margin: 0;
+  font-family: 'Alexandria', sans-serif;
+  letter-spacing: 0.15%;
+  word-break: break-word;
+}
+.card {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 16px 24px 24px 24px;
+  box-shadow: 0px 2px 3px rgba(0, 0, 0, 0.06), 0px 3px 0px rgba(0, 0, 0, 0.1);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.item label {
+  font-size: 14px;
+  font-weight: 400;
+  color: #666666;
+  font-family: 'Alexandria', sans-serif;
+  line-height: 20px;
+  letter-spacing: 0.25%;
+}
+.item p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: #333333;
+  font-family: 'Alexandria', sans-serif;
+  line-height: 22px;
+  letter-spacing: 0.5%;
+  word-break: break-word;
+}
+.amount,
+.item p.amount,
+.table td.amount {
+  color: #189e3c;
+  font-weight: 400;
+}
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333333;
+  font-family: 'Alexandria', sans-serif;
+  line-height: 24px;
+  letter-spacing: 0.15%;
+  margin: 0;
+  padding: 16px 24px 12px 24px;
+}
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 500px;
+}
+.table thead tr {
+  border-top: 1px solid #eeeeee;
+  border-bottom: 1px solid #eeeeee;
+}
+.table th {
+  font-size: 14px;
+  font-weight: 600;
+  color: #8d8d8d;
+  text-align: left;
+  padding: 10px 16px;
+  font-family: 'Alexandria', sans-serif;
+  line-height: 20px;
+  letter-spacing: 0.1%;
+  white-space: nowrap;
+}
+.table td {
+  padding: 14px 16px;
+  border-top: 1px solid #eeeeee;
+  font-size: 14px;
+  font-weight: 400;
+  color: #189e3c;
+  font-family: 'Alexandria', sans-serif;
+  line-height: 20px;
+  word-break: break-word;
+}
+.action-icon {
+  cursor: pointer;
+  color: #aaaaaa;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.action-icon:hover {
+  color: #4540e1;
+}
+.mt-3 {
+  margin-top: 20px;
+  padding: 0;
+}
+.no-data {
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+  padding: 20px 0;
+}
+.date-item {
+  grid-column: 1;
+}
+
+@media (max-width: 1023px) {
+  .details-container {
+    padding: 16px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .date-item {
+    grid-column: auto;
+  }
+  .header h4 {
+    font-size: 20px;
+  }
+  .card {
+    padding: 16px;
+  }
+  .section-title {
+    padding: 14px 16px 10px 16px;
+  }
+  .table th,
+  .table td {
+    padding: 10px 12px;
+  }
+}
+::ng-deep app-grid .table td:nth-child(3) span {
+  color: #189e3c !important;
+  font-weight: 500;
+}
+
+@media (max-width: 767px) {
+  .details-container {
+    padding: 12px;
+  }
+
+  .header {
+    margin-bottom: 14px;
+    gap: 8px;
+  }
+
+  .header h4 {
+    font-size: 18px;
+  }
+
+  .card {
+    padding: 14px;
+    border-radius: 8px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .item label {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .item p {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .item p.amount {
+    color: #189e3c !important;
+  }
+
+  .section-title {
+    font-size: 16px;
+    padding: 12px 14px 10px 14px;
+  }
+
+  .table {
+    min-width: 420px;
+  }
+
+  .table th {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+
+  .table td {
+    font-size: 13px;
+    padding: 10px 10px;
+  }
+
+  .mt-3 {
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 375px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .header h4 {
+    font-size: 16px;
+  }
+
+  .table {
+    min-width: 360px;
+  }
+}
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.modal-box {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 32px 28px 28px 28px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0px 8px 32px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: slideUp 0.2s ease;
+}
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.modal-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.modal-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fef2f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: #4540e1;
+}
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333333;
+  font-family: 'Alexandria', sans-serif;
+  margin: 0;
+  text-align: center;
+}
+.modal-message {
+  font-size: 14px;
+  font-weight: 400;
+  color: #666666;
+  font-family: 'Alexandria', sans-serif;
+  text-align: center;
+  margin: 0;
+  line-height: 22px;
+}
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+}
+.btn-cancel {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #dddddd;
+  background: #ffffff;
+  color: #333333;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Alexandria', sans-serif;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-cancel:hover {
+  background: #f5f5f5;
+}
+
+.btn-delete {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 8px;
+  border: none;
+  background: #4540e1;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Alexandria', sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.15s;
+}
+
+.btn-delete:hover:not(:disabled) {
+  background: #4540e1;
+}
+
+.btn-delete:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-box {
+    padding: 24px 20px 20px 20px;
+  }
+
+  .modal-title {
+    font-size: 16px;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .btn-cancel,
+  .btn-delete {
+    width: 100%;
+    padding: 12px 0;
+  }
+}
+::ng-deep app-grid .table {
+  table-layout: fixed;
+  width: 100%;
+}
+::ng-deep app-grid .table th:nth-child(1),
+::ng-deep app-grid .table td:nth-child(1) {
+  width: 25%;
+}
+
+::ng-deep app-grid .table th:nth-child(2),
+::ng-deep app-grid .table td:nth-child(2) {
+  width: 25%;
+}
+
+::ng-deep app-grid .table th:nth-child(3),
+::ng-deep app-grid .table td:nth-child(3) {
+  width: 15%;
+}
+
+::ng-deep app-grid .table th:nth-child(4),
+::ng-deep app-grid .table td:nth-child(4) {
+  width: 25%;
+}
+
+::ng-deep app-grid .table th:nth-child(5),
+::ng-deep app-grid .table td:nth-child(5) {
+  width: 10%;
+  text-align: center;
+}
+
+::ng-deep app-grid .table {
+  table-layout: fixed;
+  width: 100%;
+}
+::ng-deep .trash-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+::ng-deep .trash-icon-btn:hover {
+  background: #f5f5f5;
+}
+
+::ng-deep .trash-icon-btn img {
+  opacity: 0.55;
+  transition: opacity 0.15s;
+}
+
+::ng-deep .trash-icon-btn:hover img {
+  opacity: 1;
+}
+.trash-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.trash-btn:hover {
+  background: #f5f5f5;
+}
+
+.trash-btn img {
+  opacity: 0.55;
+  transition: opacity 0.15s;
+}
+
+.trash-btn:hover img {
+  opacity: 1;
+}

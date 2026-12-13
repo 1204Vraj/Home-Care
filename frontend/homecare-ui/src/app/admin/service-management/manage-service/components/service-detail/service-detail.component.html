@@ -1,0 +1,126 @@
+@if (service) {
+  <div class="detail-page">
+    <div
+      class="detail-header d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4"
+    >
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn-back" type="button" (click)="goBack()">
+          <img src="/assets/icons/ArrowLeft.svg" />
+        </button>
+        <h4 class="detail-title mb-0">{{ service.serviceName }}</h4>
+      </div>
+      <app-primary-button
+        (onButtonClick)="openEditModal()"
+        [src]="'assets/images/PencilSimple.svg'"
+      >
+        Edit
+      </app-primary-button>
+    </div>
+    <div class="detail-card">
+      <div class="mb-4">
+        <div class="row g-4">
+          <div class="col-6 col-md-3">
+            <div class="info-item">
+              <span class="info-label">Service Name</span>
+              <span class="info-value">{{ service.serviceName }}</span>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="info-item">
+              <span class="info-label">Service Type</span>
+              <span class="info-value">{{ service.serviceTypeName }}</span>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="info-item">
+              <span class="info-label">Service Category</span>
+              <span class="info-value">{{ service.categoryName }}</span>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="info-item">
+              <span class="info-label">Service Sub Category</span>
+              <span class="info-value">{{ service.subCategoryName }}</span>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="info-item">
+              <span class="info-label">Duration</span>
+              <span class="info-value">{{ service.durationMinutes }} min</span>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="info-item">
+              <span class="info-label">Price</span>
+              <span class="info-value">${{ service.price }}</span>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="info-item">
+              <span class="info-label">Availability</span>
+              <span
+                class="badge-status"
+                [class.badge-active]="service.isActive"
+                [class.badge-inactive]="!service.isActive"
+              >
+                {{ service.isActive ? 'Available' : 'Unavailable' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      @if (service.serviceImages.length > 0) {
+        <div class="mb-4">
+          <h6 class="section-title">Service Images</h6>
+          <div class="image-grid">
+            @for (img of service.serviceImages; track img.id) {
+              <img class="service-thumb" [src]="img.imageUrl" [alt]="service.serviceName" />
+            }
+          </div>
+        </div>
+      }
+      @if (service.serviceIncludes.length > 0 || service.serviceExcludes.length > 0) {
+        <div class="mb-4">
+          <div class="row g-4">
+            @if (service.serviceIncludes.length > 0) {
+              <div class="col-12">
+                <h6 class="section-title">{{ service.serviceTypeName }} Includes</h6>
+                <div class="chip-container">
+                  @for (item of service.serviceIncludes; track $index) {
+                    <span class="chip chip-include">{{ item }}</span>
+                  }
+                </div>
+              </div>
+            }
+            @if (service.serviceExcludes.length > 0) {
+              <div class="col-12">
+                <h6 class="section-title">{{ service.serviceTypeName }} Excludes</h6>
+                <div class="chip-container">
+                  @for (item of service.serviceExcludes; track $index) {
+                    <span class="chip chip-exclude">{{ item }}</span>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+}
+
+@if (isFormVisible) {
+  <app-service-form
+    [serviceId]="service?.id"
+    [categoryId]="service?.categoryId"
+    (saved)="onFormSaved()"
+    (closed)="onFormClosed()"
+  ></app-service-form>
+}

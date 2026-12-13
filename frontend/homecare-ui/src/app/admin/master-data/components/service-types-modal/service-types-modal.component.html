@@ -1,0 +1,61 @@
+@if (isOpen) {
+<div class="modal-backdrop" (click)="onClose()"></div>
+
+<div class="modal-container">
+  <div class="modal-box">
+    <div class="modal-header-row">
+      <h5 class="modal-title-text">{{ modalTitle }}</h5>
+      <button class="btn-close-custom" (click)="onClose()">
+        <img src="assets/icons/X.svg" alt="close" width="16" height="16" />
+      </button>
+    </div>
+
+    <div class="modal-body-content">
+      <div class="field-group">
+        <app-inputs type="text" label="Service Type" [(ngModel)]="name" [isRequired]="true"/>
+      </div>
+
+      <div class="field-group">
+        @if (previewUrl || showCurrentImage) {
+        <div class="image-preview-wrapper">
+          <img [src]="previewUrl || existingImageUrl" class="image-preview" alt="preview" />
+          <button class="btn-remove-image" (click)="clearImage()">
+            <img src="assets/icons/X.svg" alt="remove" width="12" height="12" />
+          </button>
+        </div>
+        } @else {
+        <div
+          class="upload-zone"
+          [class.drag-over]="isDragging"
+          (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave()"
+          (drop)="onDrop($event)"
+          (click)="fileInput.click()"
+        >
+          <img src="assets/icons/arrow_upward.svg" alt="upload" width="20" height="20" />
+          <span class="upload-label">Upload icon</span>
+        </div>
+        <p class="upload-hint">
+          Icon size must be 64px * 64px. SVG, PNG, JPG and WEBP file format.
+        </p>
+        } @if (fileError) {
+        <p class="field-error">{{ fileError }}</p>
+        }
+
+        <input
+          #fileInput
+          type="file"
+          accept=".svg,.png,.jpg,.jpeg,.webp"
+          style="display: none"
+          (change)="onFileSelected($event)"
+        />
+      </div>
+    </div>
+
+    <div class="modal-footer-row">
+      <app-secondary-button [fullWidth]="true" (click)="onClose()">Cancel</app-secondary-button>
+      <app-primary-button [fullWidth]="true" (click)="onSave()">Save</app-primary-button>
+    </div>
+  </div>
+</div>
+}

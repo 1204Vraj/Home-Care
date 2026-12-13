@@ -1,0 +1,224 @@
+@if (loading) {
+<div class="loading-wrapper">
+  <div class="spinner"></div>
+  <p>Loading service details...</p>
+</div>
+} @if (error && !loading) {
+<div class="error-wrapper">
+  <p>{{ error }}</p>
+  <button (click)="goBack()">Go Back</button>
+</div>
+} @if (service && !loading) {
+<div class="page-wrapper">
+  <div class="content-layout">
+    <div class="main-col">
+      @if (validImages.length > 0) {
+      <div class="gallery" [ngClass]="'gallery--' + validImages.length">
+        @if (validImages.length === 1) {
+        <div class="g-full">
+          <img
+            [src]="validImages[0].imageUrl"
+            [alt]="service.serviceName"
+            (error)="onImageError($event)"
+          />
+        </div>
+        } @if (validImages.length === 2) {
+        <div class="g-main" (click)="selectImage(0)" [class.selected]="selectedImageIndex === 0">
+          <img
+            [src]="validImages[0].imageUrl"
+            [alt]="service.serviceName"
+            (error)="onImageError($event)"
+          />
+        </div>
+        <div class="g-main" (click)="selectImage(1)" [class.selected]="selectedImageIndex === 1">
+          <img
+            [src]="validImages[1].imageUrl"
+            [alt]="service.serviceName"
+            (error)="onImageError($event)"
+          />
+        </div>
+        } @if (validImages.length === 3) {
+        <div
+          class="g-main g-span-rows-2"
+          (click)="selectImage(0)"
+          [class.selected]="selectedImageIndex === 0"
+        >
+          <img
+            [src]="validImages[0].imageUrl"
+            [alt]="service.serviceName"
+            (error)="onImageError($event)"
+          />
+        </div>
+        @for (img of validImages.slice(1); track img.id; let i = $index) {
+        <div
+          class="g-thumb"
+          (click)="selectImage(i + 1)"
+          [class.selected]="selectedImageIndex === i + 1"
+        >
+          <img
+            [src]="img.imageUrl"
+            [alt]="service.serviceName + ' ' + (i + 2)"
+            (error)="onImageError($event)"
+          />
+        </div>
+        } } @if (validImages.length === 4) {
+        <div
+          class="g-main g-span-rows-3"
+          (click)="selectImage(0)"
+          [class.selected]="selectedImageIndex === 0"
+        >
+          <img
+            [src]="validImages[0].imageUrl"
+            [alt]="service.serviceName"
+            (error)="onImageError($event)"
+          />
+        </div>
+        @for (img of validImages.slice(1); track img.id; let i = $index) {
+        <div
+          class="g-thumb"
+          (click)="selectImage(i + 1)"
+          [class.selected]="selectedImageIndex === i + 1"
+        >
+          <img
+            [src]="img.imageUrl"
+            [alt]="service.serviceName + ' ' + (i + 2)"
+            (error)="onImageError($event)"
+          />
+        </div>
+        } } @if (validImages.length === 5) {
+        <div
+          class="g-main g-span-rows-2"
+          (click)="selectImage(0)"
+          [class.selected]="selectedImageIndex === 0"
+        >
+          <img
+            [src]="validImages[0].imageUrl"
+            [alt]="service.serviceName"
+            (error)="onImageError($event)"
+          />
+        </div>
+        @for (img of validImages.slice(1); track img.id; let i = $index) {
+        <div
+          class="g-thumb"
+          (click)="selectImage(i + 1)"
+          [class.selected]="selectedImageIndex === i + 1"
+        >
+          <img
+            [src]="img.imageUrl"
+            [alt]="service.serviceName + ' ' + (i + 2)"
+            (error)="onImageError($event)"
+          />
+        </div>
+        } } @if (validImages.length === 6) { @for (img of validImages; track img.id; let i = $index)
+        {
+        <div class="g-thumb" (click)="selectImage(i)" [class.selected]="selectedImageIndex === i">
+          <img
+            [src]="img.imageUrl"
+            [alt]="service.serviceName + ' ' + (i + 1)"
+            (error)="onImageError($event)"
+          />
+        </div>
+        } } @if (validImages.length > 6) { @for (img of validImages.slice(0, 6); track img.id; let i
+        = $index) {
+        <div class="g-thumb" (click)="selectImage(i)" [class.selected]="selectedImageIndex === i">
+          <img
+            [src]="img.imageUrl"
+            [alt]="service.serviceName + ' ' + (i + 1)"
+            (error)="onImageError($event)"
+          />
+        </div>
+        } }
+      </div>
+      } @else {
+      <div class="no-image"><span>No images available</span></div>
+      }
+
+      <div class="service-info">
+        <div class="service-header">
+          <div>
+            <h1 class="service-title">{{ service.serviceName }}</h1>
+            <p class="service-price">
+              {{ service.price | currency : 'USD' : 'symbol' : '1.2-2' }}
+            </p>
+          </div>
+          <app-primary-button [rounded]="true" (onButtonClick)="addToCart(service.id)">
+            <img src="assets/icons/Plus.svg" alt="plus_icon" /> Add
+          </app-primary-button>
+        </div>
+
+        <div class="features-grid">
+          @if (service.serviceIncludes.length > 0) {
+          <div class="feature-col">
+            <h3 class="feature-title">Includes</h3>
+            <ul class="feature-list">
+              @for (item of service.serviceIncludes; track item) {
+              <li>
+                <img src="assets/icons/check.svg" alt="" />
+                {{ item }}
+              </li>
+              }
+            </ul>
+          </div>
+          } @if (service.serviceExcludes.length > 0) {
+          <div class="feature-col">
+            <h3 class="feature-title">Excludes</h3>
+            <ul class="feature-list">
+              @for (item of service.serviceExcludes; track item) {
+              <li>
+                <img src="assets/icons/cancel.svg" alt="" />
+                {{ item }}
+              </li>
+              }
+            </ul>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    @if (relatedServices.length > 0) {
+    <div class="sidebar">
+      <h3 class="sidebar-title">Other {{ subCategoryName }} Services</h3>
+
+      <div class="related-list">
+        @for (svc of displayedRelatedServices; track svc.id) {
+        <div class="related-card" (click)="navigateToService(svc.id)">
+          <div class="related-info">
+            <p class="related-name">{{ svc.serviceName }}</p>
+            <p class="related-price">
+              {{ svc.price | currency : 'USD' : 'symbol' : '1.2-2' }}
+            </p>
+          </div>
+
+          <div class="related-right">
+            <img
+              [src]="getRelatedImage(svc)"
+              [alt]="svc.serviceName"
+              class="related-img"
+              (error)="onImageError($event)"
+            />
+            <div class="related-add-btn">
+              <app-secondary-button
+                [rounded]="true"
+                (onButtonClick)="$event.stopPropagation(); addToCart(svc.id)"
+              >
+                + Add
+              </app-secondary-button>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+
+      @if (relatedServices.length > 4) {
+      <div class="view-all-wrapper">
+        <app-secondary-button [rounded]="true" (onButtonClick)="toggleRelated()">
+          {{ showAllRelated ? 'Show Less' : 'View All' }}
+        </app-secondary-button>
+      </div>
+      }
+    </div>
+    }
+  </div>
+</div>
+}

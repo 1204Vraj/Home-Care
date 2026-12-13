@@ -1,0 +1,37 @@
+<div class="modal-backdrop" (click)="onClose.emit()"></div>
+<div class="modal-container">
+  <div class="modal-box">
+    <div class="modal-header-row">
+      <h5 class="modal-title-text">Verify OTP</h5>
+      <button class="btn-close-custom" (click)="onClose.emit()">
+        <img src="assets/icons/crossicon.svg" alt="close" />
+      </button>
+    </div>
+
+    <p class="otp-info">
+      We have sent you a 4 digit code on <b>{{ email }}</b>
+    </p>
+
+    <input
+      type="text"
+      class="form-input"
+      placeholder="Enter OTP"
+      maxlength="4"
+      inputmode="numeric"
+      [value]="otp"
+      (input)="onOtpInput($event)"
+      [disabled]="isLoading"
+    />
+
+    <p class="terms-text">
+      By Clicking on Sign In, I accept the
+      <span class="highlight-text">Terms &amp; Condition</span> &amp;
+      <span class="highlight-text">Privacy Policy</span>
+    </p>
+
+    <button class="primary-btn" (click)="verifyOtp()" [disabled]="otp.length !== 4 || isLoading">
+      @if (isLoading) { <span class="spinner-border spinner-border-sm me-2"></span> } Verify &amp;
+      Sign In
+    </button>
+  </div>
+</div>

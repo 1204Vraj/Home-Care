@@ -1,0 +1,113 @@
+<section class="hero-section bg-light py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6 col-12">
+        <h1 class="display-5 fw-bold">
+          Home services at <br />
+          your doorstep
+        </h1>
+        <p class="text-muted mb-4">Your one-stop destination for home care.</p>
+        <div class="search-box">
+          <i class="bi bi-search"></i>
+
+          <input
+            type="text"
+            [(ngModel)]="searchTerm"
+            placeholder="Search for 'AC Cleaning Service'"
+            (input)="search()"
+            (keyup.enter)="onSearch()"
+          />
+
+          <button (click)="onSearch()">Search</button>
+
+          @if(searchTerm && (searchResults.length > 0 || isSearching)) {
+          <div class="search-dropdown" (scroll)="onDropdownScroll($event)">
+            @if(isSearching && currentPage === 1) {
+            <div class="search-loading">
+              <span class="spinner-border spinner-border-sm text-primary me-2"></span>
+              Searching...
+            </div>
+            } @if(!isSearching || currentPage > 1) { @for(service of searchResults; track
+            service.id) {
+            <div class="search-item" (click)="selectService(service)">
+              {{ service.serviceName }}
+            </div>
+            } } @if(isLoadingMore) {
+            <div class="text-center p-2">
+              <span class="spinner-border spinner-border-sm"></span>
+            </div>
+            } @if(!hasMoreResults && searchResults.length > 0) {
+            <div class="search-no-more">
+              <small>All results shown ({{ searchResults.length }} total)</small>
+            </div>
+            }
+          </div>
+          }
+        </div>
+
+        <div class="d-flex mt-4 stats-wrapper gap-4">
+          <div>
+            <img src="assets/icons/UsersThree.svg" class="stats-icon" alt="customers" />
+            <h3 class="stats-number mt-2">{{ banner?.totalCustomers }}+</h3>
+            <p class="stats-text mb-0">Customers Globally</p>
+          </div>
+
+          <div>
+            <img src="assets/icons/GearSix.svg" class="stats-icon" alt="services" />
+            <h3 class="stats-number mt-2">{{ banner?.totalServices }}+</h3>
+            <p class="stats-text mb-0">Services</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-12 d-flex justify-content-center position-relative">
+        <img src="assets/images/services.svg" class="img-fluid hero-image" alt="services" />
+        <img src="assets/icons/green-ellipse.svg" class="ellipse ellipse-green" alt="decoration" />
+        <img
+          src="assets/icons/orange-ellipse.svg"
+          class="ellipse ellipse-orange"
+          alt="decoration"
+        />
+        <img
+          src="assets/icons/purple-ellipse.svg"
+          class="ellipse ellipse-purple"
+          alt="decoration"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="fw-semibold mb-5">What are you looking for?</h2>
+
+    <div class="carousel-wrapper">
+      @if(canScrollLeft){
+      <button class="arrow-left" (click)="scrollLeft(carousel)">
+        <img src="assets/icons/arrow-right.svg" class="arrow-left-icon" alt="left arrow" />
+      </button>
+      }
+      <div class="service-carousel" #carousel>
+        @for(service of serviceTypes; track service.id) {
+        <div class="service-card" (click)="navigateToServiceType(service)">
+          <img
+            [src]="service.imageUrl || 'assets/icons/default-service_icon.svg'"
+            class="service-icon"
+            alt="{{ service.name }}"
+            (error)="
+              $any($event.target).src = 'https://placehold.co/400x260/f3f4f6/9ca3af?text=Service'
+            "
+          />
+          <p class="service-title">{{ service.name }}</p>
+        </div>
+        }
+      </div>
+      @if(canScrollRight){
+      <button class="arrow-right" (click)="scrollRight(carousel)">
+        <img src="assets/icons/arrow-right.svg" alt="right arrow" />
+      </button>
+      }
+    </div>
+  </div>
+</section>

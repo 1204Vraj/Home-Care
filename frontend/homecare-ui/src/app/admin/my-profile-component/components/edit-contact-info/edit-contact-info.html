@@ -1,0 +1,63 @@
+@if (isOpen) {
+  <div class="modal-backdrop" (click)="onClose()"></div>
+
+  <div class="modal-container">
+    <div class="modal-box">
+      <!-- Header -->
+      <div class="modal-header-row">
+        <h5 class="modal-title-text">Edit Contact Information</h5>
+        <button class="btn-close-custom" (click)="onClose()">
+          <img src="assets/icons/X.svg" alt="close" width="16" height="16" />
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body-content">
+        <form [formGroup]="form">
+          <!-- Mobile Number -->
+          <div class="container-fluid px-0">
+            <div class="row g-3 text-md">
+              <div class="col-12">
+                <app-inputs
+                  label="Mobile Number"
+                  type="mobile"
+                  formControlName="mobileNumber"
+                  [errorMessages]="{
+                    required: 'Mobile number required',
+                    pattern: 'Enter valid 10 digit number',
+                  }"
+                ></app-inputs>
+              </div>
+              <div class="col-12">
+                <app-inputs
+                  label="Email"
+                  type="email"
+                  formControlName="email"
+                  [errorMessages]="{
+                    required: 'Email required',
+                    email: 'Invalid email',
+                  }"
+                ></app-inputs>
+              </div>
+              <div class="col-12">
+                <app-inputs
+                  label="Address"
+                  type="textarea"
+                  formControlName="address"
+                  [errorMessages]="{
+                    required: 'Address required',
+                  }"
+                ></app-inputs>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer-row">
+        <app-secondary-button [fullWidth]="true" (click)="onClose()"> Cancel </app-secondary-button>
+        <app-primary-button [fullWidth]="true" (click)="onSave()"> Save </app-primary-button>
+      </div>
+    </div>
+  </div>
+}

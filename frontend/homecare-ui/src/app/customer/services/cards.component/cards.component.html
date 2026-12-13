@@ -1,0 +1,48 @@
+<div class="service-card">
+  <div class="card-inner">
+    <div class="card-info">
+      <h3 class="service-name">{{ service.serviceName }}</h3>
+      <p class="service-meta">{{ service.durationMinutes }} Min</p>
+      <p class="service-price">${{ service.price }}</p>
+
+      <hr class="dashed-line" />
+
+      @if (service.serviceIncludes.length) {
+      <p class="service-desc">
+        &bull; {{ service.serviceIncludes[0] }}
+        @if (service.serviceIncludes.length > 1) {
+        <span class="more-count">&nbsp;+{{ service.serviceIncludes.length - 1 }} more</span>
+        }
+      </p>
+      }
+
+      <app-button-primary-outline
+        [rounded]="true"
+        [imageAtBack]="true"
+        (onButtonClick)="onViewDetails()"
+      >
+        View Details&nbsp;&#8594;
+      </app-button-primary-outline>
+    </div>
+
+    <div class="card-image-wrap">
+      @if (primaryImage) {
+      <img
+        [src]="primaryImage"
+        [alt]="service.serviceName"
+        class="service-img"
+        (error)="onImgError($event)"
+      />
+      } @else {
+      <img [src]="fallbackImg" [alt]="service.serviceName" class="service-img" />
+      }
+
+      <div class="add-btn-wrap">
+        <app-button-primary-outline [rounded]="true" (onButtonClick)="onAdd(service.id)">
+          &#43;&nbsp;Add
+        </app-button-primary-outline>
+      </div>
+    </div>
+  </div>
+  <hr class="card-separator" />
+</div>

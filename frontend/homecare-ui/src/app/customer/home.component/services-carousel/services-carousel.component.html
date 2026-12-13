@@ -1,0 +1,98 @@
+<section class="sc-section" [attr.aria-labelledby]="'sc-heading-' + mode()">
+
+  <!-- Header -->
+  <div class="sc-header">
+    <h2 class="sc-title" [id]="'sc-heading-' + mode()">{{ displayTitle() }}</h2>
+    <button class="sc-see-more" (click)="onSeeMore()" aria-label="See more services">
+      See More
+      <img src="assets/icons/ArrowRight.svg" alt="right_arrow">
+    </button>
+  </div>
+
+  <!-- Carousel -->
+  <div class="sc-carousel">
+
+    <!-- Left Nav -->
+    @if (canScrollLeft()) {
+      <button class="sc-nav sc-nav-left" (click)="scroll(-1)" aria-label="Scroll left">
+        <img src="assets/icons/arrow-right.svg" alt="left_arrow" style="transform: scaleX(-1);">
+      </button>
+    }
+
+    <!-- Scrollable Track -->
+    <div class="sc-track" #track>
+
+      <!-- Skeleton Loader -->
+      @if (showSkeleton()) {
+        @for (s of skeletons(); track s) {
+          <div class="sc-card sc-card-skeleton">
+            <div class="sc-card-image-wrap sc-shimmer"></div>
+            <div class="sc-card-body">
+              <div class="sc-shimmer sc-shimmer-text" style="width:78%;margin-bottom:8px"></div>
+              <div class="sc-shimmer sc-shimmer-text" style="width:50%"></div>
+              <div class="sc-card-footer" style="margin-top:14px">
+                <div class="sc-shimmer sc-shimmer-text" style="width:64px;height:32px;border-radius:8px"></div>
+                <div class="sc-shimmer sc-shimmer-text" style="width:76px;height:32px;border-radius:20px"></div>
+              </div>
+            </div>
+          </div>
+        }
+      }
+
+      <!-- Service Cards -->
+      @for (service of services(); track service.serviceId; let i = $index) {
+        <div
+          class="sc-card"
+          [style.animation-delay]="i * 80 + 'ms'"
+          (click)="navigateToDetail(service.serviceId)"
+          (keydown.enter)="navigateToDetail(service.serviceId)"
+          role="button"
+          tabindex="0"
+          [attr.aria-label]="'View details for ' + service.name">
+
+          <div class="sc-card-image-wrap">
+            <img
+              [src]="service.imageUrl"
+              [alt]="service.name"
+              class="sc-card-image"
+              (error)="$any($event.target).src='https://placehold.co/400x260/f3f4f6/9ca3af?text=Service'" />
+          </div>
+
+          <div class="sc-card-body">
+            <h3 class="sc-card-name">{{ service.name }}</h3>
+            <div class="sc-card-footer">
+
+              <div class="sc-card-price-block">
+                <span class="sc-card-starts">Starts at</span>
+                <span class="sc-card-price">${{ service.price.toFixed(2) }}</span>
+              </div>
+
+              <button
+                class="sc-add-btn"
+                (click)="onAdd(service, $event)"
+                [attr.aria-label]="'Add ' + service.name">
+                <img src="assets/icons/Plus (1).svg" alt="plus_icon">
+                Add
+              </button>
+
+            </div>
+          </div>
+        </div>
+      }
+
+    </div><!-- /sc-track -->
+
+    <!-- Right Nav -->
+    @if (canScrollRight()) {
+      <button class="sc-nav sc-nav-right" (click)="scroll(1)" aria-label="Scroll right">
+        <img src="assets/icons/arrow-right.svg">
+      </button>
+    }
+
+  </div><!-- /sc-carousel -->
+
+  @if (error()) {
+    <p class="sc-error">Failed to load services. Please try again later.</p>
+  }
+
+</section>

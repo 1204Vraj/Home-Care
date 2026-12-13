@@ -1,0 +1,49 @@
+@if (isLoading()) {
+
+<div class="metrics-card-outer metrics-card-shadow bg-white rounded-3 p-3">
+  <div class="d-flex align-items-start justify-content-between">
+
+    <div class="d-flex flex-column gap-3 w-100 me-3">
+      <div class="d-flex flex-column gap-2">
+        <div class="metrics-skeleton metrics-skeleton--value"></div>
+        <div class="metrics-skeleton metrics-skeleton--label"></div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <div class="metrics-skeleton metrics-skeleton--badge"></div>
+        <div class="metrics-skeleton metrics-skeleton--then"></div>
+      </div>
+    </div>
+
+    <div class="metrics-skeleton metrics-skeleton--icon flex-shrink-0"></div>
+
+  </div>
+</div>
+
+} @else {
+
+<div class="metrics-card-outer metrics-card-shadow bg-white rounded-3 p-3">
+  <div class="d-flex align-items-start justify-content-between">
+
+    <div class="d-flex flex-column gap-3">
+      <div class="d-flex flex-column gap-1">
+        <span class="metrics-value">{{ stat().value }}</span>
+        <span class="metrics-label">{{ label() }}</span>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <span class="metrics-badge px-2 py-1 rounded-2 d-inline-flex align-items-center gap-1"
+          [class.metrics-badge--positive]="stat().isPositive" [class.metrics-badge--negative]="!stat().isPositive">
+          {{ stat().isPositive ? '+' : '-' }}{{ stat().changePercent }}%
+        </span>
+        <span class="metrics-then">Then Last Week</span>
+      </div>
+    </div>
+
+    <div class="metrics-icon-circle rounded-circle d-flex align-items-center justify-content-center">
+      <img [src]="icon()" [alt]="label()" />
+    </div>
+
+  </div>
+</div>
+
+}

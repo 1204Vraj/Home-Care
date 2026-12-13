@@ -1,0 +1,229 @@
+@if (isOpen) {
+<div class="modal-backdrop" (click)="onClose()"></div>
+<div class="modal-container">
+  <div class="manage-modal" (click)="$event.stopPropagation()">
+    <div class="manage-modal-header">
+      <h5 class="manage-modal-title">{{ serviceTypeName }} Service</h5>
+      <button class="btn-close-modal" (click)="onClose()">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        >
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="manage-modal-body">
+      <div class="manage-col">
+        <div class="col-header">
+          <span class="col-title">Category</span>
+          <app-primary-button (click)="openAddCategoryPopup()">
+            <img src="assets/icons/Plus.svg" alt="plus" />
+            Add
+          </app-primary-button>
+        </div>
+
+        <div class="col-list">
+          @if (categories.length === 0) {
+          <div class="col-empty">No categories yet. Click Add to create one.</div>
+          } @for (cat of categories; track cat.id) {
+          <div
+            class="col-item"
+            [class.col-item-active]="selectedCategoryId === cat.id"
+            (click)="selectCategory(cat)"
+          >
+            <span class="col-item-name">{{ cat.name }}</span>
+            <button
+              class="btn-item-delete"
+              (click)="openDeleteConfirm('category', cat.id, cat.name); $event.stopPropagation()"
+              title="Delete category"
+            >
+              <img src="assets/icons/Trash.svg" alt="delete icon" />
+            </button>
+          </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-divider"></div>
+
+      <div class="manage-col">
+        <div class="col-header">
+          <span class="col-title">Sub Category</span>
+          <app-primary-button
+            [class.disabled]="!selectedCategoryId"
+            (click)="selectedCategoryId && openAddSubCategoryPopup()"
+          >
+            <img src="assets/icons/Plus.svg" alt="plus" />
+            Add
+          </app-primary-button>
+        </div>
+
+        <div class="col-list">
+          @if (!selectedCategoryId) {
+          <div class="col-empty">Select a category to view sub categories.</div>
+          } @else if (selectedSubCategories.length === 0) {
+          <div class="col-empty">No sub categories yet. Click Add to create one.</div>
+          } @for (sub of selectedSubCategories; track sub.id) {
+          <div class="col-item">
+            <span class="col-item-name">{{ sub.name }}</span>
+            <button
+              class="btn-item-delete"
+              (click)="openDeleteConfirm('subcategory', sub.id, sub.name)"
+              title="Delete sub category"
+            >
+              <img src="assets/icons/Trash.svg" alt="delete icon" />
+            </button>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="manage-modal-footer">
+      <app-secondary-button (click)="onClose()">Cancel</app-secondary-button>
+      <app-primary-button (click)="onClose()">Save</app-primary-button>
+    </div>
+  </div>
+</div>
+} @if (showAddCategoryPopup) {
+<div class="nested-backdrop" (click)="closeAddCategoryPopup()"></div>
+<div class="nested-container">
+  <div class="nested-popup" (click)="$event.stopPropagation()">
+    <div class="nested-header">
+      <h6 class="nested-title">Add Category</h6>
+      <button class="btn-close-nested" (click)="closeAddCategoryPopup()">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        >
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="nested-body">
+      <div class="field-group" [class.field-error]="categoryNameError">
+        <app-inputs
+          type="text"
+          label="Category"
+          [(ngModel)]="newCategoryName"
+          [errorMessages]="{ required: categoryNameError }"
+          (ngModelChange)="categoryNameError = ''"
+          [isRequired]="true"
+        />
+      </div>
+    </div>
+
+    <div class="nested-footer">
+      <app-secondary-button [fullWidth]="true" (click)="closeAddCategoryPopup()"
+        >Cancel</app-secondary-button
+      >
+      <app-primary-button [fullWidth]="true" (click)="saveCategory()">
+        {{ isSavingCategory ? 'Saving...' : 'Save' }}
+      </app-primary-button>
+    </div>
+  </div>
+</div>
+} @if (showAddSubCategoryPopup) {
+<div class="nested-backdrop" (click)="closeAddSubCategoryPopup()"></div>
+<div class="nested-container">
+  <div class="nested-popup" (click)="$event.stopPropagation()">
+    <div class="nested-header">
+      <h6 class="nested-title">Add Sub Category</h6>
+      <button class="btn-close-nested" (click)="closeAddSubCategoryPopup()">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        >
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="nested-body">
+      <div class="field-group" [class.field-error]="subCategoryNameError">
+        <app-inputs
+          type="text"
+          label="Sub Category"
+          [(ngModel)]="newSubCategoryName"
+          [errorMessages]="{ required: subCategoryNameError }"
+          (ngModelChange)="subCategoryNameError = ''"
+          [isRequired]="true"
+        />
+      </div>
+    </div>
+
+    <div class="nested-footer">
+      <app-secondary-button [fullWidth]="true" (click)="closeAddSubCategoryPopup()"
+        >Cancel</app-secondary-button
+      >
+      <app-primary-button [fullWidth]="true" (click)="saveSubCategory()">
+        {{ isSavingSubCategory ? 'Saving...' : 'Save' }}
+      </app-primary-button>
+    </div>
+  </div>
+</div>
+} @if (showDeleteConfirm && deleteTarget) {
+<div class="nested-backdrop" (click)="cancelDelete()"></div>
+<div class="nested-container">
+  <div class="nested-popup nested-popup-delete" (click)="$event.stopPropagation()">
+    <div class="nested-header">
+      <h6 class="nested-title">
+        Delete {{ deleteTarget.type === 'category' ? 'Category' : 'Sub Category' }}
+      </h6>
+      <button class="btn-close-nested" (click)="cancelDelete()">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        >
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="nested-body">
+      <p class="delete-msg">
+        Are you sure you want to delete
+        <strong>{{ deleteTarget.name }}</strong
+        >? @if (deleteTarget.type === 'category') { All sub categories under this category will also
+        be removed. } This action cannot be undone.
+      </p>
+    </div>
+
+    <div class="nested-footer">
+      <app-secondary-button [fullWidth]="true" (click)="cancelDelete()"
+        >Cancel</app-secondary-button
+      >
+      <button class="btn-nested-delete" [disabled]="isDeleting" (click)="confirmDelete()">
+        {{ isDeleting ? 'Deleting...' : 'Delete' }}
+      </button>
+    </div>
+  </div>
+</div>
+}

@@ -1,0 +1,149 @@
+.offer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.page-title {
+  font-family: 'Alexandria', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 32px;
+  color: #333333;
+  margin: 0;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+:host ::ng-deep .badge-active {
+  background-color: rgba(30, 161, 63, 0.14);
+  color: #137c2f;
+  padding: 4px 10px 4px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Alexandria', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 20px;
+}
+
+:host ::ng-deep .badge-active::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #137c2f;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+:host ::ng-deep .badge.badge-inactive {
+  background-color: #80808024 !important;
+  color: #374151 !important;
+  padding: 4px 10px 4px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Alexandria', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 20px;
+}
+
+:host ::ng-deep .badge-inactive::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #374151;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+:host ::ng-deep .badge-pending {
+  background-color: rgba(245, 158, 11, 0.14);
+  color: #92400e;
+  padding: 4px 10px 4px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Alexandria', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 20px;
+}
+
+:host ::ng-deep .badge-pending::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #92400e;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+:host ::ng-deep .badge-rejected {
+  background-color: rgba(220, 38, 38, 0.14);
+  color: #991b1b;
+  padding: 4px 10px 4px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Alexandria', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 20px;
+}
+
+:host ::ng-deep .badge-rejected::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #991b1b;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.modal-content {
+  border-radius: 12px;
+}
+
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 18px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  :host ::ng-deep .btn-brand-primary {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  :host ::ng-deep .btn-brand-secondary {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  :host ::ng-deep .grid-footer {
+    flex-wrap: nowrap;
+    gap: 8px;
+    font-size: 12px;
+    align-items: center;
+    justify-content: flex-end;
+  }
+}

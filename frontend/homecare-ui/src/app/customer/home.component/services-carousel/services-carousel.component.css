@@ -1,0 +1,468 @@
+/*  Section  */
+.sc-section {
+  position: relative;
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  font-family: "Montserrat", sans-serif;
+  margin-bottom: 60px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+/*  Header  */
+.sc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.sc-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #111827;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.sc-see-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #4540E1;
+  cursor: pointer;
+  transition: border-color 0.18s, color 0.18s, box-shadow 0.18s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.sc-see-more:hover {
+  border-color: #4540E1;
+  box-shadow: 0 2px 8px rgba(69, 64, 225, 0.12);
+}
+
+/* Carousel */
+.sc-carousel {
+  position: relative;
+}
+
+/* Scrollable Track  */
+.sc-track {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 4px;
+}
+.sc-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Nav Buttons */
+/* Hidden on mobile — users swipe */
+.sc-nav {
+  display: none;
+  position: absolute;
+  top: 90px;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.14);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: box-shadow 0.18s;
+}
+.sc-nav svg {
+  flex-shrink: 0;
+}
+.sc-nav:hover {
+  box-shadow: 0 4px 16px rgba(69, 64, 225, 0.2);
+}
+.sc-nav-right {
+  right: -20px;
+}
+.sc-nav-left {
+  left: -20px;
+  transform: translateY(-50%);
+}
+
+
+/* Mobile */
+.sc-card {
+  flex: 0 0 148px;
+  scroll-snap-align: start;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid #efefef;
+  transition: box-shadow 0.22s, transform 0.22s, border-color 0.22s;
+  animation: sc-fadein 0.45s ease both;
+}
+.sc-card:hover {
+  box-shadow: 0 8px 32px rgba(59, 91, 219, 0.13);
+  transform: translateY(-3px);
+  border-color: #dde4ff;
+}
+.sc-card:hover .sc-card-image {
+  transform: scale(1.05);
+}
+.sc-card:focus-visible {
+  outline: 2px solid #4540E1;
+  outline-offset: 2px;
+}
+.sc-card-skeleton {
+  cursor: default;
+  pointer-events: none;
+}
+
+@keyframes sc-fadein {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Card Image */
+.sc-card-image-wrap {
+  width: 100%;
+  height: 120px;
+  overflow: hidden;
+  background: #f3f4f6;
+  border-radius: 8px 8px 0 0;
+}
+.sc-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  display: block;
+}
+
+/* Card Body */
+.sc-card-body {
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sc-card-name {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 4px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sc-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2px;
+  gap: 4px;
+}
+.sc-card-price-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.sc-card-starts {
+  font-size: 0.58rem;
+  color: #9ca3af;
+  line-height: 1;
+}
+.sc-card-price {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.4;
+}
+
+/*  Add Button */
+.sc-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1.5px solid #d1d5db;
+  background: #fff;
+  color: #4540E1;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, transform 0.14s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.sc-add-btn:hover {
+  border-color: #4540E1;             
+  background-color: #eef2ff;          
+  color: #3730a3;                     
+  transform: translateY(-1px);        
+}
+.sc-add-btn img {
+  width: 10px;
+  height: 10px;
+}
+
+/* ── Skeleton Shimmer */
+.sc-shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e4e4e4 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: sc-shimmer 1.4s infinite;
+  border-radius: 6px;
+}
+.sc-shimmer-text {
+  height: 12px;
+}
+.sc-card-skeleton .sc-card-image-wrap {
+  height: 120px;
+  border-radius: 8px 8px 0 0;
+}
+
+@keyframes sc-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.sc-error {
+  text-align: center;
+  color: #ef4444;
+  font-size: 0.875rem;
+  padding: 24px 0;
+  margin: 0;
+}
+
+@media (min-width: 480px) {
+  .sc-section {
+    padding: 0 20px;
+    margin-bottom: 70px;
+  }
+  .sc-title {
+    font-size: 1.3rem;
+  }
+  .sc-track {
+    gap: 12px;
+  }
+  .sc-card {
+    flex: 0 0 175px;
+  }
+  .sc-card-image-wrap {
+    height: 140px;
+  }
+  .sc-card-skeleton .sc-card-image-wrap {
+    height: 140px;
+  }
+  .sc-card-name {
+    font-size: 0.78rem;
+  }
+  .sc-card-price {
+    font-size: 0.85rem;
+  }
+  .sc-add-btn {
+    padding: 5px 10px;
+    font-size: 0.72rem;
+  }
+  .sc-add-btn img {
+    width: 11px;
+    height: 11px;
+  }
+  .sc-card-body {
+    padding: 10px 10px 12px;
+  }
+}
+
+@media (min-width: 768px) {
+  .sc-section {
+    padding: 0 28px;
+    margin-bottom: 90px;
+  }
+  .sc-title {
+    font-size: 1.4rem;
+  }
+  .sc-see-more {
+    padding: 7px 16px;
+    font-size: 0.82rem;
+  }
+  .sc-track {
+    gap: 14px;
+  }
+  .sc-nav {
+    display: flex;
+    top: 95px;
+  }
+  .sc-nav-left {
+    left: -20px;
+  }
+  .sc-card {
+    flex: 0 0 200px;
+    border-radius: 12px;
+  }
+  .sc-card-image-wrap {
+    height: 165px;
+    border-radius: 10px 10px 0 0;
+  }
+  .sc-card-skeleton .sc-card-image-wrap {
+    height: 165px;
+    border-radius: 10px 10px 0 0;
+  }
+  .sc-card-name {
+    font-size: 0.84rem;
+  }
+  .sc-card-price {
+    font-size: 0.9rem;
+  }
+  .sc-add-btn {
+    padding: 6px 12px;
+    font-size: 0.76rem;
+  }
+  .sc-add-btn img {
+    width: 12px;
+    height: 12px;
+  }
+  .sc-card-body {
+    padding: 10px 12px 12px;
+  }
+  .sc-card-starts {
+    font-size: 0.62rem;
+  }
+  .sc-shimmer-text {
+    height: 13px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sc-section {
+    padding: 0 40px;
+    margin-bottom: 100px;
+  }
+  .sc-title {
+    font-size: 1.5rem;
+  }
+  .sc-see-more {
+    padding: 8px 18px;
+    font-size: 0.85rem;
+  }
+  .sc-track {
+    gap: 15px;
+  }
+  .sc-nav {
+    top: 105px;
+    width: 38px;
+    height: 38px;
+  }
+  .sc-nav-left {
+    left: -20px;
+  }
+  .sc-card {
+    flex: 0 0 218px;
+    border-radius: 13px;
+  }
+  .sc-card-image-wrap {
+    height: 195px;
+    border-radius: 11px 11px 0 0;
+  }
+  .sc-card-skeleton .sc-card-image-wrap {
+    height: 195px;
+    border-radius: 11px 11px 0 0;
+  }
+  .sc-card-name {
+    font-size: 0.88rem;
+  }
+  .sc-card-price {
+    font-size: 0.95rem;
+  }
+  .sc-add-btn {
+    padding: 7px 14px;
+    font-size: 0.8rem;
+  }
+  .sc-add-btn img {
+    width: 13px;
+    height: 13px;
+  }
+  .sc-card-body {
+    padding: 11px 13px 13px;
+  }
+  .sc-card-starts {
+    font-size: 0.65rem;
+  }
+  .sc-shimmer-text {
+    height: 14px;
+  }
+  .sc-header {
+    margin-bottom: 18px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .sc-section {
+    padding: 0 0px;
+    margin-bottom: 120px;
+  }
+  .sc-title {
+    font-size: 1.6rem;
+  }
+  .sc-see-more {
+    padding: 8px 20px;
+    font-size: 0.875rem;
+  }
+  .sc-track {
+    gap: 16px;
+  }
+  .sc-nav {
+    top: 110px;
+  }
+  .sc-nav-left {
+    left: -20px;
+  }
+  .sc-card {
+    flex: 0 0 238px;
+    border-radius: 14px;
+  }
+  .sc-card-image-wrap {
+    height: 220px;
+    border-radius: 12px 12px 0 0;
+  }
+  .sc-card-skeleton .sc-card-image-wrap {
+    height: 220px;
+    border-radius: 12px 12px 0 0;
+  }
+  .sc-card-name {
+    font-size: 0.9rem;
+  }
+  .sc-card-price {
+    font-size: 1rem;
+  }
+  .sc-add-btn {
+    padding: 7px 16px;
+    font-size: 0.82rem;
+    gap: 5px;
+  }
+  .sc-add-btn img {
+    width: 14px;
+    height: 14px;
+  }
+  .sc-card-body {
+    padding: 12px 14px 14px;
+  }
+  .sc-card-starts {
+    font-size: 0.68rem;
+  }
+  .sc-header {
+    margin-bottom: 20px;
+  }
+}

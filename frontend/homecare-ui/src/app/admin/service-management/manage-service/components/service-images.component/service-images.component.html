@@ -1,0 +1,70 @@
+<input
+  type="file"
+  multiple
+  [attr.accept]="allowedExtensions"
+  #fileInput
+  (change)="onFileSelect($event)"
+  style="display: none"
+/>
+
+<div class="images-section">
+  <div class="images-header">
+    <span class="images-label"
+      >Service Images
+      <span class="images-count">({{ totalCount }}/{{ maxImageCount }})</span>
+    </span>
+    <button
+      class="btn-add-image"
+      type="button"
+      (click)="fileInput.click()"
+      [disabled]="isLimitReached"
+    >
+      <mat-icon>add_circle_outline</mat-icon>
+    </button>
+  </div>
+
+  @if (imageError && !isLimitReached) {
+  <p class="ie-error">{{ imageError }}</p>
+  } @if (isLimitReached) {
+  <p class="ie-limit-hint text-danger">Maximum {{ maxImageCount }} images reached.</p>
+  } @if (totalCount > 0) {
+  <div class="image-list">
+    @for (img of keptImages; track img.id) {
+    <div
+      class="image-thumb"
+      (mouseenter)="hoveredExisting = img.id"
+      (mouseleave)="hoveredExisting = null"
+    >
+      <img [src]="img.imageUrl" alt="service image" />
+
+      @if (hoveredExisting === img.id) {
+      <div class="image-overlay" (click)="requestRemoveExisting(img)">
+        <mat-icon class="delete-icon">delete</mat-icon>
+      </div>
+      }
+    </div>
+    } @for (file of newFiles; track $index) {
+    <div class="image-thumb" (mouseenter)="hoveredNew = $index" (mouseleave)="hoveredNew = null">
+      <img [src]="file | filePreview" alt="new image" />
+
+      @if (hoveredNew === $index) {
+      <div class="image-overlay" (click)="removeNew($index)">
+        <mat-icon class="delete-icon">delete</mat-icon>
+      </div>
+      }
+    </div>
+    }
+  </div>
+  }
+</div>
+
+<app-confirmation-modal
+  [isOpen]="isDeleteConfirmOpen"
+  title="Remove Image"
+  message="Are you sure you want to remove this image? This cannot be undone."
+  confirmLabel="Remove"
+  cancelLabel="Cancel"
+  confirmButtonClass="btn-danger"
+  (confirmed)="onConfirmRemoveExisting()"
+  (cancelled)="onCancelRemoveExisting()"
+/>

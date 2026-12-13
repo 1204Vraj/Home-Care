@@ -1,0 +1,309 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+}
+
+.mat-mdc-form-field {
+  .mdc-floating-label {
+    font-family: Alexandria, 'Montserrat', sans-serif !important;
+  }
+
+  .mat-mdc-text-field-wrapper {
+    height: 3rem;
+  }
+
+  .mat-mdc-form-field-flex {
+    height: 100%;
+    align-items: center;
+  }
+
+  .mat-mdc-form-field-infix {
+    display: flex;
+    align-items: center;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    min-height: unset !important;
+  }
+
+
+  .mat-mdc-form-field-subscript-wrapper {
+    margin-top: -1rem !important;
+    overflow: visible;
+  }
+
+
+  &:not(.mat-focused):not(.mat-form-field-invalid):not(.mat-form-field-disabled):hover {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: #b4b1ff !important;
+      border-width: 1px;
+    }
+
+    .mdc-notched-outline {
+      border-radius: 0.375rem;
+    }
+  }
+
+
+  .mdc-floating-label {
+    color: #666666 !important;
+    background: white;
+    padding: 0 3px;
+    top: 50% !important;
+    transform: translateY(-50%) scale(1) !important;
+    z-index: 3;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+  }
+
+  .mdc-floating-label--float-above {
+    top: 0 !important;
+    transform: translateY(-50%) scale(0.75) !important;
+    line-height: 1 !important;
+  }
+
+  .mdc-notched-outline__notch {
+    border-left: none !important;
+    border-right: none !important;
+  }
+
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing {
+    border-color: #cad1dc !important;
+    border-width: 1px !important;
+  }
+
+
+  &.mat-focused:not(.mat-form-field-invalid) {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: #5a4bff !important;
+      border-width: 1px !important;
+    }
+  }
+
+
+  &.mat-form-field-invalid {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: #ca3544 !important;
+    }
+
+    .mdc-floating-label {
+      color: #dc3545 !important;
+    }
+  }
+
+
+  &.mat-form-field-invalid.mat-focused {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: #ff394d !important;
+    }
+  }
+
+  &.mat-form-field-disabled {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: #e9ecef;
+    }
+  }
+
+  .mdc-notched-outline__leading {
+    border-radius: 8px 0 0 8px !important;
+    min-width: 8px !important;
+  }
+
+  .mdc-notched-outline__trailing {
+    border-radius: 0 8px 8px 0 !important;
+  }
+
+  .mdc-notched-outline__notch {
+    border-left: none !important;
+    border-right: none !important;
+  }
+}
+
+.cdk-overlay-container {
+  z-index: 2000 !important;
+}
+
+.cdk-overlay-pane {
+  z-index: 2000 !important;
+}
+
+
+.textarea-field {
+  .mat-mdc-text-field-wrapper {
+    height: 6rem;
+  }
+
+  .mat-mdc-form-field-flex {
+    align-items: flex-start !important;
+  }
+
+  .mat-mdc-form-field-infix {
+    min-height: 6rem !important;
+    padding-top: 0.75rem !important;
+    align-items: flex-start !important;
+  }
+
+  .mdc-floating-label {
+    top: 0.75rem !important;
+    transform: translateY(0) scale(1) !important;
+  }
+
+  .mdc-floating-label--float-above {
+    top: 0 !important;
+    transform: translateY(-50%) scale(0.75) !important;
+  }
+
+  textarea {
+    resize: none;
+  }
+}
+
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* ---------- SELECT — custom arrow ---------- */
+.mat-mdc-select-arrow-wrapper {
+  background-image: url('/assets/images/Vector.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s ease;
+}
+
+/* Hide Material's default arrow */
+.mat-mdc-select-arrow {
+  display: none;
+}
+
+.mat-select-panel-wrap .mat-mdc-select-arrow-wrapper,
+.mat-mdc-select[aria-expanded='true'] .mat-mdc-select-arrow-wrapper {
+  transform: rotate(180deg);
+}
+
+.mat-mdc-select-panel {
+  max-height: 150px !important;
+}
+
+.mat-datepicker-popup {
+  .mat-calendar {
+    background-color: #ececfc;
+
+    .mat-calendar-header {
+      background-color: #4540e1;
+      border-radius: 4px 4px 0 0;
+
+      .mat-calendar-period-button {
+        color: white;
+
+        .mat-calendar-arrow {
+          fill: white;
+        }
+      }
+
+      .mat-calendar-previous-button,
+      .mat-calendar-next-button {
+        color: white;
+
+        &::after {
+          border-color: white;
+        }
+      }
+    }
+
+    .mat-calendar-content {
+      background-color: #ececfc;
+    }
+
+    .mat-calendar-table-header th {
+      color: #4540e1;
+      font-weight: 600;
+    }
+
+    .mat-calendar-body-label {
+      color: #4540e1;
+      font-weight: 600;
+    }
+
+    .mat-calendar-table {
+      background-color: #ececfc;
+    }
+
+    .mat-calendar-body tr:last-child td.mat-calendar-body-cell-container:empty,
+    .mat-calendar-body-hidden-label {
+      background-color: #ececfc;
+    }
+
+    .mat-calendar-body-selected {
+      background-color: #4540e1;
+      color: white;
+    }
+
+    .mat-calendar-body-today:not(.mat-calendar-body-selected) {
+      border-color: #4540e1;
+      color: #4540e1;
+    }
+
+    .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover
+      > .mat-calendar-body-cell-content:not(.mat-calendar-body-selected) {
+      background-color: #dad9f9;
+    }
+  }
+
+  .mat-datepicker-actions {
+    background-color: #ececfc;
+    border-top: 1px solid #dad9f9;
+    padding: 8px;
+  }
+}

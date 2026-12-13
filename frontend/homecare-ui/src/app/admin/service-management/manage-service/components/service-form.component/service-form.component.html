@@ -1,0 +1,105 @@
+<div class="modal-container">
+  <div class="modal-box">
+    <div class="modal-header-row">
+      <h5>{{ serviceId ? 'Edit Service' : 'Add Service' }}</h5>
+      <button class="btn-close-modal" type="button" (click)="cancel()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <form class="modal-form" [formGroup]="form" (keydown.enter)="$event.preventDefault()">
+      <div class="row g-3 mx-0">
+        <div class="col-12 col-md-6">
+          <app-inputs
+            type="text"
+            label="Service Name"
+            formControlName="serviceName"
+            [errorMessages]="{
+              required: 'Service name is required.',
+              maxlength: 'service Name exceed character limit',
+            }"
+            [isRequired]=true
+          />
+        </div>
+        <div class="col-12 col-md-6">
+          <app-inputs
+            type="select"
+            label="Sub Category*"
+            formControlName="serviceSubCategoryId"
+            [options]="subCategoryOptions"
+            [errorMessages]="{ required: 'Sub category is required.' }"
+            (openedChange)="
+              $event ? onSubCategoryDropdownOpened($event) : onSubCategoryDropdownClosed()
+            "
+          />
+        </div>
+        <div class="col-12 col-sm-4">
+          <app-inputs
+            type="duration"
+            label="Duration*(min)"
+            formControlName="durationMinutes"
+            [errorMessages]="{
+              required: 'Duration is required.',
+              min: 'Duration must be greater than 0.',
+            }"
+          />
+        </div>
+        <div class="col-12 col-sm-4">
+          <app-inputs
+            type="currency"
+            label="Price*"
+            formControlName="price"
+            [errorMessages]="{ required: 'Price is required.' }"
+          />
+        </div>
+        <div class="col-12 col-sm-4">
+          <app-inputs
+            type="percent"
+            label="Commission*"
+            formControlName="commission"
+            [errorMessages]="{
+              required: 'Commission is required.',
+              min: 'Minimum value is 0.',
+              max: 'Cannot exceed 100%.',
+            }"
+          />
+        </div>
+        <div class="col-12 section-divider">
+          @if (isLoaded) {
+          <app-service-images
+            [existingImages]="existingImages"
+            (imagesChanged)="onImagesChanged($event)"
+            (removedImageIds)="onRemovedImageIds($event)"
+          />
+          }
+        </div>
+        <div class="col-12">
+          <div class="availability-row justify-content-between">
+            <span class="availability-label">Availability</span>
+            <div>
+              <span class="availability-status me-2">
+                {{ form.value.isActive ? 'Active' : 'Inactive' }}
+              </span>
+              <label class="toggle-switch">
+                <input type="checkbox" formControlName="isActive" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-divider">
+        <app-includes-excludes
+          [initialIncludes]="form.value.serviceIncludes ?? []"
+          [initialExcludes]="form.value.serviceExcludes ?? []"
+          (includesChange)="updateIncludes($event)"
+          (excludesChange)="updateExcludes($event)"
+        />
+      </div>
+      <div class="modal-footer-row">
+        <app-secondary-button (onButtonClick)="cancel()">Cancel</app-secondary-button>
+        <app-primary-button (onButtonClick)="save()">Save</app-primary-button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,94 @@
+<app-secondary-button [src]="'assets/icons/filter.svg'" (click)="open()">
+  Filter
+</app-secondary-button>
+
+@if (isOpen) {
+<div class="filter-backdrop" (click)="close()"></div>
+
+<div class="filter-overlay">
+  <div class="filter-panel" (click)="$event.stopPropagation()">
+    <div class="filter-header">
+      <span class="filter-title">Filter</span>
+      <span class="close-icon" (click)="close()">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 14 14"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M13 1L1 13M1 1L13 13" stroke="#374151" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </span>
+    </div>
+    <div>
+      <app-inputs
+        type="select"
+        label="Service Type"
+        [options]="serviceTypeOptions"
+        [ngModel]="values.serviceType"
+        (ngModelChange)="values.serviceType = $event"
+      ></app-inputs>
+    </div>
+
+    <div>
+      <app-inputs
+        type="date"
+        label="Date"
+        [ngModel]="values.date"
+        (ngModelChange)="onDateChange($event)"
+      ></app-inputs>
+    </div>
+
+    <div>
+      <app-time-picker [(ngModel)]="values.time"></app-time-picker>
+    </div>
+
+    <div>
+      <label class="filter-label">Amount</label>
+      <ngx-slider
+        [(value)]="values.fromAmount"
+        [(highValue)]="values.toAmount"
+        [options]="sliderOptions"
+      ></ngx-slider>
+      <div class="slider-range-labels">
+        <span>$0</span>
+        <span>$10000</span>
+      </div>
+    </div>
+
+    <div>
+      <app-inputs
+        type="select"
+        label="Payment Method"
+        [options]="paymentMethodOptions"
+        [ngModel]="values.paymentMethod"
+        (ngModelChange)="values.paymentMethod = $event"
+      ></app-inputs>
+    </div>
+
+    <div>
+      <app-inputs
+        type="select"
+        label="Status"
+        [options]="statusOptions"
+        [ngModel]="values.status"
+        (ngModelChange)="values.status = $event"
+      ></app-inputs>
+    </div>
+
+    <div class="row gap-0">
+      <div class="col-6 p-2">
+        <app-secondary-button [fullWidth]="true" (onButtonClick)="clear()">
+          Cancel
+        </app-secondary-button>
+      </div>
+      <div class="col-6 p-2">
+        <app-primary-button [fullWidth]="true" (onButtonClick)="applyFilter()">
+          Filter
+        </app-primary-button>
+      </div>
+    </div>
+  </div>
+</div>
+}

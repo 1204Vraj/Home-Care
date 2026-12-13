@@ -1,0 +1,83 @@
+##################################################
+# ANGULAR / NODE (frontend)
+##################################################
+
+# Dependencies
+node_modules
+frontend/**/node_modules/
+
+# Angular build output
+frontend/**/dist/
+frontend/**/out-tsc/
+frontend/**/coverage/
+frontend/**/.angular/
+frontend/**/.ng/
+frontend/**/tmp/
+
+# Environment files
+frontend/**/.env
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local application configuration and secrets
+**/appsettings.json
+**/appsettings.*.json
+!**/appsettings.example.json
+**/*secrets*.json
+.secrets/
+
+# Local certificates and private keys
+*.pfx
+*.p12
+*.key
+*.pem
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+##################################################
+# .NET BACKEND
+##################################################
+
+# Build artifacts
+**/bin/
+**/obj/
+**/TestResults/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# NuGet
+packages/
+*.nupkg
+
+##################################################
+# OS FILES (Windows + macOS)
+##################################################
+
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+##################################################
+# GENERAL
+##################################################
+
+# Logs & temp
+*.log
+*.tmp
+*.temp

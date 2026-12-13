@@ -1,0 +1,52 @@
+<div class="container-fluid px-3 py-1">
+  <h5 class="fw-semibold mb-4">Dashboard</h5>
+
+  <div class="row g-3 mb-4">
+    @for (card of metricCards(); track card.label) {
+      <div class="col-12 col-sm-6 col-xxl-3">
+        <app-metric-card
+          [label]="card.label"
+          [icon]="card.icon"
+          [stat]="card.stat"
+          [isLoading]="metricsLoading()"
+        />
+      </div>
+    }
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-xl-6">
+      <app-donut-chart
+        [data]="topServicesData()"
+        [activePeriod]="servicesPeriod()"
+        [isLoading]="servicesLoading()"
+        (periodChange)="onServicesPeriodChange($event)"
+        (loadMore)="onServicesLoadMore()"
+      />
+    </div>
+
+    <div class="col-12 col-xl-6">
+      <app-bar-chart
+        [data]="revenueData()"
+        [activePeriod]="revenuePeriod()"
+        [isLoading]="revenueLoading()"
+        (periodChange)="onRevenuePeriodChange($event)"
+      />
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-xl-6">
+      <app-line-chart
+        [data]="citiesData()"
+        [activePeriod]="citiesPeriod()"
+        (periodChange)="onCitiesPeriodChange($event)"
+        [isLoading]="citiesLoading()"
+      />
+    </div>
+
+    <div class="col-12 col-xl-6">
+      <app-partner-leaderboard [isLoading]="partnersLoading()" [partners]="topPartnersData()" />
+    </div>
+  </div>
+</div>

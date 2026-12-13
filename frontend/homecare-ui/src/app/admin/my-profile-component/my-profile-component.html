@@ -1,0 +1,143 @@
+<div class="container-fluid main-page p-1 p-md-3">
+  <h3 class="fs-3">My Profile</h3>
+  <div class="card border-0 shadow-sm rounded-4 overflow-visible">
+    <!-- Banner -->
+    <div class="profile-banner position-relative rounded-top-4">
+      <div
+        class="avatar-wrapper position-absolute"
+        (mouseenter)="photoHovered = true"
+        (mouseleave)="photoHovered = false"
+        title="Change photo"
+      >
+        @if (photoUrl) {
+          <img
+            [src]="photoUrl"
+            alt="Profile photo"
+            class="avatar-img rounded-circle border border-4 border-white shadow"
+          />
+        } @else {
+          <div class="avatar-initials">{{ initials }}</div>
+        }
+
+        <div
+          class="avatar-overlay rounded-circle"
+          [class.visible]="photoHovered"
+          (click)="photoInput.click()"
+        >
+          <i class="bi bi-camera"></i>
+          <span style="color: #fff; font-size: 0.6rem">Change</span>
+        </div>
+
+        @if (photoUrl) {
+          <button
+            class="avatar-delete-btn"
+            title="Remove profile photo"
+            (click)="$event.stopPropagation(); openDeletePhotoConfirm()"
+          >
+            <i class="bi bi-x-lg"></i>
+          </button>
+        }
+
+        <input
+          #photoInput
+          type="file"
+          [attr.accept]="allowedPhotoExtensions"
+          class="d-none"
+          (change)="onPhotoFileSelected($event)"
+        />
+      </div>
+    </div>
+
+    <div class="profile-body card-body text-center pb-4">
+      <h5 class="fw-bold mb-0">{{ profile?.userName }}</h5>
+      <p class="text-muted small mb-2">{{ profile?.role }}</p>
+
+      <div class="d-flex flex-column gap-3 align-items-center justify-content-center">
+        <!-- Contact Information -->
+        <div class="p-3 card info">
+          <div class="d-flex justify-content-between align-items-center mb-2 info-header">
+            <h6 class="fw-semibold mb-0">
+              <span class="d-none d-sm-inline">Contact Information</span>
+              <span class="d-inline d-sm-none">Contact Info</span>
+            </h6>
+            <app-secondary-button
+              [src]="'assets/images/PencilSimple(1).svg'"
+              (click)="openContactModal()"
+            >
+              Edit
+            </app-secondary-button>
+          </div>
+
+          <div class="row gap-3 gap-md-0 text-start">
+            <div class="col-12 col-md-3">
+              <div class="d-flex flex-row flex-md-column align-items-start gap-2 gap-md-1">
+                <img src="assets/images/Phone.svg" alt="Phone" />
+                <span class="small text-muted">{{ profile?.mobile || '—' }}</span>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="d-flex flex-row flex-md-column align-items-start gap-2 gap-md-1">
+                <img src="assets/images/EnvelopeSimple(1).svg" alt="Email" />
+                <span class="small text-muted">{{ profile?.email || '—' }}</span>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-3">
+              <div class="d-flex flex-row flex-md-column align-items-start gap-2 gap-md-1">
+                <img src="assets/images/MapPin.svg" alt="Address" />
+                <span class="small text-muted address-text" [title]="profile?.address ?? ''">
+                  {{ profile?.address || '—' }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3 card info">
+          <div
+            class="d-flex flex-column flex-md-row justify-content-between align-items-center info-header"
+          >
+            <div class="d-flex align-items-center gap-2">
+              <img src="assets/images/Lock.svg" alt="Password" />
+              <span class="small text-muted">••••••••••••••</span>
+            </div>
+            <app-secondary-button (click)="openPasswordModal()">
+              Change Password
+            </app-secondary-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (isContactModalOpen) {
+  <app-edit-contact-info
+    [isOpen]="isContactModalOpen"
+    [contactInfo]="contactInfo"
+    (close)="closeContactModal()"
+    (save)="onSaveContact($event)"
+  >
+  </app-edit-contact-info>
+}
+
+<app-change-password
+  [isOpen]="isPasswordModalOpen"
+  (close)="closePasswordModal()"
+  (save)="onSavePassword($event)"
+>
+</app-change-password>
+@if (isDeletePhotoConfirmOpen) {
+  <app-confirmation-modal
+    [isOpen]="isDeletePhotoConfirmOpen"
+    title="Remove Profile Photo"
+    message="Are you sure you want to remove your profile photo? This action cannot be undone."
+    confirmLabel="Remove"
+    cancelLabel="Cancel"
+    confirmButtonClass="btn-danger"
+    (confirmed)="onConfirmDeletePhoto()"
+    (cancelled)="closeDeletePhotoConfirm()"
+  >
+  </app-confirmation-modal>
+}

@@ -1,0 +1,82 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-sheet {
+  background: #fff;
+  width: 100%;
+  max-width: 480px;
+
+  padding: 20px;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+
+  h5 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+  }
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #555;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 480px) {
+  .modal-sheet {
+    max-width: 100%;
+    padding: 16px 12px 28px;
+  }
+}
+
+@media (max-width: 375px) {
+  .modal-sheet {
+    padding: 14px 10px 24px;
+    border-radius: 16px 16px 0 0;
+  }
+  .modal-header h5 {
+    font-size: 14px;
+  }
+  .modal-close-btn {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 320px) {
+  .modal-sheet {
+    padding: 12px 8px 20px;
+  }
+  .modal-header h5 {
+    font-size: 13px;
+  }
+  .modal-body {
+    gap: 8px;
+  }
+}
+
+app-coupon-card {
+  width: 100%;
+}
